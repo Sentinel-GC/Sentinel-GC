@@ -1,0 +1,5 @@
+{
+ "script": "420:START,426:,540:DL,546:,620:A,626:",
+ "secs": 110,
+ "note": "v1.73 (report: silent): with the blank card of the hidden run SC2 waits at 'No previous SOULCALIBUR II data ... press START to continue without saving', then 'Autosave will be disabled ... Proceed? Yes/No' with No selected - START, left, A = Yes, then its title"
+}

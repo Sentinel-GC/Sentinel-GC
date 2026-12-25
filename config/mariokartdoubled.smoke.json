@@ -1,0 +1,12 @@
+{
+ "_doc": "",
+ "secs": 75,
+ "files_min": {
+  "play1.thp": 10000000,
+  "title.arc": 222048
+ },
+ "audio": {
+  "stereo": true,
+  "min_sound_steps": 5
+ }
+}

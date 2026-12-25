@@ -1,0 +1,110 @@
+{
+ "frames": {
+  "melee_title_ztex8": {
+   "at": "2026-12-10",
+   "models": 1,
+   "verdicts": {
+    "partly": 1
+   },
+   "tex_on_disc": 3,
+   "tex_same": 2,
+   "tex_differ": [
+    "4824ca7918f700ba-0000000000000000"
+   ],
+   "not_same": [
+    {
+     "model": "TtlBg Top",
+     "verdict": "partly drawn",
+     "found": 0.756,
+     "foreign": 0.006
+    }
+   ]
+  },
+  "melee_ws_sky": {
+   "at": "2026-12-10",
+   "models": 14,
+   "verdicts": {
+    "drawn": 1,
+    "partly": 11,
+    "same": 2
+   },
+   "tex_on_disc": 161,
+   "tex_same": 160,
+   "tex_differ": [],
+   "not_same": [
+    {
+     "model": "Scene InfTim (IfAll)",
+     "verdict": "drawn differently",
+     "found": 0.5,
+     "foreign": 0.333
+    },
+    {
+     "model": "Scene DmgNum (IfAll)",
+     "verdict": "partly drawn",
+     "found": 1.0,
+     "foreign": 0.2
+    },
+    {
+     "model": "Trophy: Mutecity",
+     "verdict": "partly drawn",
+     "found": 0.088,
+     "foreign": 0.015
+    },
+    {
+     "model": "Mute City with background",
+     "verdict": "partly drawn",
+     "found": 0.845,
+     "foreign": 0.01
+    },
+    {
+     "model": "Trophy: FoxR2",
+     "verdict": "partly drawn",
+     "found": 0.011,
+     "foreign": 0.007
+    },
+    {
+     "model": "F-Zero Grand Prix (Adventure)",
+     "verdict": "partly drawn",
+     "found": 0.447,
+     "foreign": 0.007
+    },
+    {
+     "model": "Fox - green",
+     "verdict": "partly drawn",
+     "found": 0.5,
+     "foreign": 0.007
+    },
+    {
+     "model": "Fox - lavender",
+     "verdict": "partly drawn",
+     "found": 0.5,
+     "foreign": 0.007
+    },
+    {
+     "model": "Fox - orange",
+     "verdict": "partly drawn",
+     "found": 0.5,
+     "foreign": 0.007
+    },
+    {
+     "model": "Trophy: FoxR",
+     "verdict": "partly drawn",
+     "found": 0.013,
+     "foreign": 0.006
+    },
+    {
+     "model": "Mute City",
+     "verdict": "partly drawn",
+     "found": 0.788,
+     "foreign": 0.006
+    },
+    {
+     "model": "Trophy: Fzero",
+     "verdict": "partly drawn",
+     "found": 0.416,
+     "foreign": 0.003
+    }
+   ]
+  }
+ }
+}

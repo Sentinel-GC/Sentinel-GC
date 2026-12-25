@@ -1,0 +1,5 @@
+# Mario Party 4 (GMPE01) - textures that always keep the game's original, whatever HD pack / AI version exists
+# (runtime/hdtex.c HDTEX_SKIP; lines: tex_hash tlut w h fmt, as in hdtex_used.txt).
+# v1.84 run3 mark 1): the text box's pieces sheet - its AI version blends the pieces into each other,
+# so the repeated middle piece shows a grid of lines at 4x ("Welcome to Party Mode!!" box).
+ca5e89110bca7234 0000000000000000 256 32 5

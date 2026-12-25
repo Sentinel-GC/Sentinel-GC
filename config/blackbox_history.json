@@ -1,0 +1,405 @@
+{
+ "nf_sentinel": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [],
+   "timing": [],
+   "differ": [],
+   "new": [],
+   "invalid": "Dolphin read nothing from the disc (NightFire boots an .elf) - nothing compared"
+  }
+ ],
+ "mariokartdoubled": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "dvd",
+    "mail<",
+    "xfb"
+   ],
+   "differ": [
+    "gfx",
+    "int",
+    "mail>"
+   ],
+   "new": []
+  }
+ ],
+ "supermonkeyball": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "int",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [],
+   "new": []
+  }
+ ],
+ "hp2": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "axlist",
+    "mail<",
+    "mail>",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "dvd",
+    "gfx",
+    "int",
+    "xfb"
+   ],
+   "differ": [],
+   "new": []
+  }
+ ],
+ "legendofzeldatwi": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "gfx",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [
+    "int"
+   ],
+   "new": []
+  }
+ ],
+ "soulcalibur2": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad",
+    "xfb"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "mail<",
+    "mail>"
+   ],
+   "differ": [
+    "int"
+   ],
+   "new": []
+  }
+ ],
+ "melee": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "int",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [],
+   "new": []
+  }
+ ],
+ "metroidprime": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [
+    "aram",
+    "dvd",
+    "int"
+   ],
+   "new": []
+  }
+ ],
+ "celdamage": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "int",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [],
+   "new": []
+  }
+ ],
+ "starwars": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [
+    "aram",
+    "dvd",
+    "int"
+   ],
+   "new": []
+  }
+ ],
+ "marioparty4": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "dvd",
+    "gfx",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [
+    "int"
+   ],
+   "new": []
+  }
+ ],
+ "starfoxassault": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad",
+    "xfb"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "int",
+    "mail<",
+    "mail>"
+   ],
+   "differ": [],
+   "new": []
+  }
+ ],
+ "thps3": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "int",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [],
+   "new": []
+  }
+ ],
+ "hunter": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [
+    "gfx",
+    "int"
+   ],
+   "new": []
+  }
+ ],
+ "namcomuseum": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [
+    "int"
+   ],
+   "new": []
+  }
+ ],
+ "automodellista": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [
+    "int"
+   ],
+   "new": []
+  }
+ ],
+ "sonicriders": [
+  {
+   "when": "2026-12-11",
+   "commit": "d78955b3",
+   "fields": 1800,
+   "same": [
+    "aram",
+    "dvd",
+    "pad"
+   ],
+   "timing": [
+    "ai",
+    "aiblk",
+    "axlist",
+    "gfx",
+    "int",
+    "mail<",
+    "mail>",
+    "xfb"
+   ],
+   "differ": [],
+   "new": []
+  }
+ ]
+}

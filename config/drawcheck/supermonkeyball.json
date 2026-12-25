@@ -1,0 +1,42 @@
+{
+ "frames": {
+  "smb_attract_grass": {
+   "at": "2026-12-10",
+   "models": 6,
+   "verdicts": {
+    "partly": 1,
+    "same": 5
+   },
+   "tex_on_disc": 7,
+   "tex_same": 7,
+   "tex_differ": [],
+   "not_same": [
+    {
+     "model": "JUN_GROUND_NOCOLI",
+     "verdict": "partly drawn",
+     "found": 0.633,
+     "foreign": 0.0
+    }
+   ]
+  },
+  "smb_attract_ice": {
+   "at": "2026-12-10",
+   "models": 11,
+   "verdicts": {
+    "partly": 1,
+    "same": 10
+   },
+   "tex_on_disc": 11,
+   "tex_same": 11,
+   "tex_differ": [],
+   "not_same": [
+    {
+     "model": "ICE_SKY_FUTI",
+     "verdict": "partly drawn",
+     "found": 0.5,
+     "foreign": 0.0
+    }
+   ]
+  }
+ }
+}

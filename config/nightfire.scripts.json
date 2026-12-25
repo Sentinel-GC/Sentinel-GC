@@ -1,0 +1,157 @@
+{
+ "_doc": "",
+ "memcard": {
+  "pad": "",
+  "reaches": {
+   "memory card screen": 60
+  }
+ },
+ "title": {
+  "pad": "200:DD,215:,300:A,320:",
+  "reaches": {
+   "EA/MGM movies": 600,
+   "title screen": 1200
+  }
+ },
+ "menu": {
+  "pad": "200:DD,215:,300:A,320:,2000:START,2010:,5400:START,5410:",
+  "reaches": {
+   "intro cinematic": 2200,
+   "main menu": 5100
+  }
+ },
+ "mission": {
+  "pad": "200:DD,215:,300:A,320:,2000:START,2010:,5400:START,5410:,6000:A,6010:,6600:A,6610:,7200:A,7210:,7800:A,7810:,8400:A,8410:,9000:A,9010:,9600:A,9610:",
+  "reaches": {
+   "codename": 6000,
+   "difficulty": 6900,
+   "mission select": 7200,
+   "briefing movie": 7500,
+   "gameplay (castle)": 8500
+  }
+ },
+ "walk": {
+  "pad": "200:DD,215:,300:A,320:,2000:START,2010:,5400:START,5410:,6000:A,6010:,6600:A,6610:,7200:A,7210:,7800:A,7810:,8400:A,8410:,9000:A,9010:,9600:A,9610:,10200:SU,10500:,10600:SL,10700:",
+  "reaches": {
+   "gameplay": 8500,
+   "walked forward + turned left": 10800
+  }
+ },
+ "bench": {
+  "_doc": "",
+  "secs": 30,
+  "turbo": 6,
+  "scenes": {
+   "castle": {
+    "about": "first mission, The Exchange (castle, night sky)",
+    "pad": "200:DD,215:,300:A,320:,600-16000/60+20:A",
+    "prims_3d": 3500,
+    "min_field": 0
+   },
+   "multiplayer": {
+    "about": "multiplayer Quick Game: Arena on Sub Pen with 3 AI bots",
+    "pad": "200:DD,215:,300:A,320:,600-16000/60+20:A,@07330048,120:DD,135:,360:A,380:,660:A,680:,960:A,980:,1100:DU,1700:DU+A,1720:DU,2000:A,2020:,2300-12000/300+20:A",
+    "prims_3d": 1500,
+    "min_field": 0,
+    "_how": ""
+   }
+  },
+  "runs": [
+   {
+    "name": "castle",
+    "scene": "castle",
+    "env": {},
+    "shots": true,
+    "about": "current settings"
+   },
+   {
+    "name": "castle_again",
+    "scene": "castle",
+    "env": {},
+    "about": "same again (shows run-to-run noise)"
+   },
+   {
+    "name": "multiplayer",
+    "scene": "multiplayer",
+    "env": {},
+    "shots": true,
+    "about": "multiplayer map"
+   },
+   {
+    "name": "scale2",
+    "scene": "castle",
+    "env": {
+     "GPU_SCALE": "2"
+    },
+    "about": "sharper picture (2x resolution)"
+   },
+   {
+    "name": "no_sound",
+    "scene": "castle",
+    "env": {
+     "NOAUDIO": "1"
+    },
+    "about": "sound emulation off"
+   },
+   {
+    "name": "old_renderer",
+    "scene": "castle",
+    "env": {
+     "NOBATCH": "1",
+     "NOTEXCACHE": "1"
+    },
+    "about": "without the speed fixes"
+   }
+  ]
+ },
+ "bughunt": {
+  "_doc": "",
+  "scenes": [
+   {
+    "name": "boot_title",
+    "about": "boot, EA/MGM logos, title, intro",
+    "pad": "200:DD,215:,300:A,320:",
+    "turbo": 6,
+    "secs": 30,
+    "expect_files": [
+     "07380048.h4m"
+    ]
+   },
+   {
+    "name": "castle",
+    "about": "single player: menus -> The Exchange (castle)",
+    "bench_scene": "castle",
+    "turbo": 6,
+    "secs": 60,
+    "expect_files": [
+     "07000005.bin"
+    ]
+   },
+   {
+    "name": "multiplayer",
+    "about": "multiplayer Quick Game with 3 AI bots (the map is random: 07000023-29.bin)",
+    "bench_scene": "multiplayer",
+    "turbo": 6,
+    "secs": 75,
+    "expect_files": [
+     "re:070000(2[3-9])\\.bin"
+    ]
+   },
+   {
+    "name": "castle_gpu",
+    "about": "castle with the GPU renderer (GL errors, shader problems); llvmpipe is slow",
+    "bench_scene": "castle",
+    "turbo": 6,
+    "secs": 420,
+    "env": {
+     "GPU": "1"
+    },
+    "expect_files": [
+     "07000005.bin"
+    ],
+    "dump_every": 60,
+    "slow": true
+   }
+  ]
+ }
+}

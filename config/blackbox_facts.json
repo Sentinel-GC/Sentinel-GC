@@ -1,0 +1,339 @@
+{
+ "automodellista": {
+  "random_state": {
+   "802cdd50": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "802cddc0": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11",
+  "starts_run": [
+   "deep"
+  ]
+ },
+ "celdamage": {
+  "random_state": {
+   "802c3268": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "802c5290": {
+    "values_seen": 4,
+    "proven": true
+   }
+  },
+  "when": "2026-12-11",
+  "starts_run": [
+   "deep"
+  ]
+ },
+ "hp2": {
+  "random_state": {
+   "803908a0": {
+    "values_seen": 2,
+    "proven": false
+   }
+  },
+  "routines": {
+   "f_80137180": {
+    "verdict": "match",
+    "name": "",
+    "hardware": false
+   },
+   "f_80137404": {
+    "verdict": "match",
+    "name": "",
+    "hardware": false
+   },
+   "f_8013755c": {
+    "verdict": "cannot decide (reads hardware)",
+    "name": "",
+    "hardware": true
+   }
+  },
+  "state_variables": [
+   {
+    "addr": "80273338",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "80273348",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "80273364",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "802776b8",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "80390224",
+    "name": "",
+    "written_by": [
+     "801372a4",
+     "80137528",
+     "801377d0"
+    ]
+   },
+   {
+    "addr": "802ce528",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "802ce530",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "802ce544",
+    "name": "",
+    "written_by": []
+   }
+  ],
+  "starts_run": [
+   "deep"
+  ],
+  "when": "2026-12-11"
+ },
+ "hunter": {
+  "random_state": {
+   "80404cb0": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "80404dc8": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "legendofzeldatwi": {
+  "random_state": {
+   "80450a68": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "80451248": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "80451334": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "mariokartdoubled": {
+  "random_state": {
+   "80340000": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "803c95e0": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "803caf40": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "803cb650": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "803cb654": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "routines": {
+   "f_800a1d00": {
+    "verdict": "cannot decide (reads hardware)",
+    "name": "DSPSendCommands2__FPUlUlPFUs_v+0",
+    "hardware": true
+   }
+  },
+  "state_variables": [
+   {
+    "addr": "803484b8",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "803484cc",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "80348d00",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "80348d10",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "80348d2c",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "803671f0",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "80375564",
+    "name": "",
+    "written_by": []
+   },
+   {
+    "addr": "80375620",
+    "name": "",
+    "written_by": []
+   }
+  ],
+  "starts_run": [
+   "deep"
+  ],
+  "when": "2026-12-11"
+ },
+ "marioparty4": {
+  "random_state": {
+   "801d342c": {
+    "values_seen": 2,
+    "proven": false
+   },
+   "801d3990": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "801d3b04": {
+    "values_seen": 2,
+    "proven": false
+   },
+   "801d3f14": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "melee": {
+  "random_state": {
+   "804d5b50": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "metroidprime": {
+  "random_state": {
+   "805a9c28": {
+    "values_seen": 354,
+    "proven": true
+   },
+   "805a9c88": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "namcomuseum": {
+  "random_state": {
+   "8024df58": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "8024e008": {
+    "values_seen": 12,
+    "proven": true
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "nf_sentinel": {
+  "when": "2026-12-11"
+ },
+ "sonicriders": {
+  "random_state": {
+   "8021ba00": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "8021ba78": {
+    "values_seen": 2,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "soulcalibur2": {
+  "random_state": {
+   "80460708": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "804607a8": {
+    "values_seen": 1781,
+    "proven": true
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "starfoxassault": {
+  "random_state": {
+   "80385890": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "803858f8": {
+    "values_seen": 1,
+    "proven": false
+   },
+   "80385aa0": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "starwars": {
+  "random_state": {
+   "80095c60": {
+    "values_seen": 1,
+    "proven": false
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "supermonkeyball": {
+  "random_state": {
+   "802f1aa8": {
+    "values_seen": 370,
+    "proven": true
+   }
+  },
+  "when": "2026-12-11"
+ },
+ "thps3": {
+  "when": "2026-12-11"
+ }
+}

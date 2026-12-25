@@ -1,0 +1,4 @@
+{
+  "_doc": "",
+  "modules": {"nf": {"exe": "input/Nightfire.elf", "hle": {"80154eb0": "OSLoadContext", "80154e30": "OSSaveContext", "80156cd4": "Nop"}, "savecontext": "80154e30"}}
+}

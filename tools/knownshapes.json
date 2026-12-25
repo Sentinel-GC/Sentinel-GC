@@ -1,0 +1,14 @@
+{
+ "_doc": "",
+ "shapes": [
+  {
+   "name": "MusyX DSP-time clock",
+   "size": 76,
+   "checksum": "0x5b3bc392",
+   "patch": [[0, "0x38600000"], [4, "0x4e800020"]],
+   "first": "0x7c0802a6",
+   "found_in": "Star Wars Rogue Leader GSWE64 0x80026d28, Super Monkey Ball GMBE8P 0x80101150",
+   "why": "MusyX (Factor 5's sound engine) times its synth tick against the real-time clock: microseconds since the audio-DMA interrupt (stamped by its DMA handler). Over 200 us = 'DSP overloaded' -> voice stealing; Sentinel's clock is real time, so PC stalls look like a late DSP. Rogue Leader froze at mission start from it (02 #281). Returning 0 = never overloaded: right for Sentinel, whose DSP is never late."
+  }
+ ]
+}

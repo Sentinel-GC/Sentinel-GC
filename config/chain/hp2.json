@@ -1,0 +1,15 @@
+{
+ "frames": {
+  "hp2_race_zfreeze": {
+   "at": "2026-12-17",
+   "cases": [],
+   "steps": {
+    "drawstep": {
+     "cases": 0,
+     "ok": true,
+     "note": "draw 190 (car paint) solved 2026-12-17: texgen from the binormals (02 #754); the first 422 draws match Dolphin"
+    }
+   }
+  }
+ }
+}

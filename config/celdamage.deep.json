@@ -1,0 +1,14 @@
+{
+ "_doc": "",
+ "secs": 180,
+ "env": {
+  "PAD_SCRIPT": "0:"
+ },
+ "card": true,
+ "files_min": {
+  "rh_piLaunchInGame.pix": 1318400,
+  "rh_piLaunch.pix": 1124352,
+  "dw_SP2_arena.pix": 806400
+ },
+ "prims_min": 260988
+}

@@ -1,0 +1,73 @@
+{
+ "main_exe": "sys/main.dol",
+ "modules": {},
+ "rels": [
+  [
+   "rmsgj",
+   "files/module/msg_j.rel"
+  ],
+  [
+   "rgame",
+   "files/module/game.rel"
+  ],
+  [
+   "rmsgg",
+   "files/module/msg_g.rel"
+  ],
+  [
+   "rvj",
+   "files/module/vj.rel"
+  ],
+  [
+   "rmsgi",
+   "files/module/msg_i.rel"
+  ],
+  [
+   "rmsge",
+   "files/module/msg_e.rel"
+  ],
+  [
+   "rmsgk",
+   "files/module/msg_k.rel"
+  ],
+  [
+   "rmenu01",
+   "files/module/menu01.rel"
+  ],
+  [
+   "rmenu",
+   "files/module/menu.rel"
+  ],
+  [
+   "rtest",
+   "files/module/test.rel"
+  ],
+  [
+   "rmsgs",
+   "files/module/msg_s.rel"
+  ],
+  [
+   "rmenu00",
+   "files/module/menu00.rel"
+  ],
+  [
+   "rmsgf",
+   "files/module/msg_f.rel"
+  ]
+ ],
+ "executables": [
+  "files/module/msg_j.rel",
+  "files/module/game.rel",
+  "files/module/msg_g.rel",
+  "files/module/vj.rel",
+  "files/module/msg_i.rel",
+  "files/module/msg_e.rel",
+  "files/module/msg_k.rel",
+  "files/module/menu01.rel",
+  "files/module/menu.rel",
+  "files/module/test.rel",
+  "files/module/msg_s.rel",
+  "files/module/menu00.rel",
+  "files/module/msg_f.rel"
+ ]
+}

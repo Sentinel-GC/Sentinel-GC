@@ -1,0 +1,42 @@
+{
+  "secs": 40,
+  "still_running": true,
+  "fatal": null,
+  "irq_per_s": {
+    "DI": 1.975,
+    "SI": 48.75,
+    "DSP": 335.225,
+    "VI": 60.0,
+    "PE_FINISH": 120.175,
+    "DEC": 0.025
+  },
+  "files": [
+    "pcl.tpl",
+    "SBInfo.sbi",
+    "MFXInfo.mxi",
+    "UKTxt.dat",
+    "SB_0.sfx",
+    "SB_0.shf",
+    "SB_0.shg",
+    "SB_0.sbf",
+    "common.bin",
+    "07F00048.bin",
+    "07000048.bin",
+    "07350048.h4m",
+    "USATxt.dat",
+    "07370048.h4m",
+    "07380048.h4m"
+  ],
+  "prims_per_s": 46695.875,
+  "verts_per_s": 189876.5,
+  "bad_mem": 0,
+  "new_threads": 3,
+  "ctx_loads_per_s": 619.025,
+  "missing_files": 0,
+  "audio_frames_per_s": 31956.0,
+  "audio_voice_ms_per_s": 1042.2,
+  "audio_peak": 7993,
+  "env": {
+    "PAD_SCRIPT": "200:DD,215:,300:A,320:"
+  }
+}

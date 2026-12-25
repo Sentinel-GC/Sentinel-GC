@@ -1,0 +1,920 @@
+diff --git a/Externals/FFmpeg-bin b/Externals/FFmpeg-bin
+--- a/Externals/FFmpeg-bin
++++ b/Externals/FFmpeg-bin
+@@ -1 +1 @@
+-Subproject commit 9bc087fbca36ce5a85eb4fd73f0c73813593e5a2
++Subproject commit 9bc087fbca36ce5a85eb4fd73f0c73813593e5a2-dirty
+diff --git a/Externals/Qt b/Externals/Qt
+--- a/Externals/Qt
++++ b/Externals/Qt
+@@ -1 +1 @@
+-Subproject commit 306289108d29a4b31a5460f7b55d28fde7b96d1b
++Subproject commit 306289108d29a4b31a5460f7b55d28fde7b96d1b-dirty
+diff --git a/Externals/libadrenotools b/Externals/libadrenotools
+--- a/Externals/libadrenotools
++++ b/Externals/libadrenotools
+@@ -1 +1 @@
+-Subproject commit 8fae8ce254dfc1344527e05301e43f37dea2df80
++Subproject commit 8fae8ce254dfc1344527e05301e43f37dea2df80-dirty
+diff --git a/Source/Core/Core/Boot/Boot.cpp b/Source/Core/Core/Boot/Boot.cpp
+index e6ce8ac..6a6c6ab 100644
+--- a/Source/Core/Core/Boot/Boot.cpp
++++ b/Source/Core/Core/Boot/Boot.cpp
+@@ -35,6 +35,8 @@
+ #include "Core/Config/SYSCONFSettings.h"
+ #include "Core/ConfigManager.h"
+ #include "Core/FifoPlayer/FifoPlayer.h"
++#include "VideoCommon/HiresTextures.h"
++#include <cstdlib>
+ #include "Core/HLE/HLE.h"
+ #include "Core/HW/DVD/AMMediaboard.h"
+ #include "Core/HW/DVD/DVDInterface.h"
+@@ -667,7 +669,11 @@ bool CBoot::BootUp(Core::System& system, const Core::CPUThreadGuard& guard,
+     {
+       NOTICE_LOG_FMT(BOOT, "Booting DFF: {}", dff.dff_path);
+       AchievementManager::GetInstance().LoadGame(nullptr);
+-      return system.GetFifoPlayer().Open(dff.dff_path);
++      const bool opened = system.GetFifoPlayer().Open(dff.dff_path);
++      // Sentinel measuring patch (tools/dolphinpack.py): load Load/Textures/<id> for a FIFO log as a disc boot does
++      if (opened && std::getenv("SENTINEL_FIFO_HIRES"))
++        HiresTexture::Update();
++      return opened;
+     }
+ 
+   private:
+diff --git a/Source/Core/Core/FifoPlayer/FifoPlayer.cpp b/Source/Core/Core/FifoPlayer/FifoPlayer.cpp
+index 2eb320e..7f8c302 100644
+--- a/Source/Core/Core/FifoPlayer/FifoPlayer.cpp
++++ b/Source/Core/Core/FifoPlayer/FifoPlayer.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ // Copyright 2011 Dolphin Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+@@ -405,6 +406,8 @@ void FifoPlayer::WriteFrame(const FifoFrameInfo& frame, const AnalyzedFrameInfo&
+ 
+   u32 memory_update = 0;
+   u32 object_num = 0;
++  if (const char* e = getenv("FIFO_OBJ_END"))   // (Sentinel measuring build: play the first N objects only)
++    m_ObjectRangeEnd = static_cast<u32>(atoi(e));
+ 
+   // Skip all memory updates if early memory updates are enabled, as we already wrote them
+   if (m_EarlyMemoryUpdates)
+diff --git a/Source/Core/Core/HW/DSP.cpp b/Source/Core/Core/HW/DSP.cpp
+index ae46113..be4a6e8 100644
+--- a/Source/Core/Core/HW/DSP.cpp
++++ b/Source/Core/Core/HW/DSP.cpp
+@@ -23,6 +23,131 @@
+ 
+ #include "Core/HW/DSP.h"
+ 
++// ---- Sentinel measuring build: THE BLACK BOX (env DOLPHIN_BLACKBOX=<file>; tools/blackbox.py compares it with
++// Sentinel's BLACKBOX record). The same lines as Sentinel's runtime/blackbox.c, in order, no clock. Not drawing / timing
++// changes - logging only.
++#include <cstdarg>
++#include <cstdio>
++#include <cstdlib>
++#include <unistd.h>
++static FILE* s_bb_f;
++static int s_bb_state;
++static unsigned s_bb_fields, s_bb_last = 3600;
++void SentinelBlackBox(const char* fmt, ...)
++{
++  if (s_bb_state == 0)
++  {
++    const char* p = getenv("DOLPHIN_BLACKBOX");
++    s_bb_state = -1;
++    if (p && *p && (s_bb_f = fopen(p, "w")))
++    {
++      s_bb_state = 1;
++      if (const char* n = getenv("BLACKBOX_FIELDS"))
++        s_bb_last = static_cast<unsigned>(strtoul(n, nullptr, 10));
++      fprintf(s_bb_f, "# dolphin black box 1\n");
++    }
++  }
++  if (s_bb_state < 0 || s_bb_fields > s_bb_last)
++    return;
++  va_list ap;
++  va_start(ap, fmt);
++  vfprintf(s_bb_f, fmt, ap);
++  va_end(ap);
++}
++// Black Box v3: DOLPHIN_PINS=<file> ("<field> <address> <value>" lines from Sentinel's record): at the start of that
++// field the word is written into this game's RAM - the game's random number state made the same as Sentinel's;
++// DOLPHIN_RAMDUMP=<dir>:@<f1>,<f2>,..: all of main RAM written to <dir>/ram_<field>.bin at those fields (the "why")
++#include <map>
++#include <string>
++#include <vector>
++#include "Core/HW/Memmap.h"
++#include "Core/System.h"
++static void SentinelPinsAndDumps(unsigned field)
++{
++  static int state;
++  static std::multimap<unsigned, std::pair<u32, u64>> pins;   // value | size << 32
++  static std::vector<unsigned> dumps;
++  static std::string dump_dir;
++  if (state == 0)
++  {
++    state = 1;
++    if (const char* p = getenv("DOLPHIN_PINS"))
++      if (FILE* f = fopen(p, "r"))
++      {
++        char line[128];
++        while (fgets(line, sizeof line, f))
++        {
++          unsigned fl, a, v, z = 4;
++          const int k = sscanf(line, "%x %x %x %x", &fl, &a, &v, &z);
++          if (k < 3)
++            continue;
++          if (k < 4 || (z != 1 && z != 2))
++            z = 4;
++          pins.emplace(fl, std::make_pair(a, static_cast<u64>(v) | static_cast<u64>(z) << 32));
++        }
++        fclose(f);
++      }
++    if (const char* d = getenv("DOLPHIN_RAMDUMP"))
++    {
++      std::string s(d);
++      const size_t at = s.find(":@");
++      if (at != std::string::npos)
++      {
++        dump_dir = s.substr(0, at);
++        for (const char* q = d + at + 2; *q;)
++        {
++          dumps.push_back(static_cast<unsigned>(strtoul(q, nullptr, 10)));
++          while (*q && *q != ',')
++            q++;
++          if (*q == ',')
++            q++;
++        }
++      }
++    }
++  }
++  if (pins.empty() && dumps.empty())
++    return;
++  auto& memory = Core::System::GetInstance().GetMemory();
++  for (auto r = pins.equal_range(field); r.first != r.second; ++r.first)
++  {
++    const u32 a = r.first->second.first, v = static_cast<u32>(r.first->second.second);
++    const u32 z = static_cast<u32>(r.first->second.second >> 32);
++    if (z == 1)
++      memory.Write_U8(static_cast<u8>(v), a & 0x01ffffffu);
++    else if (z == 2)
++      memory.Write_U16(static_cast<u16>(v), a & 0x01fffffeu);
++    else
++      memory.Write_U32(v, a & 0x01fffffcu);
++  }
++  for (unsigned d : dumps)
++    if (d == field)
++    {
++      const std::string path = dump_dir + "/ram_" + std::to_string(field) + ".bin";
++      if (FILE* f = fopen(path.c_str(), "wb"))
++      {
++        fwrite(memory.GetRAM(), 1, memory.GetRamSizeReal(), f);
++        fclose(f);
++      }
++    }
++}
++void SentinelBlackBoxField()
++{
++  ++s_bb_fields;
++  SentinelBlackBox("vi %x\n", s_bb_fields);
++  if (s_bb_f)
++    fflush(s_bb_f);
++  if (s_bb_f && s_bb_fields > s_bb_last && getenv("BLACKBOX_EXIT"))
++    _exit(0);   // (the record is complete: end the run)
++  SentinelPinsAndDumps(s_bb_fields);
++}
++unsigned SentinelBlackBoxHash(const u8* p, u32 n)
++{
++  u32 h = 2166136261u;
++  for (u32 i = 0; i < n; i++)
++    h = (h ^ p[i]) * 16777619u;
++  return h;
++}
++
+ #include <memory>
+ 
+ #include "AudioCommon/AudioCommon.h"
+@@ -40,6 +165,86 @@
+ #include "Core/PowerPC/PowerPC.h"
+ #include "Core/System.h"
+ 
++// Sentinel measuring build, Black Box v2: who asked (the caller's return address), AX list contents, the mixed sound's
++// fingerprint (logging only).
++unsigned SentinelBlackBoxFields()
++{
++  return s_bb_fields;
++}
++unsigned SentinelWho(Core::System& system)
++{
++  return LR(system.GetPPCState());
++}
++// Black Box v6: what the sound chip answered - every CPU read of its registers, logged when the answer changes
++// ("dsp? <reg> <value> <polls> @<who>", the same rule as Sentinel's runtime/blackbox.c bb_dsp_read)
++static u16 SentinelDspRead(Core::System& system, u32 reg, u16 v)
++{
++  static u32 last[6], polls[6];
++  static bool seen[6];
++  const unsigned k = (reg - 0x5000) >> 1;
++  if (k > 5)
++    return v;
++  if (seen[k] && last[k] == v)
++  {
++    polls[k]++;
++    return v;
++  }
++  SentinelBlackBox("dsp? %x %x %x @%x\n", reg, v, polls[k], SentinelWho(system));
++  seen[k] = true;
++  last[k] = v;
++  polls[k] = 0;
++  return v;
++}
++static unsigned s_bb_axlist_size;   // a BABExxxx mail: the next mail is the AX command list's address, xxxx its size
++static void SentinelAxMail(Core::System& system, u32 m)
++{
++  if (s_bb_axlist_size)
++  {
++    const u32 n = s_bb_axlist_size, a = m & 0x01ffffe0u;
++    s_bb_axlist_size = 0;
++    auto& memory = system.GetMemory();
++    if (const u8* p = memory.GetPointerForRange(a, n))
++      SentinelBlackBox("axlist %x %x\n", n, SentinelBlackBoxHash(p, n));
++    return;
++  }
++  if ((m >> 16) == 0xbabe && (m & 0xffff) && (m & 0xffff) <= 0x4000)
++    s_bb_axlist_size = m & 0xffff;
++}
++static void SentinelAiBlock(Core::System& system, u32 addr, u32 blocks)
++{
++  auto& memory = system.GetMemory();
++  const u32 n = blocks * 32;
++  const u8* p = memory.GetPointerForRange(addr & 0x01ffffe0u, n);
++  if (!p || !n)
++    return;
++  int lo = 32767, hi = -32768;
++  for (u32 i = 0; i + 1 < n; i += 2)
++  {
++    const int v = static_cast<s16>(p[i] << 8 | p[i + 1]);
++    lo = v < lo ? v : lo;
++    hi = v > hi ? v : hi;
++  }
++  unsigned span = static_cast<unsigned>(hi - lo), level = 0;
++  while (span)
++  {
++    level++;
++    span >>= 1;
++  }
++  SentinelBlackBox("aiblk %x %x\n", SentinelBlackBoxHash(p, n), level);
++  static FILE* s_af;   // v4 DOLPHIN_BLACKBOX_AUDIO=<file>: the mixed sound itself (as Sentinel's BLACKBOX_AUDIO)
++  static int s_ast;
++  if (!s_ast)
++  {
++    const char* e = getenv("DOLPHIN_BLACKBOX_AUDIO");
++    s_ast = (e && *e && (s_af = fopen(e, "wb"))) ? 1 : -1;
++  }
++  if (s_ast > 0 && SentinelBlackBoxFields() <= s_bb_last)
++  {
++    fwrite(p, 1, n, s_af);
++    fflush(s_af);
++  }
++}
++
+ namespace DSP
+ {
+ // register offsets
+@@ -218,7 +423,7 @@ void DSPManager::RegisterMMIO(MMIO::Mapping* mmio, u32 base)
+                      dsp.m_dsp_emulator->DSP_Update(DSP_MAIL_SLICE);
+                      dsp.m_dsp_slice -= DSP_MAIL_SLICE;
+                    }
+-                   return dsp.m_dsp_emulator->DSP_ReadMailBoxHigh(true);
++                   return SentinelDspRead(system, 0x5000, dsp.m_dsp_emulator->DSP_ReadMailBoxHigh(true));
+                  }),
+                  MMIO::ComplexWrite<u16>([](Core::System& system, u32, u16 val) {
+                    auto& dsp = system.GetDSP();
+@@ -226,10 +431,14 @@ void DSPManager::RegisterMMIO(MMIO::Mapping* mmio, u32 base)
+                  }));
+   mmio->Register(base | DSP_MAIL_TO_DSP_LO, MMIO::ComplexRead<u16>([](Core::System& system, u32) {
+                    auto& dsp = system.GetDSP();
+-                   return dsp.m_dsp_emulator->DSP_ReadMailBoxLow(true);
++                   return SentinelDspRead(system, 0x5002, dsp.m_dsp_emulator->DSP_ReadMailBoxLow(true));
+                  }),
+                  MMIO::ComplexWrite<u16>([](Core::System& system, u32, u16 val) {
+                    auto& dsp = system.GetDSP();
++                   const u32 bb_m = (u32(dsp.m_dsp_emulator->DSP_ReadMailBoxHigh(true) & 0x7fff) << 16 |
++                                     u32(dsp.m_dsp_emulator->DSP_ReadMailBoxHigh(true) & 0x8000) << 16) | val;
++                   SentinelBlackBox("mail> %x @%x\n", bb_m, SentinelWho(system));
++                   SentinelAxMail(system, bb_m);
+                    dsp.m_dsp_emulator->DSP_WriteMailBoxLow(true, val);
+                  }));
+   mmio->Register(base | DSP_MAIL_FROM_DSP_HI, MMIO::ComplexRead<u16>([](Core::System& system, u32) {
+@@ -239,20 +448,24 @@ void DSPManager::RegisterMMIO(MMIO::Mapping* mmio, u32 base)
+                      dsp.m_dsp_emulator->DSP_Update(DSP_MAIL_SLICE);
+                      dsp.m_dsp_slice -= DSP_MAIL_SLICE;
+                    }
+-                   return dsp.m_dsp_emulator->DSP_ReadMailBoxHigh(false);
++                   return SentinelDspRead(system, 0x5004, dsp.m_dsp_emulator->DSP_ReadMailBoxHigh(false));
+                  }),
+                  MMIO::InvalidWrite<u16>());
+   mmio->Register(base | DSP_MAIL_FROM_DSP_LO, MMIO::ComplexRead<u16>([](Core::System& system, u32) {
+                    auto& dsp = system.GetDSP();
+-                   return dsp.m_dsp_emulator->DSP_ReadMailBoxLow(false);
++                   const u32 hi = dsp.m_dsp_emulator->DSP_ReadMailBoxHigh(false);
++                   const u16 lo = dsp.m_dsp_emulator->DSP_ReadMailBoxLow(false);
++                   if (hi & 0x8000)
++                     SentinelBlackBox("mail< %x\n", hi << 16 | lo);
++                   return SentinelDspRead(system, 0x5006, lo);
+                  }),
+                  MMIO::InvalidWrite<u16>());
+ 
+   mmio->Register(
+       base | DSP_CONTROL, MMIO::ComplexRead<u16>([](Core::System& system, u32) {
+         auto& dsp = system.GetDSP();
+-        return (dsp.m_dsp_control.Hex & ~DSP_CONTROL_MASK) |
+-               (dsp.m_dsp_emulator->DSP_ReadControlRegister() & DSP_CONTROL_MASK);
++        return SentinelDspRead(system, 0x500a, static_cast<u16>((dsp.m_dsp_control.Hex & ~DSP_CONTROL_MASK) |
++               (dsp.m_dsp_emulator->DSP_ReadControlRegister() & DSP_CONTROL_MASK)));
+       }),
+       MMIO::ComplexWrite<u16>([](Core::System& system, u32, u16 val) {
+         auto& dsp = system.GetDSP();
+@@ -335,6 +548,9 @@ void DSPManager::RegisterMMIO(MMIO::Mapping* mmio, u32 base)
+         {
+           dsp.m_audio_dma.current_source_address = dsp.m_audio_dma.SourceAddress;
+           dsp.m_audio_dma.remaining_blocks_count = dsp.m_audio_dma.AudioDMAControl.NumBlocks;
++          SentinelBlackBox("ai %x %x 0\n", dsp.m_audio_dma.SourceAddress & 0x03ffffe0,
++                           u32(dsp.m_audio_dma.AudioDMAControl.NumBlocks));
++          SentinelAiBlock(system, dsp.m_audio_dma.SourceAddress, dsp.m_audio_dma.AudioDMAControl.NumBlocks);
+ 
+           INFO_LOG_FMT(AUDIO_INTERFACE, "Audio DMA configured: {} blocks from {:#010x}",
+                        dsp.m_audio_dma.AudioDMAControl.NumBlocks, dsp.m_audio_dma.SourceAddress);
+@@ -443,6 +659,9 @@ void DSPManager::UpdateAudioDMA()
+     {
+       m_audio_dma.current_source_address = m_audio_dma.SourceAddress;
+       m_audio_dma.remaining_blocks_count = m_audio_dma.AudioDMAControl.NumBlocks;
++      SentinelBlackBox("ai %x %x 0\n", m_audio_dma.SourceAddress & 0x03ffffe0,
++                       u32(m_audio_dma.AudioDMAControl.NumBlocks));
++      SentinelAiBlock(m_system, m_audio_dma.SourceAddress, m_audio_dma.AudioDMAControl.NumBlocks);
+ 
+       GenerateDSPInterrupt(DSP::INT_AID, 0);
+     }
+@@ -459,6 +678,8 @@ void DSPManager::Do_ARAM_DMA()
+   auto& memory = m_system.GetMemory();
+ 
+   m_dsp_control.DMAState = 1;
++  SentinelBlackBox("aram %x %x %x %x @%x\n", u32(m_aram_dma.Cnt.dir), m_aram_dma.MMAddr & 0x03ffffe0,
++                   m_aram_dma.ARAddr & 0x03ffffe0, m_aram_dma.Cnt.count & 0x7fffffe0, SentinelWho(m_system));
+ 
+   // ARAM DMA transfer rate has been measured on real hw
+   int ticksToTransfer = (m_aram_dma.Cnt.count / 32) * 246;
+diff --git a/Source/Core/Core/HW/DSPHLE/UCodes/AX.cpp b/Source/Core/Core/HW/DSPHLE/UCodes/AX.cpp
+index 8a4dbd4..1123212 100644
+--- a/Source/Core/Core/HW/DSPHLE/UCodes/AX.cpp
++++ b/Source/Core/Core/HW/DSPHLE/UCodes/AX.cpp
+@@ -25,6 +25,28 @@
+ #define AX_GC
+ #include "Core/HW/DSPHLE/UCodes/AXVoice.h"
+ 
++// Sentinel measuring build, Black Box v3: a voice starting (its parameter block seen running after not running):
++// "voice <format> <sample address> <pitch ratio>" - the same rule as Sentinel's runtime/ax.c
++void SentinelBlackBox(const char* fmt, ...);
++void SentinelPadVoiceStart(unsigned addr);
++static struct
++{
++  u32 addr;
++  u16 running;
++} s_bb_voices[512];
++static void SentinelVoice(u32 a, u16 running, u16 fmt, u32 cur, u32 ratio)
++{
++  auto& v = s_bb_voices[(a >> 5) & 511];
++  const bool was = v.addr == a && v.running == 1;
++  v.addr = a;
++  v.running = running;
++  if (running == 1 && !was)
++  {
++    SentinelBlackBox("voice %x %x %x\n", fmt, cur, ratio);
++    SentinelPadVoiceStart(cur);   // v2.02c2: sound starts as controller checkpoints (SI_DeviceGCController.cpp)
++  }
++}
++
+ namespace DSP::HLE
+ {
+ AXUCode::AXUCode(DSPHLE* dsphle, u32 crc, bool dummy) : UCodeInterface(dsphle, crc)
+@@ -471,6 +493,9 @@ void AXUCode::ProcessPBList(u32 pb_addr)
+                           m_samples_auxB_left, m_samples_auxB_right, m_samples_auxB_surround}};
+ 
+     ReadPB(memory, pb_addr, pb);
++    ::SentinelVoice(pb_addr, pb.running, pb.audio_addr.sample_format,
++                    static_cast<u32>(pb.audio_addr.cur_addr_hi) << 16 | pb.audio_addr.cur_addr_lo,
++                    static_cast<u32>(pb.src.ratio_hi) << 16 | pb.src.ratio_lo);   // (Sentinel measuring build)
+ 
+     PBUpdateData updates = LoadPBUpdates(memory, pb);
+ 
+diff --git a/Source/Core/Core/HW/DVD/DVDThread.cpp b/Source/Core/Core/HW/DVD/DVDThread.cpp
+index e7b40fa..8e54ca9 100644
+--- a/Source/Core/Core/HW/DVD/DVDThread.cpp
++++ b/Source/Core/Core/HW/DVD/DVDThread.cpp
+@@ -29,6 +29,10 @@
+ #include "DiscIO/Enums.h"
+ #include "DiscIO/Volume.h"
+ 
++void SentinelBlackBox(const char* fmt, ...);   // (Sentinel measuring build: the Black Box, DSP.cpp)
++unsigned SentinelBlackBoxHash(const u8* p, u32 n);
++void SentinelPadDvdRead(unsigned long long offset);   // (the same controller script: anchors, SI_DeviceGCController.cpp)
++
+ namespace DVD
+ {
+ DVDThread::DVDThread(Core::System& system) : m_system(system)
+@@ -284,6 +288,17 @@ void DVDThread::FinishRead(u64 id, s64 cycles_late)
+     {
+       auto& memory = m_system.GetMemory();
+       memory.CopyToEmu(request.output_address, buffer.data(), request.length);
++      ::SentinelPadDvdRead(request.dvd_offset);
++      {
++        u32 off = static_cast<u32>(request.dvd_offset), left = request.length;
++        const u8* bp = buffer.data();
++        while (left)   // (one line per 32 KB disc block, as Sentinel's record)
++        {
++          u32 n = std::min<u32>(0x8000 - (off & 0x7fff), left);
++          ::SentinelBlackBox("dvd %x %x %x\n", off, n, ::SentinelBlackBoxHash(bp, n));
++          off += n; bp += n; left -= n;
++        }
++      }
+     }
+ 
+     interrupt = DVD::DIInterruptType::TCINT;
+diff --git a/Source/Core/Core/HW/EXI/EXI_DeviceMemoryCard.cpp b/Source/Core/Core/HW/EXI/EXI_DeviceMemoryCard.cpp
+index 73ff1d6..a07998a 100644
+--- a/Source/Core/Core/HW/EXI/EXI_DeviceMemoryCard.cpp
++++ b/Source/Core/Core/HW/EXI/EXI_DeviceMemoryCard.cpp
+@@ -35,6 +35,8 @@
+ #include "Core/System.h"
+ #include "DiscIO/Enums.h"
+ 
++void SentinelBlackBox(const char* fmt, ...);
++
+ namespace ExpansionInterface
+ {
+ #define MC_STATUS_BUSY 0x80
+@@ -282,6 +284,13 @@ void CEXIMemoryCard::SetCS(int cs)
+   }
+   else
+   {
++    {   // (Sentinel measuring build: the Black Box, one line per card read / program / erase, the page it touched)
++      const u32 c = static_cast<u32>(m_command);
++      if ((c == 0x52 && m_position > 4) || (c == 0xf2 && m_position >= 5))
++        ::SentinelBlackBox("card %x %x\n", c, m_address & ~0x1ffu);
++      else if ((c == 0xf1 && m_position > 2) || (c == 0xf4 && m_position > 2))
++        ::SentinelBlackBox("card %x %x\n", c, c == 0xf1 ? (m_address & ~0x1fffu) : 0u);
++    }
+     switch (m_command)
+     {
+     case Command::SectorErase:
+diff --git a/Source/Core/Core/HW/ProcessorInterface.cpp b/Source/Core/Core/HW/ProcessorInterface.cpp
+index 10cca6c..356f8bc 100644
+--- a/Source/Core/Core/HW/ProcessorInterface.cpp
++++ b/Source/Core/Core/HW/ProcessorInterface.cpp
+@@ -22,6 +22,8 @@
+ #include "VideoCommon/CommandProcessor.h"
+ #include "VideoCommon/Fifo.h"
+ 
++void SentinelBlackBox(const char* fmt, ...);
++
+ namespace ProcessorInterface
+ {
+ constexpr u32 FLIPPER_REV_A [[maybe_unused]] = 0x046500B0;
+@@ -234,6 +236,10 @@ void ProcessorInterfaceManager::SetInterrupt(u32 cause_mask, bool set)
+ 
+   if (set && !(m_interrupt_cause & cause_mask))
+   {
++    static u32 s_bb_last_int;   // (Sentinel measuring build: the Black Box, raise order; a repeat of the last cause not logged)
++    if (cause_mask != s_bb_last_int)
++      ::SentinelBlackBox("int %x\n", cause_mask);
++    s_bb_last_int = cause_mask;
+     DEBUG_LOG_FMT(PROCESSORINTERFACE, "Setting Interrupt {} (set)",
+                   Debug_GetInterruptName(cause_mask));
+   }
+diff --git a/Source/Core/Core/HW/SI/SI_DeviceGCController.cpp b/Source/Core/Core/HW/SI/SI_DeviceGCController.cpp
+index 1f7a7b6..5d354fd 100644
+--- a/Source/Core/Core/HW/SI/SI_DeviceGCController.cpp
++++ b/Source/Core/Core/HW/SI/SI_DeviceGCController.cpp
+@@ -19,6 +19,233 @@
+ #include "Core/System.h"
+ #include "InputCommon/GCPadStatus.h"
+ 
++// ---- Sentinel measuring build, Black Box v2: THE SAME CONTROLLER INPUT as Sentinel's PAD_SCRIPT. tools/blackbox.py
++// turns the script into a plain file (env DOLPHIN_PADSCRIPT): "A <anchor> <disc start> <disc end>" = the disc range of a
++// file whose path holds the anchor's name, "S <field> <anchor or -1> <hi> <lo>" = one step, Sentinel's own SI words.
++// The steps are chosen exactly as runtime/pad.c pad_input_ does. Every change the game sees is logged ("pad 0 hi lo").
++#include <cstdio>
++#include <cstdlib>
++#include <vector>
++void SentinelBlackBox(const char* fmt, ...);
++unsigned SentinelBlackBoxFields();
++void SentinelPadDvdRead(unsigned long long offset);
++void SentinelPadVoiceStart(unsigned addr);
++namespace
++{
++struct SentinelStep
++{
++  unsigned field;
++  int anchor;
++  unsigned hi, lo;
++};
++struct SentinelAnchor
++{
++  bool fired = false;
++  unsigned field = 0;
++  int wait = -1;
++  std::vector<std::pair<unsigned long long, unsigned long long>> ranges;
++  unsigned vaddr = 0, vnth = 0;   // v2.02c2 SOUND CHECKPOINT: fires at the vnth start of the voice whose sample is vaddr
++};
++std::vector<SentinelStep> s_ps_steps;
++std::vector<SentinelAnchor> s_ps_anchors;
++int s_ps_state;   // 0 = not read yet, 1 = on, -1 = off
++unsigned s_ps_last_hi = 1, s_ps_last_lo = 1;
++bool SentinelPadOn()
++{
++  if (s_ps_state == 0)
++  {
++    s_ps_state = -1;
++    const char* p = getenv("DOLPHIN_PADSCRIPT");
++    if (FILE* f = p && *p ? fopen(p, "r") : nullptr)
++    {
++      s_ps_state = 1;
++      char line[256];
++      while (fgets(line, sizeof line, f))
++      {
++        int a;
++        unsigned long long lo, hi;
++        unsigned fld, h, l;
++        if (sscanf(line, "A %d %llx %llx", &a, &lo, &hi) == 3 && a >= 0 && a < 4096)
++        {
++          if (s_ps_anchors.size() <= static_cast<size_t>(a))
++            s_ps_anchors.resize(a + 1);
++          s_ps_anchors[a].ranges.emplace_back(lo, hi);
++        }
++        else if (sscanf(line, "V %d %x %u", &a, &h, &l) == 3 && a >= 0 && a < 4096)
++        {   // v2.02c2: a sound start as a checkpoint - "V <anchor> <sample> <nth>"
++          if (s_ps_anchors.size() <= static_cast<size_t>(a))
++            s_ps_anchors.resize(a + 1);
++          s_ps_anchors[a].vaddr = h;
++          s_ps_anchors[a].vnth = l;
++        }
++        else if (sscanf(line, "W %d %u", &a, &fld) == 2 && a >= 0 && a < 4096)
++        {   // the anchor is expected <fld> fields after the one before it (Sentinel's record): if this game
++            // never reads that file, the anchor fires anyway 300 fields late, so the buttons go on
++          if (s_ps_anchors.size() <= static_cast<size_t>(a))
++            s_ps_anchors.resize(a + 1);
++          s_ps_anchors[a].wait = static_cast<int>(fld);
++        }
++        else if (sscanf(line, "S %u %d %x %x", &fld, &a, &h, &l) == 4)
++        {
++          s_ps_steps.push_back({fld, a, h, l});
++          if (a >= 0 && s_ps_anchors.size() <= static_cast<size_t>(a))
++            s_ps_anchors.resize(a + 1);
++        }
++      }
++      fclose(f);
++    }
++  }
++  return s_ps_state > 0;
++}
++}  // namespace
++void SentinelPadDvdRead(unsigned long long offset)
++{
++  if (!SentinelPadOn())
++    return;
++  for (auto& an : s_ps_anchors)
++    if (!an.fired)
++      for (auto& r : an.ranges)
++        if (offset >= r.first && offset < r.second)
++        {
++          an.fired = true;
++          an.field = SentinelBlackBoxFields();
++          break;
++        }
++}
++void SentinelPadVoiceStart(unsigned addr)
++{   // AX.cpp: a voice started (the Black Box "voice" rule) - count this sample's starts, fire its checkpoint
++  if (!SentinelPadOn())
++    return;
++  static std::vector<std::pair<unsigned, unsigned>> counts;
++  unsigned n = 0;
++  for (auto& c : counts)
++    if (c.first == addr)
++    {
++      n = ++c.second;
++      break;
++    }
++  if (!n)
++  {
++    counts.emplace_back(addr, 1);
++    n = 1;
++  }
++  for (auto& an : s_ps_anchors)
++    if (!an.fired && an.vnth && an.vaddr == addr && an.vnth == n)
++    {
++      an.fired = true;
++      an.field = SentinelBlackBoxFields();
++    }
++}
++static bool SentinelPadStatus(GCPadStatus* st)
++{
++  if (!SentinelPadOn())
++    return false;
++  {
++    const unsigned now0 = SentinelBlackBoxFields();
++    for (size_t k = 0; k < s_ps_anchors.size(); k++)
++    {
++      auto& an = s_ps_anchors[k];
++      if (an.fired)
++        continue;
++      const unsigned prev = k ? s_ps_anchors[k - 1].field : 0;
++      if (an.wait >= 0 && (k == 0 || s_ps_anchors[k - 1].fired) && now0 > prev + an.wait + 300)
++      {
++        an.fired = true;
++        an.field = now0;
++        SentinelBlackBox("padlate %x\n", static_cast<unsigned>(k));
++      }
++      break;
++    }
++  }
++  int last_fired = -1;
++  for (size_t k = 0; k < s_ps_anchors.size(); k++)
++    if (s_ps_anchors[k].fired)
++      last_fired = static_cast<int>(k);
++  unsigned hi = 0x00808080, lo = 0x80800000;
++  const unsigned now = SentinelBlackBoxFields();
++  for (const auto& s : s_ps_steps)
++  {
++    if (s.anchor < last_fired)
++      continue;
++    if (s.anchor >= 0 && !s_ps_anchors[s.anchor].fired)
++      break;
++    if (now >= s.field + (s.anchor >= 0 ? s_ps_anchors[s.anchor].field : 0))
++    {
++      hi = s.hi;
++      lo = s.lo;
++    }
++  }
++  if (hi != s_ps_last_hi || lo != s_ps_last_lo)
++  {
++    SentinelBlackBox("pad 0 %x %x\n", hi, lo);
++    s_ps_last_hi = hi;
++    s_ps_last_lo = lo;
++  }
++  *st = {};
++  st->button = static_cast<u16>((hi >> 16) & 0x1f7f);
++  st->stickX = static_cast<u8>(hi >> 8);
++  st->stickY = static_cast<u8>(hi);
++  st->substickX = static_cast<u8>(lo >> 24);
++  st->substickY = static_cast<u8>(lo >> 16);
++  st->triggerLeft = static_cast<u8>(lo >> 8);
++  st->triggerRight = static_cast<u8>(lo);
++  st->analogA = (st->button & PAD_BUTTON_A) ? 0xff : 0;
++  st->analogB = (st->button & PAD_BUTTON_B) ? 0xff : 0;
++  st->isConnected = true;
++  return true;
++}
++
++// ---- Sentinel measuring build (v2.01z):
++// ports 2-4 get their own scripts (env DOLPHIN_PADSCRIPT_P2 .. _P4, "S <field> -1 <hi> <lo>" lines, no
++// anchors - the same words runtime/pad.c gives PAD_SCRIPT_P2 .. P4)
++static bool SentinelPadStatusPort(int port, GCPadStatus* st)
++{
++  static std::vector<SentinelStep> steps[4];
++  static int state[4];
++  if (port < 1 || port > 3)
++    return false;
++  if (state[port] == 0)
++  {
++    state[port] = -1;
++    char name[32];
++    snprintf(name, sizeof name, "DOLPHIN_PADSCRIPT_P%d", port + 1);
++    const char* p = getenv(name);
++    if (FILE* f = p && *p ? fopen(p, "r") : nullptr)
++    {
++      state[port] = 1;
++      char line[256];
++      int a;
++      unsigned fld, h, l;
++      while (fgets(line, sizeof line, f))
++        if (sscanf(line, "S %u %d %x %x", &fld, &a, &h, &l) == 4)
++          steps[port].push_back({fld, a, h, l});
++      fclose(f);
++    }
++  }
++  if (state[port] < 0)
++    return false;
++  unsigned hi = 0x00808080, lo = 0x80800000;
++  const unsigned now = SentinelBlackBoxFields();
++  for (const auto& s : steps[port])
++    if (now >= s.field)
++    {
++      hi = s.hi;
++      lo = s.lo;
++    }
++  *st = {};
++  st->button = static_cast<u16>((hi >> 16) & 0x1f7f);
++  st->stickX = static_cast<u8>(hi >> 8);
++  st->stickY = static_cast<u8>(hi);
++  st->substickX = static_cast<u8>(lo >> 24);
++  st->substickY = static_cast<u8>(lo >> 16);
++  st->triggerLeft = static_cast<u8>(lo >> 8);
++  st->triggerRight = static_cast<u8>(lo);
++  st->analogA = (st->button & PAD_BUTTON_A) ? 0xff : 0;
++  st->analogB = (st->button & PAD_BUTTON_B) ? 0xff : 0;
++  st->isConnected = true;
++  return true;
++}
++
+ namespace SerialInterface
+ {
+ // --- standard GameCube controller ---
+@@ -144,6 +371,10 @@ GCPadStatus CSIDevice_GCController::GetPadStatus()
+ 
+   // For netplay, the local controllers are polled in GetNetPads(), and
+   // the remote controllers receive their status there as well
++  if (m_device_number == 0 && SentinelPadStatus(&pad_status))
++    return pad_status;   // (Sentinel measuring build: the scripted input, nothing else)
++  if (m_device_number > 0 && SentinelPadStatusPort(m_device_number, &pad_status))
++    return pad_status;   // (ports 2-4: their own scripts)
+   if (!NetPlay::IsNetPlayRunning())
+   {
+     pad_status = Pad::GetStatus(m_device_number);
+diff --git a/Source/Core/Core/HW/VideoInterface.cpp b/Source/Core/Core/HW/VideoInterface.cpp
+index 42e0f35..8c0dca3 100644
+--- a/Source/Core/Core/HW/VideoInterface.cpp
++++ b/Source/Core/Core/HW/VideoInterface.cpp
+@@ -37,6 +37,8 @@
+ #include "VideoCommon/VideoConfig.h"
+ #include "VideoCommon/VideoEvents.h"
+ 
++void SentinelBlackBoxField();   // (Sentinel measuring build: the Black Box, DSP.cpp)
++
+ namespace VideoInterface
+ {
+ VideoInterfaceManager::VideoInterfaceManager(Core::System& system) : m_system(system)
+@@ -871,6 +873,7 @@ void VideoInterfaceManager::OutputField(FieldType field, u64 ticks)
+ 
+ void VideoInterfaceManager::BeginField(FieldType field, u64 ticks)
+ {
++  ::SentinelBlackBoxField();
+   // Outputting the frame at the beginning of scanout reduces latency. This assumes the game isn't
+   // going to change the VI registers while a frame is scanning out.
+   if (Config::Get(Config::GFX_HACK_EARLY_XFB_OUTPUT))
+diff --git a/Source/Core/VideoCommon/BPStructs.cpp b/Source/Core/VideoCommon/BPStructs.cpp
+index 1bcfb84..05e8887 100644
+--- a/Source/Core/VideoCommon/BPStructs.cpp
++++ b/Source/Core/VideoCommon/BPStructs.cpp
+@@ -1,3 +1,5 @@
++#include <cstdlib>
++#include <cstdio>
+ // Copyright 2009 Dolphin Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+@@ -42,6 +44,8 @@
+ #include "VideoCommon/XFStateManager.h"
+ 
+ using namespace BPFunctions;
++void SentinelBlackBox(const char* fmt, ...);
++void SentinelGfxTake(unsigned* draws, unsigned* verts, unsigned* hash);
+ 
+ static constexpr Common::EnumMap<float, GammaCorrection::Invalid2_2> s_gammaLUT = {1.0f, 1.7f, 2.2f,
+                                                                                    2.2f};
+@@ -244,6 +248,8 @@ static void BPWritten(PixelShaderManager& pixel_shader_manager, XFStateManager&
+     // this function
+ 
+     u32 destAddr = bpmem.copyTexDest << 5;
++    if (getenv("SENTINEL_COPYLOG"))
++      fprintf(stderr, "[copy] %08x dest %08x xfb %d\n", bp.newvalue, destAddr, (bp.newvalue >> 14) & 1);
+     u32 destStride = bpmem.copyDestStride << 5;
+ 
+     MathUtil::Rectangle<s32> srcRect;
+@@ -332,6 +338,13 @@ static void BPWritten(PixelShaderManager& pixel_shader_manager, XFStateManager&
+         // here. Not sure if there's a better spot to put this.
+         // the number of lines copied is determined by the y scale * source efb height
+         g_bounding_box->Disable(pixel_shader_manager);
++        ::SentinelBlackBox("xfb %x %x %x\n", destAddr & 0x01ffffe0u, bpmem.copyTexSrcWH.x + 1,
++                           bpmem.copyTexSrcWH.y + 1);   // (Sentinel measuring build: the Black Box)
++        {
++          unsigned gd, gv, gh;
++          ::SentinelGfxTake(&gd, &gv, &gh);
++          ::SentinelBlackBox("gfx %x %x %x\n", gd, gv, gh);
++        }
+ 
+         float yScale;
+         if (PE_copy.scale_invert)
+diff --git a/Source/Core/VideoCommon/TextureCacheBase.cpp b/Source/Core/VideoCommon/TextureCacheBase.cpp
+index b84fceb..b1b2e23 100644
+--- a/Source/Core/VideoCommon/TextureCacheBase.cpp
++++ b/Source/Core/VideoCommon/TextureCacheBase.cpp
+@@ -1,3 +1,5 @@
++#include <cstdio>
++#include <cstdlib>
+ // Copyright 2010 Dolphin Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+@@ -2367,6 +2369,11 @@ void TextureCacheBase::CopyRenderTargetToTexture(FramebufferCopyResolvedData& re
+   }
+ 
+   RcTcacheEntry entry;
++  if (getenv("SENTINEL_COPYLOG"))
++    fprintf(stderr, "[tcopy] dst %08x xfb %d vram %d ram %d %ux%u scaled %ux%u\n", resolved_data.source_data.dest_address,
++            (int)resolved_data.is_xfb, (int)resolved_data.copy_to_vram, (int)resolved_data.copy_to_ram,
++            resolved_data.memory_width, resolved_data.memory_height, resolved_data.scaled_memory_width,
++            resolved_data.scaled_memory_height);
+   if (resolved_data.copy_to_vram)
+   {
+     entry = SetupCopyEntry(g_framebuffer_manager.get(), resolved_data);
+diff --git a/Source/Core/VideoCommon/VertexLoaderManager.cpp b/Source/Core/VideoCommon/VertexLoaderManager.cpp
+index 809b69a..7f29dc9 100644
+--- a/Source/Core/VideoCommon/VertexLoaderManager.cpp
++++ b/Source/Core/VideoCommon/VertexLoaderManager.cpp
+@@ -1,3 +1,5 @@
++#include <cstdio>
++#include <cstdlib>
+ // Copyright 2008 Dolphin Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+@@ -33,6 +35,24 @@
+ #include "VideoCommon/VideoConfig.h"
+ #include "VideoCommon/XFMemory.h"
+ 
++// Sentinel measuring build, Black Box v3: one fingerprint of the frame's draws (count, vertices, FNV-1a of each draw's
++// primitive / vertex format / vertex count), written with the next copy to the video buffer (BPStructs.cpp)
++static unsigned s_gfx_draws, s_gfx_verts, s_gfx_hash = 2166136261u;
++void SentinelGfxDraw(unsigned prim, unsigned vat, unsigned n)
++{
++  s_gfx_draws++;
++  s_gfx_verts += n;
++  s_gfx_hash = (s_gfx_hash ^ (prim << 24 | vat << 16 | (n & 0xffff))) * 16777619u;
++}
++void SentinelGfxTake(unsigned* draws, unsigned* verts, unsigned* hash)
++{
++  *draws = s_gfx_draws;
++  *verts = s_gfx_verts;
++  *hash = s_gfx_hash;
++  s_gfx_draws = s_gfx_verts = 0;
++  s_gfx_hash = 2166136261u;
++}
++
+ namespace VertexLoaderManager
+ {
+ // Used by zfreeze
+@@ -402,6 +422,9 @@ int RunVertices(int vtx_attr_group, OpcodeDecoder::Primitive primitive, int coun
+     return 0;
+   ASSERT(count > 0);
+ 
++  if constexpr (!IsPreprocess)
++    ::SentinelGfxDraw(static_cast<unsigned>(primitive), static_cast<unsigned>(vtx_attr_group),
++                      static_cast<unsigned>(count));   // (Sentinel measuring build: the Black Box's graphics fingerprint)
+   VertexLoaderBase* loader = RefreshLoader<IsPreprocess>(vtx_attr_group);
+ 
+   int size = count * loader->m_vertex_size;
+@@ -455,10 +478,17 @@ int RunVertices(int vtx_attr_group, OpcodeDecoder::Primitive primitive, int coun
+       const int num_loaded = loader->RunVertices(src, dst.GetPointer(), run);
+       src += loader->m_vertex_size * max_vertices;
+ 
++      static int s_dl_n, s_dl_cullall, s_dl_cpuculled;
++      static const bool s_dl_on = getenv("SENTINEL_DRAWLOG") != nullptr;
++      if (s_dl_on && ++s_dl_n % 2000 == 0)
++        fprintf(stderr, "[draws] %d, cull-all %d, all culled on the CPU %d, cullmode %d\n", s_dl_n, s_dl_cullall,
++                s_dl_cpuculled, (int)bpmem.genMode.cull_mode.Value());
++      if (cullall) s_dl_cullall++;
+       if (can_cpu_cull && !cullall)
+       {
+         const bool all_culled =
+             g_vertex_manager->AreAllVerticesCulled(loader, primitive, dst.GetPointer(), num_loaded);
++        if (all_culled) s_dl_cpuculled++;
+         if (!all_culled)
+         {
+           DataReader new_dst = g_vertex_manager->DisableCullAll(stride);
+diff --git a/Source/Core/VideoCommon/VertexManagerBase.cpp b/Source/Core/VideoCommon/VertexManagerBase.cpp
+index 7c1f916..c607267 100644
+--- a/Source/Core/VideoCommon/VertexManagerBase.cpp
++++ b/Source/Core/VideoCommon/VertexManagerBase.cpp
+@@ -1,3 +1,5 @@
++#include <cstdio>
++#include <cstdlib>
+ // Copyright 2010 Dolphin Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+@@ -562,6 +564,17 @@ void VertexManagerBase::Flush()
+   CalculateNormals(VertexLoaderManager::GetCurrentVertexFormat());
+   // Calculate ZSlope for zfreeze
+   const auto used_textures = UsedTextures();
++  {
++    static int s_fl;
++    static const bool s_on = getenv("SENTINEL_DRAWLOG") != nullptr;
++    if (s_on && ++s_fl % 500 == 1)
++      fprintf(stderr, "[flush] %d cull_all %d textures %d indices %u vp %.1f %.1f %.1f %.1f %.1f proj %.3f %.3f %.3f %.3f type %d zmode %08x blend %08x ac %08x scis %08x %08x off %08x\n", s_fl,
++              (int)m_cull_all, (int)used_textures.Count(), m_index_generator.GetIndexLen(), xfmem.viewport.wd,
++              xfmem.viewport.ht, xfmem.viewport.xOrig, xfmem.viewport.yOrig, xfmem.viewport.farZ,
++              xfmem.projection.rawProjection[0], xfmem.projection.rawProjection[2], xfmem.projection.rawProjection[4],
++              xfmem.projection.rawProjection[5], (int)xfmem.projection.type, bpmem.zmode.hex, bpmem.blendmode.hex,
++              bpmem.alpha_test.hex, bpmem.scissorTL.hex, bpmem.scissorBR.hex, bpmem.scissorOffset.hex);
++  }
+   std::vector<std::string> texture_names;
+   Common::SmallVector<u32, 8> texture_units;
+   std::array<SamplerState, 8> samplers;

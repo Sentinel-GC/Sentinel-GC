@@ -1,0 +1,1094 @@
+{
+ "_doc": "",
+ "hunter": {
+  "list": "80404EE8",
+  "first": "18",
+  "stride": 4,
+  "count": 4,
+  "max_offset": "8000",
+  "note": "notes 33: *(r13-0x7c98) = [80404ee8] -> 80683250; +0x18 + 4*i = player i (run8: P1 80967c70)",
+  "names": {
+   "80967df8": "Infinite health",
+   "8096ccf0": "Infinite ammo (clip)"
+  },
+  "seq_cheats": {
+   "_doc": "",
+   "buffer": "A30",
+   "count": "A54",
+   "time": "A58",
+   "cheats": [
+    {
+     "name": "Can't be hurt (the game's own cheat)",
+     "seq": [
+      15,
+      15,
+      0,
+      0,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "Unlimited conviction (the game's own cheat)",
+     "seq": [
+      15,
+      15,
+      11,
+      11,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "Unlimited ammo (the game's own cheat)",
+     "seq": [
+      15,
+      15,
+      0,
+      11,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "All edges (special powers) unlocked",
+     "seq": [
+      15,
+      15,
+      11,
+      0,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "All weapons",
+     "seq": [
+      15,
+      15,
+      0,
+      0,
+      7,
+      7
+     ]
+    },
+    {
+     "name": "Damage boost (the game's own cheat)",
+     "seq": [
+      15,
+      15,
+      11,
+      11,
+      7,
+      7
+     ]
+    },
+    {
+     "name": "Monsters cheat (the game's own; effect not known yet)",
+     "seq": [
+      15,
+      15,
+      0,
+      11,
+      7,
+      7
+     ]
+    },
+    {
+     "name": "Mega damage (the game's own cheat)",
+     "seq": [
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ]
+    }
+   ]
+  },
+  "presets": [
+   {
+    "label": "God mode for player 1 (can't be hurt, unlimited ammo, damage x5)",
+    "needs": [
+     "Can't be hurt (the game's own cheat) - Player 1",
+     "Unlimited ammo (the game's own cheat) - Player 1",
+     "Weapon damage x5"
+    ]
+   },
+   {
+    "label": "Easy mode (enemies and bosses half health, hit half as hard)",
+    "needs": [
+     "Easier: enemies have half health",
+     "Easier: bosses have half health",
+     "Easier: enemies hit half as hard"
+    ]
+   },
+   {
+    "label": "Hard mode (enemies and bosses double health, hit twice as hard, faster)",
+    "needs": [
+     "Harder: enemies have double health",
+     "Harder: bosses have double health",
+     "Harder: enemies hit twice as hard",
+     "Harder: faster enemies"
+    ]
+   }
+  ],
+  "presets_note": "v1.99z one switch each, at the top (tools/gamedata.py clean_list); the game's own cheats renamed in plain words",
+  "opponents": {
+   "type": "monster",
+   "exclude": "^i_",
+   "boss_hp": 1000,
+   "note": "v1.99y Easier / Harder cheats (tools/gamedata.py opponent_cheats): Character Type \"monster\" with weapons, not the innocents (i_*); a boss = HP 1000 or more (War Ghoul 1500, Teddy 1800)"
+  }
+ },
+ "hp2": {
+  "tuning": [
+   {
+    "label": "Engine power x1.5",
+    "files": "Cars/*/car.ini|Cars/*/car_hp.ini",
+    "keys": "^torqueCurve_\\d+$",
+    "mult": 1.5,
+    "with": "carracer.ini"
+   },
+   {
+    "label": "Engine power x2",
+    "files": "Cars/*/car.ini|Cars/*/car_hp.ini",
+    "keys": "^torqueCurve_\\d+$",
+    "mult": 2,
+    "with": "carracer.ini"
+   },
+   {
+    "label": "Less air drag (higher top speed)",
+    "files": "Cars/*/car.ini|Cars/*/car_hp.ini",
+    "keys": "^AeroDragCoefficient$",
+    "mult": 0.5,
+    "with": "carracer.ini"
+   },
+   {
+    "label": "More grip",
+    "files": "Cars/*/car.ini|Cars/*/car_hp.ini",
+    "keys": "^PeakFriction$",
+    "mult": 1.3,
+    "with": "carracer.ini"
+   },
+   {
+    "label": "Lighter car",
+    "files": "Cars/*/car.ini|Cars/*/car_hp.ini",
+    "keys": "^Mass$",
+    "mult": 0.7,
+    "with": "carracer.ini"
+   },
+   {
+    "label": "Every car costs 1 point",
+    "files": "Cars/cars.ini",
+    "keys": "^(nfs)?price$",
+    "set": 1
+   },
+   {
+    "label": "Easier: other racers slower",
+    "files": "AI/racetune.ini",
+    "keys": "^Racer\\.OverallSpeedFactor$",
+    "mult": 0.85,
+    "sections": "^(Beginner|Intermediate|Advanced)$"
+   },
+   {
+    "label": "Harder: other racers faster",
+    "files": "AI/racetune.ini",
+    "keys": "^Racer\\.OverallSpeedFactor$",
+    "mult": 1.2,
+    "sections": "^(Beginner|Intermediate|Advanced)$"
+   },
+   {
+    "label": "Easier: other racers get no catch-up boost",
+    "files": "AI/racetune.ini",
+    "keys": "^Racer\\.Glue\\.(speedup|looserboost)$",
+    "set": 0
+   },
+   {
+    "label": "Harder: other racers never ease off when ahead",
+    "files": "AI/racetune.ini",
+    "keys": "^Racer\\.Glue\\.(slowdown|winnerboost)$",
+    "set": 0
+   },
+   {
+    "label": "Easier: slower police cars (yours too in You're the Cop)",
+    "files": "Cars/*/car_cop.ini",
+    "keys": "^torqueCurve_\\d+$",
+    "mult": 0.8,
+    "with": "carracer.ini"
+   },
+   {
+    "label": "Harder: faster police cars (yours too in You're the Cop)",
+    "files": "Cars/*/car_cop.ini",
+    "keys": "^torqueCurve_\\d+$",
+    "mult": 1.25,
+    "with": "carracer.ini"
+   }
+  ],
+  "tuning_note": "v1.99y tools/gamedata.py tuning_cheats: Cars/<car>/car.ini + car_hp.ini = the player's car (named in hp2f.dol), carracer.ini = computer racers, car_cop.ini = police; AI/racetune.ini Racer.Glue.* = the catch-up (rubber band), OverallSpeedFactor per difficulty"
+ },
+ "mariokartdoubled": {
+  "player_list": [
+   "803CC588",
+   "A0"
+  ],
+  "item_limits": {
+   "bytes": "80355648",
+   "counts": "80355658",
+   "proven": [
+    {
+     "kind": 12,
+     "name": "Golden Mushroom",
+     "safe": 15,
+     "crash": 16,
+     "rec": "auto17 (both Toads, double boxes, Luigi Circuit; race load, 02 #388)"
+    },
+    {
+     "kind": 7,
+     "name": "Chain Chomp",
+     "safe": 7,
+     "crash": 8,
+     "rec": "auto6 (double boxes + all specials, Luigi Circuit; poolprobe, 02 #385)"
+    }
+   ],
+   "_proven_doc": ""
+  },
+  "kart_stats": {
+   "archive": "MRAM.arc",
+   "glob": "setting/*_car*.set",
+   "fields": {
+    "top": [
+     "50",
+     "54"
+    ],
+    "accel": [
+     "58"
+    ]
+   }
+  },
+  "kart_stats_note": "v1.99z setting/<x>_car.set +0x50 / +0x54 top speeds, +0x58 acceleration; copied x the class factor (main.dol 80361D44: 0.9 / 1.0 / 1.15) into the kart body +0x3F0 / +0x3F4 / +0x3F8 at the race start (8029D230) - found from run10 RAM (body +0x3EC = speed now)",
+  "item_limits_note": "v1.99z tools/poolprobe.py: 80355648 = how many of each item kind may be out (byte per kind, the roll refuses more), 80355658 = how many objects the race load builds (u32 per kind, filled by __sinit 8020D6C4) - 02 #377 ITEM POOLS",
+  "sold_out_note": "v1.99z the item rows at weight 1 under the picks - what a sold-out pick gives instead of the game's banana",
+  "player_list_note": "v1.99z: the kart bodies [[803CC588] + 0xA0 + 4 * kart] (kart 0 = player 1) - tools/timerfind.py prefers a way through it",
+  "items": {
+   "sold_out": "mushrooms",
+   "archive": "MRAM.arc",
+   "members": [
+    "item/itemslotlist.dat",
+    "item/itemslotlist1.dat",
+    "item/itemslotlist2.dat"
+   ],
+   "rows": [
+    "green shells",
+    "red shells",
+    "Spiny shells",
+    "bananas",
+    "mushrooms",
+    "triple mushrooms",
+    "stars",
+    "lightning",
+    "fake item boxes",
+    "triple shells",
+    "Bowser shells",
+    "giant bananas",
+    "fireballs",
+    "Bob-ombs",
+    "Yoshi eggs",
+    "Chain Chomps",
+    "Golden Mushrooms",
+    "hearts",
+    "triple shells",
+    "Bowser shells",
+    "giant bananas",
+    "fireballs",
+    "Bob-ombs",
+    "Yoshi eggs",
+    "Chain Chomps",
+    "Golden Mushrooms",
+    "hearts"
+   ],
+   "cpu_tables": [
+    1,
+    3,
+    5
+   ],
+   "needs": {
+    "special": [
+     "Any character can get every special (like King Boo and Petey)",
+     "More specials at once (12 Golden Mushrooms, 6 Chain Chomps, 5 blue shells)",
+     "Two specials in one kart (2 Golden Mushrooms or 2 Chain Chomps)"
+    ],
+    "items": {
+     "stars": [
+      "More specials at once (12 Golden Mushrooms, 6 Chain Chomps, 5 blue shells)"
+     ],
+     "Spiny shells": [
+      "More specials at once (12 Golden Mushrooms, 6 Chain Chomps, 5 blue shells)"
+     ],
+     "lightning": [
+      "Lightning can come out of boxes at any time (no 30-second wait)"
+     ]
+    }
+   },
+   "presets": [
+    {
+     "label": "PRESET: specials only, for everyone",
+     "needs": [
+      "Boxes give: all character specials"
+     ]
+    },
+    {
+     "label": "PRESET: Chain Chomps and Golden Mushrooms only",
+     "needs": [
+      "Boxes give: Chain Chomps (a special)",
+      "Boxes give: Golden Mushrooms (a special)"
+     ]
+    },
+    {
+     "label": "PRESET: Chain Chomp chaos (double boxes, Chain Chomps only)",
+     "needs": [
+      "Boxes give: Chain Chomps (a special)",
+      "Every item box is a double box (two items)"
+     ]
+    },
+    {
+     "label": "PRESET: blue shells only",
+     "needs": [
+      "Boxes give: Spiny shells"
+     ]
+    },
+    {
+     "label": "PRESET: golden mushroom for the whole race (your kart)",
+     "needs": [
+      "Boxes give: Golden Mushrooms (a special)",
+      "Golden Mushrooms never run out (your kart, player 1)"
+     ]
+    },
+    {
+     "label": "PRESET: star for the whole race (your kart)",
+     "needs": [
+      "Boxes give: stars",
+      "A star never ends once you use one (your kart, player 1)"
+     ]
+    },
+    {
+     "label": "PRESET: Chain Chomp for the whole race",
+     "needs": [
+      "Boxes give: Chain Chomps (a special)",
+      "A Chain Chomp never lets go once used (one at a time)"
+     ]
+    },
+    {
+     "label": "PRESET: CPU racers get only Chain Chomps, you keep the normal items",
+     "needs": [
+      "Boxes give: Chain Chomps (a special)",
+      "Your picks count for CPU racers only (you keep the normal items)"
+     ]
+    }
+   ],
+   "program_writes": [
+    {
+     "label": "Any character can get every special (like King Boo and Petey)",
+     "group": "Race rules",
+     "when": "next item box",
+     "writes": [
+      [
+       "803557D0",
+       "8020CD28",
+       "8020D238"
+      ],
+      [
+       "803557D4",
+       "8020CDCC",
+       "8020D2DC"
+      ],
+      [
+       "803557D8",
+       "8020CF04",
+       "8020D550"
+      ]
+     ],
+     "note": "ItemShuffleMgr's function table (main.dol data, 803557C4) gets ItemRndSpecialShuffleMgr's three roll functions (803557AC: the roller King Boo / Petey Piranha karts get, ItemObjMgr::IsSpecialCharacter 8020b560 = character 19 / 20). [address, the program's own value (checked in main.dol), new value]. Proven 2026-11-15 with the player's run10: Luigi rolled triple green shells with the SPECIAL banner."
+    },
+    {
+     "label": "Two specials in one kart (2 Golden Mushrooms or 2 Chain Chomps)",
+     "group": "Race rules",
+     "when": "next item box",
+     "writes": [
+      [
+       "80355FF4",
+       "802160B4",
+       "802160B8"
+      ],
+      [
+       "80355FE0",
+       "802160B4",
+       "802160B8"
+      ]
+     ],
+     "note": "v1.99z The roll refuses every special row when the kart's OTHER hand already holds a special: ItemShuffleMgr's special check (8020CDCC, 8020CE2C) and ItemRndSpecialShuffleMgr's (8020D2DC, 8020D2FC) ask IsSpecialItem (80216090), a jump table by kind at 80355FC4 (main.dol data: 802160B4 = special, 802160B8 = not). Kind 12 (Golden Mushroom, 80355FF4) and kind 7 (Chain Chomp, 80355FE0) are told 'not special' - the only other user of 80216090 (80215EF4, item object set-up) then leaves flag 0x10/0x1000 off these two, and the flag-0x10 reader (80215250) skips kinds 7/8/12 anyway. Before: double box + Golden picks gave every kart Golden + the sold-out stand-in (run10)."
+    },
+    {
+     "label": "Every item box is a double box (two items)",
+     "group": "Race rules",
+     "when": "next race",
+     "excludes": [
+      "Every item box is a single box (one item)"
+     ],
+     "writes": [
+      [
+       "803532EC",
+       "801ED4A0",
+       "801ED4D8"
+      ]
+     ],
+     "note": "GeographyObjMgr's creation table (main.dol data): the entry of object 1 (item box, {0001 0000, NewS<GeoItemBox> 801ED4A0}) gets NewS<GeoDoubleItemBox> (801ED4D8, the entry of object 12). The double box's constructor (801fc898) sets its own function table 80354D48 and kind [+0x10c] = 12; the box-hit code (801fbea0) starts the double roll for kind 12. PROVEN in memory 2026-11-15 (run10, Luigi Circuit, RAM at VI 2000): plain 28 normal + 12 double boxes, with the cheat 0 normal + 40 double. Not yet seen picked up in a run (the replay goes live at the race load and the pressed-script kart misses the boxes) - the player to confirm in play."
+    },
+    {
+     "label": "Every item box is a single box (one item)",
+     "group": "Race rules",
+     "when": "next race",
+     "writes": [
+      [
+       "803532F8",
+       "801ED4D8",
+       "801ED4A0"
+      ]
+     ],
+     "note": "The other way round object 12's entry (double box) gets NewS<GeoItemBox>. PROVEN in memory (run10, Luigi Circuit, VI 2000): 40 normal boxes (kind 1), 0 double. With BOTH box cheats on the two kinds swap places."
+    },
+    {
+     "label": "Golden Mushrooms never run out (your kart, player 1)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802BC8A4",
+       "3880012C"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000060",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "KartCtrl-side item block per kart: [[803CC588 (r13 - 0x4E98)] + 0x60 + 4 * kart] -> +0x4C u32 timer, +0x50 bit 0 'golden mushroom running', +0x54 the ItemObj. The first use sets the timer to 300 frames (5 s; li r4,300 at 802BC8A4 - code, so not a data write); 802BC340 counts it down while bit 0 is set and at 0 takes the item away (ItemObj state 10). The cheat holds the timer at 300 every field (a timer that is not running is left alone by the game: bit 0 clear). FOUND 2026-11-15 from memory snapshots of run10 with golden mushrooms only (81488DB0: 300 -> 0 over 2703..3012, item gone at ~3012)."
+    },
+    {
+     "label": "Golden Mushrooms never run out (player 2's kart)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802BC8A4",
+       "3880012C"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000064",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "kart 1. The game numbers the human karts first (kart 0 = player 1 PROVEN in run10; players 2-4 = karts 1-3 when each player has an own kart - from the game's set-up order, NOT yet seen in a run; with fewer human karts that kart is a CPU racer; two players on ONE kart share kart 0)."
+    },
+    {
+     "label": "Golden Mushrooms never run out (player 3's kart)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802BC8A4",
+       "3880012C"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000068",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "kart 2. The game numbers the human karts first (kart 0 = player 1 PROVEN in run10; players 2-4 = karts 1-3 when each player has an own kart - from the game's set-up order, NOT yet seen in a run; with fewer human karts that kart is a CPU racer; two players on ONE kart share kart 0)."
+    },
+    {
+     "label": "Golden Mushrooms never run out (player 4's kart)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802BC8A4",
+       "3880012C"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 0000006C",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "kart 3. The game numbers the human karts first (kart 0 = player 1 PROVEN in run10; players 2-4 = karts 1-3 when each player has an own kart - from the game's set-up order, NOT yet seen in a run; with fewer human karts that kart is a CPU racer; two players on ONE kart share kart 0)."
+    },
+    {
+     "label": "Golden Mushrooms never run out (everyone)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802BC8A4",
+       "3880012C"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000060",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000064",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000068",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 0000006C",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000070",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000074",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 00000078",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 0000007C",
+      "GECKO DE000000 80008180",
+      "GECKO 3200004C 00000000",
+      "GECKO 1400004C 0000012C",
+      "GECKO E0000000 80008000"
+     ]
+    },
+    {
+     "label": "More specials at once (12 Golden Mushrooms, 6 Chain Chomps, 5 blue shells)",
+     "group": "Race rules",
+     "when": "next race",
+     "writes": [
+      [
+       "80355648",
+       "0F040F0F",
+       "0F050F0F"
+      ],
+      [
+       "8035564C",
+       "050B0301",
+       "050B0506"
+      ],
+      [
+       "80355650",
+       "05050104",
+       "05050105"
+      ],
+      [
+       "80355654",
+       "02010209",
+       "0C050509"
+      ],
+      [
+       "8035565C",
+       "00000000",
+       "00000005"
+      ],
+      [
+       "80355670",
+       "00000000",
+       "00000005"
+      ],
+      [
+       "80355674",
+       "00000000",
+       "00000006"
+      ],
+      [
+       "80355684",
+       "00000000",
+       "00000005"
+      ],
+      [
+       "80355688",
+       "00000000",
+       "0000000C"
+      ],
+      [
+       "8035568C",
+       "00000000",
+       "00000005"
+      ],
+      [
+       "80355690",
+       "00000000",
+       "00000005"
+      ]
+     ],
+     "note": "TWO tables, by item kind: 80355648 bytes = how many of a kind may be out before the roll refuses it (calcSlot 8020C8E4: max - in use - rolling; refused -> the fallback banana), program data [15 green, 4 Bowser shell, 15 red, 15 banana, 5 giant banana, 11 mushroom, 3 star, 1 Chain Chomp, 5 Bob-omb, 5 fireball, 1 lightning, 4 Yoshi egg, 2 Golden Mushroom, 1 Spiny, 2 heart, 9 fake box]; 80355658 u32 = how many objects createAllObj (80208658) builds per kind at the race load - filled at start-up by __sinit_ItemObjMgr (8020D6C4) from the bytes (so main.dol holds 0 there: the 'own value' of those writes is 0), RAM: [15,4,15,20,5,21,3,1,5,5,1,4,2,1,2,9]. The cheat sets kinds 1,4,6,7,8,9,11,12,13,14 to 8 in both. LIGHTNING (kind 10) stays 1: 8 lightning objects ABORT the race load (guest lr 8013723C, tested). PROVEN (run10, Luigi Circuit, 8 karts): 8 objects of each kind in RAM, no crash to field 4200; Chain Chomp + Golden only: 2-3 Chain Chomps in use at once (before: 1); Spiny only: 8 Spiny objects, several thrown, no fallback bananas at 3200 / 3600. Other courses NOT run (each object needs heap). (a crash in play, auto6.rec, 02 #383): 8 each CRASHED the race load (Luigi Circuit, Luigi2.arc, set-up: double boxes + all specials) - 6 and 4 ran; lowered to 5 each (a margin for bigger courses). tools/poolprobe.py on the auto6 race with 16 golden + 5 others: Chain Chomps 7 SAFE, 8 CRASH (the same abort, guest lr 80043BC0) -> 6 (one spare). Golden Mushrooms 16 (8 karts x 2 hands) - the crash race ran with 16 golden + 5 of the others (and with 8). CORRECTION: the limit is the item heap - all of {1,4,6,7,8,9,11,12,13,14} at 8 (161 objects, stock 113) ran, but 173 / 183 / 193 objects (fireballs 20 / 40, shells 24) ABORT the race load (guest lr 80136EC8, stack smashed). So only the kinds that are 1-4 in the game go to 8: Bowser shell, star, Chain Chomp, Yoshi egg, Golden Mushroom, Spiny, heart (152 objects); Bob-omb / giant banana stay 5; FIREBALLS stay one set at a time (a fireball special takes 5 of the 5 fireball objects) and triple shells five sets (3 of 15 green shells)."
+    },
+    {
+     "label": "A star never ends once you use one (your kart, player 1)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802C7A18",
+       "380001C2"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000A0",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "The kart body [[803CC588] + 0xA0 + 4 * kart] holds at +0xD4 a small object {body, u16 timer at +6}: using a star sets 450 frames (7.5 s; li r0,0x1C2 at 802C7A18 - code; 360 in one mode) and the state flag body + 0x574 |= 0x40000. The cheat tops the timer up to 450 while it is running (if u16 != 0), so a kart WITHOUT a star is not touched. FOUND + PROVEN 2026-11-16 by the snapshot method (run10, stars only): 814886FA 435 -> 0 over fields 2720..3160; with the cheat kart 0's timer is 450 and the star flag still set at field 4200 (25 s after the use), a CPU kart (no cheat) 147 -> gone."
+    },
+    {
+     "label": "A star never ends once used (everyone)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802C7A18",
+       "380001C2"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000A0",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000A4",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000A8",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000AC",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000B0",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000B4",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000B8",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000BC",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000D4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000006 00000000",
+      "GECKO 12000006 000001C2",
+      "GECKO E0000000 80008000"
+     ]
+    },
+    {
+     "label": "A boost never ends once started (your kart, player 1)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802A9648",
+       "B01F0596"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000A0",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "v1.99z the kart body [[803CC588] + 0xA0 + 4 * kart] + 0x596 = the boost timer (u16 frames; mushroom / start / drift boosts set it, 802A9648 counts it down). The cheat tops it up to 80 while it runs (if u16 != 0), so any boost - a mushroom, a start boost, a drift boost - keeps going; a kart that has not boosted is not touched. run10 (everyone): timer 80 in 7 of 8 karts at fields 3000-4200, speeds 147-156 (boost speed), a kart hit loses it (0, then the next boost holds again), no crash; NOT judged with pictures (whether a kart that never stops boosting stays on the track) - the player to try."
+    },
+    {
+     "label": "A boost never ends once started (everyone)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "802A9648",
+       "B01F0596"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000A0",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000A4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000A8",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000AC",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000B0",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000B4",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000B8",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000",
+      "GECKO 48000000 803CC588",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 000000BC",
+      "GECKO DE000000 80008180",
+      "GECKO 3A000596 00000000",
+      "GECKO 12000596 00000050",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "the same for all 8 karts (CPU too)"
+    },
+    {
+     "label": "A Chain Chomp never lets go once used (one at a time)",
+     "group": "Items that never run out",
+     "when": "at once",
+     "guard": [
+      [
+       "803568E8",
+       "80223114"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CBF40",
+      "GECKO DE000000 80008180",
+      "GECKO 58010000 0000053C",
+      "GECKO DE000000 80008180",
+      "GECKO 34000424 00000028",
+      "GECKO 14000424 00000028",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "FOUND 2026-11-16 by tools/timerfind.py (02 #382): the Chain Chomp counts UP (ItemWanWan + 0x11C, 0 -> ~860 frames, then it leaves); [[803CBF40] + 0x53C] + 0x424 reaches it (the item manager). The cheat holds it at 40 while it is over 40. PROVEN in a run: the Chain Chomp still pulling (state 2, counter 40) at field 5200, 42 s after it was used (it normally lets go after ~14 s). Only the FIRST Chain Chomp object: with 'More specials at once' the other seven are not held (their way not found yet). guard: a word of ItemWanWan's function table."
+    },
+    {
+     "label": "Lightning can come out of boxes at any time (no 30-second wait)",
+     "group": "Race rules",
+     "when": "next item box",
+     "writes": [
+      [
+       "803C9E18",
+       "07080001",
+       "00000001"
+      ]
+     ],
+     "lines": [
+      "GECKO 48000000 803CBF40",
+      "GECKO DE000000 80008180",
+      "GECKO 1400080C 00000000",
+      "GECKO E0000000 80008000"
+     ],
+     "note": "ItemObjMgr::setThunderDisableUseCounter (8020b4b0) loads the lightning block [ItemObjMgr + 0x80c] from the 16-bit constant at r13 - 0x7608 = 803C9E18 (0x0708 = 1800 frames = 30 s; the next 16 bits, 1, are another mode's and stay); the roll skips lightning (row kind 10) while the counter runs (8020c7ec). The GECKO lines hold the running counter at 0 too ([803CBF40 = r13 - 0x54e0, the ItemObjMgr] + 0x80c), so it works in a race already running. Found 2026-11-15 (lightning-only gave a banana 9 s into the race); PROVEN: run10 replay, counter zeroed at VI 2590, lightning-only -> LIGHTNING in the item window in 1st place."
+    }
+   ],
+   "specials": [
+    "fireballs",
+    "Bowser shells",
+    "giant bananas",
+    "triple shells",
+    "Bob-ombs",
+    "Yoshi eggs",
+    "Chain Chomps",
+    "Golden Mushrooms",
+    "hearts"
+   ],
+   "only": [
+    "red shells",
+    "Spiny shells",
+    "lightning",
+    "mushrooms",
+    "Golden Mushrooms",
+    "stars",
+    "green shells",
+    "bananas",
+    "triple shells"
+   ],
+   "note": "rows = the game's row -> item list at 0x803556f8 (main.dol): 0 green 2 red 13 Spiny 3 banana 5 mushroom 18 triple mushroom 6 star 10 lightning 15 fake box, then the 9 character specials twice (17 fireballs, 1 Bowser shell, 4 giant banana, 21 triple shells, 8 Bob-omb, 11 Yoshi egg, 7 Chain Chomp, 12 Golden Mushroom, 14 heart); tables 1/3/5 = the CPU's (loadSlotData: mSlotListEnemy). Found 2026-11-15.",
+   "sold_out_switch": {
+    "word": "80001F00",
+    "value": 4,
+    "_doc": ""
+   }
+  }
+ },
+ "nightfire": {
+  "note": "notes 04 Cheats: found 2026-11-16 from cloud runs (castle): [802956F4] = Bond's object (80b96dec every run)",
+  "player_ptr": "802956F4",
+  "jump": {
+   "_doc": "",
+   "speed": "118",
+   "v0": 3.92,
+   "first_min": 3.43,
+   "flag": "80001F00",
+   "heights": [
+    1.25,
+    1.5,
+    2,
+    3,
+    5,
+    10,
+    50
+   ],
+   "midair": {
+    "_doc": "",
+    "pad": "8024C23C",
+    "bit": "0800",
+    "prev": "80001F20",
+    "heights": [
+     0.5,
+     1,
+     2,
+     3,
+     5
+    ],
+    "used": "80001F24",
+    "air": "80001F28"
+   }
+  },
+  "ammo_slots": {
+   "_doc": "",
+   "first": "230",
+   "stride": 12,
+   "count": 16,
+   "clip": 5,
+   "owned": 6,
+   "reserve": [
+    "1E0"
+   ],
+   "scratch": "80001F40",
+   "flags": "80001F80"
+  },
+  "health": {
+   "_doc": "",
+   "offset": "8F0",
+   "full": 100.0,
+   "fall_guard": {
+    "_doc": "",
+    "word": "80001F10",
+    "count": "80001F14",
+    "frames": 10
+   }
+  },
+  "weapons": {
+   "_doc": "",
+   "defs": "802B6FD4",
+   "stride": 268,
+   "is_weapon": "4",
+   "slot": "2",
+   "skin": "DC",
+   "clip_size": "92",
+   "inv": "F0",
+   "owned": "13A",
+   "clip": "138",
+   "loaded_fn": "80051B64",
+   "first": 1,
+   "last": 69,
+   "clip_sizes": {
+    "2": 7,
+    "3": 7,
+    "4": 7,
+    "5": 7,
+    "6": 16,
+    "7": 16,
+    "8": 16,
+    "9": 16,
+    "10": 18,
+    "11": 18,
+    "12": 18,
+    "13": 36,
+    "14": 9,
+    "15": 9,
+    "16": 7,
+    "17": 3,
+    "18": 32,
+    "19": 32,
+    "20": 21,
+    "21": 21,
+    "22": 30,
+    "23": 30,
+    "24": 30,
+    "25": 30,
+    "26": 30,
+    "27": 6,
+    "28": 8,
+    "29": 8,
+    "30": 5,
+    "31": 5,
+    "32": 5,
+    "33": 5,
+    "34": 10,
+    "35": 10,
+    "36": 5,
+    "37": 5,
+    "38": 5,
+    "39": 5,
+    "40": 10,
+    "41": 10,
+    "42": 6,
+    "43": 6,
+    "44": 4,
+    "45": 4,
+    "46": 4,
+    "47": 4,
+    "48": 4,
+    "49": 4,
+    "67": 5,
+    "68": 5
+   },
+   "spawn_word": "80001FC0",
+   "_spawn": "",
+   "program": [
+    "/home/user/import/nightfire/files/Nightfire.elf"
+   ],
+   "first_record": "00010001010000000000000040a00000"
+  },
+  "gravity": {
+   "_doc": "",
+   "addr": "802BE83C",
+   "value": -9.8,
+   "levels": [
+    0.25,
+    0.5,
+    0.75,
+    1.5,
+    2.0
+   ],
+   "flag": "80001F2C"
+  }
+ }
+}

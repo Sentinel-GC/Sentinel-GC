@@ -1,0 +1,7958 @@
+{
+ "game": "legendofzeldatwi",
+ "port": "Dusklight (TakaRikka/dusk 77705f8, CC0)",
+ "when": "2026-12-05",
+ "_why": "",
+ "blocks": 1665,
+ "in_a_function": 1336,
+ "placed": 1304,
+ "not_placed": 32,
+ "by_kind": {
+  "other": 626,
+  "menus / settings / mods": 534,
+  "frame rate / timing": 161,
+  "graphics": 131,
+  "saves / files": 82,
+  "sound": 52,
+  "input / controls": 31,
+  "camera": 25,
+  "byte order / 64-bit": 16,
+  "widescreen / aspect": 7
+ },
+ "routines": [
+  {
+   "name": "dMeter2Draw_c::draw",
+   "file": "d/d_meter2_draw.cpp",
+   "blocks": 49,
+   "kinds": {
+    "other": 38,
+    "menus / settings / mods": 8,
+    "sound": 3
+   },
+   "where": [
+    "main.dol:8021151c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dName_c::_move",
+   "file": "d/d_name.cpp",
+   "blocks": 43,
+   "kinds": {
+    "menus / settings / mods": 23,
+    "other": 15,
+    "input / controls": 3,
+    "sound": 2
+   },
+   "where": [
+    "main.dol:8024e9a0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMP_Reader",
+   "file": "d/actor/d_a_movie_player.cpp",
+   "blocks": 36,
+   "kinds": {
+    "other": 19,
+    "sound": 11,
+    "graphics": 5,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_movie_player.rel:00003348"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::screenSet",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 22,
+   "kinds": {
+    "menus / settings / mods": 18,
+    "other": 4
+   },
+   "where": [
+    "main.dol:801e5678"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daItem_c::_daItem_create",
+   "file": "d/actor/d_a_obj_item.cpp",
+   "blocks": 21,
+   "kinds": {
+    "other": 13,
+    "menus / settings / mods": 6,
+    "sound": 2
+   },
+   "where": [
+    "main.dol:8015b7d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tSequenceProcessor::do_isReady",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 20,
+   "kinds": {
+    "menus / settings / mods": 12,
+    "other": 4,
+    "input / controls": 2,
+    "graphics": 2
+   },
+   "where": [
+    "main.dol:8022bb7c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::execute",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 17,
+   "kinds": {
+    "other": 9,
+    "input / controls": 4,
+    "menus / settings / mods": 2,
+    "frame rate / timing": 2
+   },
+   "where": [
+    "main.dol:800c8700"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::nextType",
+   "file": "d/d_camera.cpp",
+   "blocks": 16,
+   "kinds": {
+    "camera": 8,
+    "frame rate / timing": 3,
+    "other": 2,
+    "widescreen / aspect": 2,
+    "input / controls": 1
+   },
+   "where": [
+    "main.dol:80163d5c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgFlow_c::setNodeIndex",
+   "file": "d/d_msg_flow.cpp",
+   "blocks": 15,
+   "kinds": {
+    "other": 10,
+    "menus / settings / mods": 5
+   },
+   "where": [
+    "main.dol:8024a7cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "COutFont_c::draw",
+   "file": "d/d_msg_out_font.cpp",
+   "blocks": 13,
+   "kinds": {
+    "menus / settings / mods": 13
+   },
+   "where": [
+    "main.dol:80226db0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2_c::checkStatus",
+   "file": "d/d_meter2.cpp",
+   "blocks": 13,
+   "kinds": {
+    "other": 12,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8021f7b0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoGph_Painter",
+   "file": "m_Do/m_Do_graphic.cpp",
+   "blocks": 13,
+   "kinds": {
+    "menus / settings / mods": 5,
+    "frame rate / timing": 3,
+    "camera": 3,
+    "widescreen / aspect": 1,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8000a604"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dComIfGs_isStageTbox",
+   "file": "d/d_com_inf_game.cpp",
+   "blocks": 12,
+   "kinds": {
+    "saves / files": 10,
+    "other": 2
+   },
+   "where": [
+    "main.dol:8002d598"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "demo_camera",
+   "file": "d/actor/d_a_b_bq.cpp",
+   "blocks": 12,
+   "kinds": {
+    "frame rate / timing": 5,
+    "widescreen / aspect": 3,
+    "menus / settings / mods": 2,
+    "other": 2
+   },
+   "where": [
+    "d_a_b_bq.rel:00002f6c",
+    "d_a_b_gm.rel:00002e60",
+    "d_a_b_gnd.rel:00006e44",
+    "d_a_b_ob.rel:00005590"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dMenu_Ring_c::getStickInfo",
+   "file": "d/d_menu_ring.cpp",
+   "blocks": 11,
+   "kinds": {
+    "frame rate / timing": 3,
+    "input / controls": 2,
+    "menus / settings / mods": 2,
+    "other": 2,
+    "sound": 1,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801eb624"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procHangStartInit",
+   "file": "d/actor/d_a_alink_hang.inc",
+   "blocks": 10,
+   "kinds": {
+    "menus / settings / mods": 10
+   },
+   "where": [
+    "main.dol:800faa7c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::screenSet",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 9,
+   "kinds": {
+    "saves / files": 6,
+    "menus / settings / mods": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:801ef904"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::screenSet",
+   "file": "d/d_file_select.cpp",
+   "blocks": 8,
+   "kinds": {
+    "menus / settings / mods": 6,
+    "other": 2
+   },
+   "where": [
+    "main.dol:8018ada0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_drawHousi",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 8,
+   "kinds": {
+    "graphics": 5,
+    "other": 2,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:8006653c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::dMenu_Fmap2DTop_c",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 8,
+   "kinds": {
+    "menus / settings / mods": 7,
+    "other": 1
+   },
+   "where": [
+    "main.dol:801d5bd0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMpath_c::setPointer",
+   "file": "d/d_map_path_dmap.cpp",
+   "blocks": 7,
+   "kinds": {
+    "byte order / 64-bit": 7
+   },
+   "where": [
+    "main.dol:8003f810",
+    "main.dol:8003fa40"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dMsgFlow_c::checkOpenDoor",
+   "file": "d/d_msg_flow.cpp",
+   "blocks": 7,
+   "kinds": {
+    "other": 5,
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:8024a13c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::changeLink",
+   "file": "d/actor/d_a_alink_wolf.inc",
+   "blocks": 7,
+   "kinds": {
+    "other": 3,
+    "menus / settings / mods": 2,
+    "graphics": 1,
+    "camera": 1
+   },
+   "where": [
+    "main.dol:80126f3c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMant_packet_c::draw",
+   "file": "d/actor/d_a_mant.cpp",
+   "blocks": 7,
+   "kinds": {
+    "graphics": 5,
+    "other": 1,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_mant.rel:00000078"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_drawLenzflare",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 6,
+   "kinds": {
+    "graphics": 4,
+    "menus / settings / mods": 1,
+    "camera": 1
+   },
+   "where": [
+    "main.dol:8006444c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::_draw",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 6,
+   "kinds": {
+    "menus / settings / mods": 5,
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b5d70"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::draw",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 6,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 2,
+    "graphics": 1,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:801bab10"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "setIndirectTex",
+   "file": "d/d_resorce.cpp",
+   "blocks": 6,
+   "kinds": {
+    "graphics": 3,
+    "other": 3
+   },
+   "where": [
+    "main.dol:8003a490"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dBrightCheck_c::screenSet",
+   "file": "d/d_bright_check.cpp",
+   "blocks": 5,
+   "kinds": {
+    "menus / settings / mods": 3,
+    "other": 2
+   },
+   "where": [
+    "main.dol:80193030"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::screenSet",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 5,
+   "kinds": {
+    "menus / settings / mods": 3,
+    "other": 2
+   },
+   "where": [
+    "main.dol:801b074c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daKey_c::create",
+   "file": "d/actor/d_a_obj_smallkey.cpp",
+   "blocks": 5,
+   "kinds": {
+    "other": 3,
+    "saves / files": 2
+   },
+   "where": [
+    "d_a_obj_smallkey.rel:00000a24"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjLife_c::create",
+   "file": "d/actor/d_a_obj_life_container.cpp",
+   "blocks": 5,
+   "kinds": {
+    "other": 3,
+    "saves / files": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_obj_life_container.rel:00000880"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "koro2_game",
+   "file": "d/actor/d_a_mg_fshop.cpp",
+   "blocks": 5,
+   "kinds": {
+    "input / controls": 4,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_fshop.rel:000015dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "trimming",
+   "file": "m_Do/m_Do_graphic.cpp",
+   "blocks": 5,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 2,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:800091c0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::getEvStringData",
+   "file": "d/d_ev_camera.cpp",
+   "blocks": 4,
+   "kinds": {
+    "frame rate / timing": 3,
+    "camera": 1
+   },
+   "where": [
+    "main.dol:8008933c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_shadowControl_c::imageDraw",
+   "file": "d/d_drawlist.cpp",
+   "blocks": 4,
+   "kinds": {
+    "graphics": 3,
+    "other": 1
+   },
+   "where": [
+    "main.dol:800557c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::copyDataToSelectMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 2
+   },
+   "where": [
+    "main.dol:801884d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::dataSelectMoveAnime",
+   "file": "d/d_file_select.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 2
+   },
+   "where": [
+    "main.dol:80185de0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::menuSelectMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 2
+   },
+   "where": [
+    "main.dol:80186f98"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFlower_packet_c::draw",
+   "file": "d/actor/d_flower.inc",
+   "blocks": 4,
+   "kinds": {
+    "graphics": 4
+   },
+   "where": [
+    "d_a_grass.rel:0000614c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_drawStar",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 4,
+   "kinds": {
+    "graphics": 3,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800685dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::screenSetMenu",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 4,
+   "kinds": {
+    "other": 2,
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801df010"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::_draw",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 4,
+   "kinds": {
+    "other": 3,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e36cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::saveSelectMoveAnime",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 4,
+   "kinds": {
+    "saves / files": 2,
+    "other": 2
+   },
+   "where": [
+    "main.dol:801f3e30"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Info_c::getStringLength",
+   "file": "d/d_meter2_info.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 4
+   },
+   "where": [
+    "main.dol:8021c6a4",
+    "main.dol:8021c7fc"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dMeterButton_c::draw",
+   "file": "d/d_meter_button.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 2
+   },
+   "where": [
+    "main.dol:80202240"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnHowl_c::drawWave",
+   "file": "d/d_msg_scrn_howl.cpp",
+   "blocks": 4,
+   "kinds": {
+    "other": 3,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80242198"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSelect_cursor_c::update",
+   "file": "d/d_select_cursor.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 3,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80194cc0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procFrontRollInit",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 2
+   },
+   "where": [
+    "main.dol:800c494c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procSideRollInit",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 2
+   },
+   "where": [
+    "main.dol:800c5328"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setSelectEquipItem",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 4,
+   "kinds": {
+    "other": 4
+   },
+   "where": [
+    "main.dol:800a4910"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjBossWarp_c::demoProc",
+   "file": "d/actor/d_a_obj_bosswarp.cpp",
+   "blocks": 4,
+   "kinds": {
+    "other": 2,
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "d_a_obj_bosswarp.rel:000014d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "drawVrkumo",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 4,
+   "kinds": {
+    "graphics": 2,
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8006a090"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fopAcM_entrySolidHeap_",
+   "file": "f_op/f_op_actor_mng.cpp",
+   "blocks": 4,
+   "kinds": {
+    "other": 3,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8001a1e8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMch_Create",
+   "file": "m_Do/m_Do_machine.cpp",
+   "blocks": 4,
+   "kinds": {
+    "other": 3,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8000bd44"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "phase_1",
+   "file": "d/d_s_logo.cpp",
+   "blocks": 4,
+   "kinds": {
+    "menus / settings / mods": 3,
+    "sound": 1
+   },
+   "where": [
+    "main.dol:8002cdb8",
+    "main.dol:802579bc",
+    "main.dol:802587a4",
+    "main.dol:80259d84"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "STControl::checkTrigger",
+   "file": "d/d_lib.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 2,
+    "input / controls": 1
+   },
+   "where": [
+    "main.dol:8003219c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dAttention_c::Draw",
+   "file": "d/d_attention.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 2,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80072bd4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::updatePad",
+   "file": "d/d_camera.cpp",
+   "blocks": 3,
+   "kinds": {
+    "camera": 1,
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801617b0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dEvDtBase_c::init",
+   "file": "d/d_event_data.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 2,
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:80046138",
+    "main.dol:8004616c"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dFile_select_c::menuSelectStart",
+   "file": "d/d_file_select.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "sound": 1,
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:801868ec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_drawSun",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 3,
+   "kinds": {
+    "graphics": 2,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80063670"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_evil_draw",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 3,
+   "kinds": {
+    "graphics": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:8006e6b0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_lenzflare_move",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 3,
+   "kinds": {
+    "camera": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:8005ba48"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenuMapCommon_c::drawIcon",
+   "file": "d/d_menu_map_common.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 3
+   },
+   "where": [
+    "main.dol:801c38e4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::_create",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 3
+   },
+   "where": [
+    "main.dol:801afea4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Dmap_c::_draw",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 3
+   },
+   "where": [
+    "main.dol:801be7e0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::draw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:801cff34"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::_move",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 3,
+   "kinds": {
+    "graphics": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:801c74a8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Insect_c::_draw",
+   "file": "d/d_menu_insect.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 2,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d8760"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Draw_c::dMeter2Draw_c",
+   "file": "d/d_meter2_draw.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 3
+   },
+   "where": [
+    "main.dol:8020fab4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterMap_c::draw",
+   "file": "d/d_meter_map.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8020df68"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::setMessageIndex",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 3,
+   "kinds": {
+    "camera": 1,
+    "menus / settings / mods": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80233d04"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnHowl_c::exec",
+   "file": "d/d_msg_scrn_howl.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 3
+   },
+   "where": [
+    "main.dol:80241a70"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgUnit_c::setTag",
+   "file": "d/d_msg_unit.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80238cec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnLogo_c::dvdDataLoad",
+   "file": "d/d_s_logo.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 2,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80257fec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSv_player_status_a_c::getRupeeMax",
+   "file": "d/d_save.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 3
+   },
+   "where": [
+    "main.dol:80032aa8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkAcceptWarp",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:8011f658"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setDamagePoint",
+   "file": "d/actor/d_a_alink_damage.inc",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 3
+   },
+   "where": [
+    "main.dol:800d72bc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setHorseStirrup",
+   "file": "d/actor/d_a_alink_horse.inc",
+   "blocks": 3,
+   "kinds": {
+    "other": 2,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:800ed310"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_YM_c::executeDown",
+   "file": "d/actor/d_a_e_ym.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 3
+   },
+   "where": [
+    "d_a_e_ym.rel:00003404"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daHorse_c::callHorseSubstance",
+   "file": "d/actor/d_a_horse.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 3
+   },
+   "where": [
+    "d_a_horse.rel:00009390"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMant_Execute",
+   "file": "d/actor/d_a_mant.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 2,
+    "graphics": 1
+   },
+   "where": [
+    "d_a_mant.rel:000012c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMidna_c::createHeap",
+   "file": "d/actor/d_a_midna.cpp",
+   "blocks": 3,
+   "kinds": {
+    "graphics": 3
+   },
+   "where": [
+    "d_a_midna.rel:000006c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "damage_check",
+   "file": "d/actor/d_a_b_gnd.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 3
+   },
+   "where": [
+    "d_a_b_bh.rel:000030d4",
+    "d_a_b_bq.rel:00000980",
+    "d_a_b_gm.rel:00000854",
+    "d_a_b_gnd.rel:00004f98"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dmg_rod_Execute",
+   "file": "d/actor/d_a_mg_rod.cpp",
+   "blocks": 3,
+   "kinds": {
+    "input / controls": 2,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_rod.rel:0000fe18"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "drawCloudShadow",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 3,
+   "kinds": {
+    "graphics": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:8006950c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "drawDepth2",
+   "file": "m_Do/m_Do_graphic.cpp",
+   "blocks": 3,
+   "kinds": {
+    "graphics": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80008630"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fapGm_Execute",
+   "file": "f_ap/f_ap_game.cpp",
+   "blocks": 3,
+   "kinds": {
+    "other": 2,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80018a6c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCd_Ctrl_c::store",
+   "file": "m_Do/m_Do_MemCard.cpp",
+   "blocks": 3,
+   "kinds": {
+    "saves / files": 2,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80016bd4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoPrintf_VReport",
+   "file": "m_Do/m_Do_printf.cpp",
+   "blocks": 3,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "other": 1,
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80006a10"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "messageSet",
+   "file": "d/d_error_msg.cpp",
+   "blocks": 3,
+   "kinds": {
+    "graphics": 2,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8009cb88"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2SoundMgr::startSound",
+   "file": "Z2AudioLib/Z2SoundMgr.cpp",
+   "blocks": 2,
+   "kinds": {
+    "sound": 2
+   },
+   "where": [
+    "main.dol:802a9ee8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2SoundObjMgr::searchEnemy",
+   "file": "Z2AudioLib/Z2SoundObjMgr.cpp",
+   "blocks": 2,
+   "kinds": {
+    "sound": 2
+   },
+   "where": [
+    "main.dol:802bf994"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "cc_at_check",
+   "file": "d/d_cc_uty.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:80087c04"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::CalcTrimSize",
+   "file": "d/d_camera.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80163034"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::Run",
+   "file": "d/d_camera.cpp",
+   "blocks": 2,
+   "kinds": {
+    "camera": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:801622b4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDemo_c::start",
+   "file": "d/d_demo.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:80039b6c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_GameOverScrnDraw_c::draw",
+   "file": "d/d_gameover.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8019bcf4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_TimerScrnDraw_c::drawPikari",
+   "file": "d/d_timer.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:80260b54"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_shadowControl_c::draw",
+   "file": "d/d_drawlist.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80055a14"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_shadowControl_c::init",
+   "file": "d/d_drawlist.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:80055684"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_shadowReal_c::imageDraw",
+   "file": "d/d_drawlist.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 2
+   },
+   "where": [
+    "main.dol:80054500"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_shadowSimple_c::draw",
+   "file": "d/d_drawlist.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 2
+   },
+   "where": [
+    "main.dol:8005520c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_info_c::screenSet",
+   "file": "d/d_file_sel_info.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:80192570"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::_draw",
+   "file": "d/d_file_select.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:8018dd38"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::screenSet3Menu",
+   "file": "d/d_file_select.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8018c8f4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::selectDataNameMove",
+   "file": "d/d_file_select.cpp",
+   "blocks": 2,
+   "kinds": {
+    "saves / files": 2
+   },
+   "where": [
+    "main.dol:80186638"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::yesNoCursorMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:80189ba8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::yesnoSelectMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:80188ed0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_warning_c::screenSet",
+   "file": "d/d_file_sel_warning.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80191cf4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFlower_packet_c::update",
+   "file": "d/actor/d_flower.inc",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_grass.rel:00006e04"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dGrass_packet_c::dGrass_packet_c",
+   "file": "d/actor/d_grass.inc",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 1,
+    "other": 1
+   },
+   "where": [
+    "d_a_grass.rel:0000322c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dGrass_packet_c::update",
+   "file": "d/actor/d_grass.inc",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "d_a_grass.rel:000043d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKr_cullVtx_Set",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 2
+   },
+   "where": [
+    "main.dol:80062adc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKy_FiveSenses_fullthrottle_dark_static1",
+   "file": "d/d_kankyo.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8019d8cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_drawSnow",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 2
+   },
+   "where": [
+    "main.dol:80067488"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_draw_rev_moon",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 2
+   },
+   "where": [
+    "main.dol:80062b4c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_evil_draw2",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:8006da7c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_housi_move",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8005e8f8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_mud_draw",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 2
+   },
+   "where": [
+    "main.dol:8006d01c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_snow_move",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8005fd48"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::buttonIconScreenInit",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801b8a0c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fishing_c::init",
+   "file": "d/d_menu_fishing.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:801c522c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::regionGridDraw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801d34dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::regionTextureDraw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801d2da8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::worldGridDraw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801d31d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::draw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d6c98"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::setAlphaAnimeMid",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801d7858"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::setZButtonString",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801d70e8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::~dMenu_Fmap2DTop_c",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:801d6700"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::_draw",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 1,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801c7650"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::read_open_init",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801de334"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::screenSetBase",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801dfa58"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::screenSetLetter",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:801e03d8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::wait_move",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801dde54"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::change_move",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:801e48e8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::confirm_close_move",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e4fb0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::confirm_select_move",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801e4e9c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::initialize",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801e8210"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::yesnoSelectMoveAnm",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:801e85d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Skill_c::_draw",
+   "file": "d/d_menu_skill.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:801f77b0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Skill_c::screenSetLetter",
+   "file": "d/d_menu_skill.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801f8a18"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Skill_c::screenSetMenu",
+   "file": "d/d_menu_skill.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:801f8388"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::selectDataBaseMoveAnm",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801f53d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::yesNoCursorMoveAnm",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 2,
+   "kinds": {
+    "saves / files": 2
+   },
+   "where": [
+    "main.dol:801f46b4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::yesnoSelectMoveAnm",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:801f5ae4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Draw_c::exec",
+   "file": "d/d_meter2_draw.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8021135c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2_c::_execute",
+   "file": "d/d_meter2.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8021f128"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterMap_c::_move",
+   "file": "d/d_meter_map.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:8020dce4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMirror_packet_c::entryModel",
+   "file": "d/actor/d_a_mirror.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "d_a_mirror.rel:00000218"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::outnowProc",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:802349d8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::setMessageIndexDemo",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 2,
+   "kinds": {
+    "camera": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80233e70"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::talkStartInit",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:802360a0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::selAnimeEnd",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8023a680"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::selAnimeInit",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8023a094"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnExplain_c::dMsgScrnExplain_c",
+   "file": "d/d_msg_scrn_explain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:8023cc88"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnHowl_c::dMsgScrnHowl_c",
+   "file": "d/d_msg_scrn_howl.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:8024096c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnPlace_c::exec",
+   "file": "d/d_msg_scrn_place.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:80246924"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnTalk_c::dMsgScrnTalk_c",
+   "file": "d/d_msg_scrn_talk.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:80246ff0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnTree_c::exec",
+   "file": "d/d_msg_scrn_tree.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:80249118"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMw_c::checkMemSize",
+   "file": "d/d_menu_window.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:801fd0d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dName_c::init",
+   "file": "d/d_name.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8024e6d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dOvlpFd2_dlst_c::draw",
+   "file": "d/d_ovlp_fade2.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8025247c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dOvlpFd3_dlst_c::draw",
+   "file": "d/d_ovlp_fade3.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:80252f28"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dRenderingFDAmap_c::preRenderingMap",
+   "file": "d/d_map_path.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8003d188"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnKy_env_light_c::setDaytime",
+   "file": "d/d_kankyo.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8019f4fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnKy_env_light_c::setLight",
+   "file": "d/d_kankyo.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801a040c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnLogo_c::nextSceneChange",
+   "file": "d/d_s_logo.cpp",
+   "blocks": 2,
+   "kinds": {
+    "saves / files": 2
+   },
+   "where": [
+    "main.dol:80257284"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnLogo_c::~dScnLogo_c",
+   "file": "d/d_s_logo.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:802572b8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnPly_Execute",
+   "file": "d/d_s_play.cpp",
+   "blocks": 2,
+   "kinds": {
+    "saves / files": 1,
+    "sound": 1
+   },
+   "where": [
+    "main.dol:802597b8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSelect_cursor_c::draw",
+   "file": "d/d_select_cursor.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80194c30"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::seq_moving",
+   "file": "d/d_shop_system.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80199a18"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::seq_start",
+   "file": "d/d_shop_system.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801990b8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_playerInit",
+   "file": "d/d_stage.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:80025014"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_blur_c::draw",
+   "file": "d/actor/d_a_alink_effect.inc",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80125bf4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::changeWolf",
+   "file": "d/actor/d_a_alink_wolf.inc",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 2
+   },
+   "where": [
+    "main.dol:80126928"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkWarpStart",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:8011f9ec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procCoGetItemInit",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:8011a798"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setCrawlMoveDirectionArrow",
+   "file": "d/actor/d_a_alink_crawl.inc",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:800f7ce8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setHookshotPos",
+   "file": "d/actor/d_a_alink_hook.inc",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:80109bdc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setItemMatrix",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:800a9450"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setStickData",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:800b271c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBalloon2D_c::setAllAlpha",
+   "file": "d/actor/d_a_balloon_2D.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "d_a_balloon_2D.rel:00001060"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBoomerang_sight_c::draw",
+   "file": "d/actor/d_a_boomerang.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 2
+   },
+   "where": [
+    "d_a_boomerang.rel:00000f20"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_ARROW_Create",
+   "file": "d/actor/d_a_e_arrow.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "d_a_e_arrow.rel:00001d48"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_HP_c::executeDead",
+   "file": "d/actor/d_a_e_hp.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "saves / files": 1
+   },
+   "where": [
+    "d_a_e_hp.rel:00002194"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daFshop_Create",
+   "file": "d/actor/d_a_mg_fshop.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "d_a_mg_fshop.rel:000036b4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daKago_c::action",
+   "file": "d/actor/d_a_kago.cpp",
+   "blocks": 2,
+   "kinds": {
+    "input / controls": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_kago.rel:0000a70c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjDrop_c::modeParentWait",
+   "file": "d/actor/d_a_obj_drop.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "d_a_obj_drop.rel:00000d94"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjFchain_shape_c::draw",
+   "file": "d/actor/d_a_obj_fchain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 1,
+    "graphics": 1
+   },
+   "where": [
+    "d_a_obj_fchain.rel:00001214"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjWchain_shape_c::draw",
+   "file": "d/actor/d_a_obj_wchain.cpp",
+   "blocks": 2,
+   "kinds": {
+    "frame rate / timing": 1,
+    "graphics": 1
+   },
+   "where": [
+    "d_a_obj_wchain.rel:00001598"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daPy_sightPacket_c::draw",
+   "file": "d/actor/d_a_player.cpp",
+   "blocks": 2,
+   "kinds": {
+    "graphics": 2
+   },
+   "where": [
+    "main.dol:8015f1a0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "e_po_dead",
+   "file": "d/actor/d_a_e_po.cpp",
+   "blocks": 2,
+   "kinds": {
+    "saves / files": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_e_po.rel:0000260c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fpcBs_Create",
+   "file": "f_pc/f_pc_base.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:80020820"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tMeasureProcessor::do_tag",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:8022a268"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tSequenceProcessor::do_begin",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "input / controls": 1
+   },
+   "where": [
+    "main.dol:8022b658"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoCPd_c::read",
+   "file": "m_Do/m_Do_controller_pad.cpp",
+   "blocks": 2,
+   "kinds": {
+    "input / controls": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80007a94"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoLib_project",
+   "file": "m_Do/m_Do_lib.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80015310"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCdRWm_BuildHeader",
+   "file": "m_Do/m_Do_MemCardRWmng.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:8001787c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCd_Ctrl_c::ThdInit",
+   "file": "m_Do/m_Do_MemCard.cpp",
+   "blocks": 2,
+   "kinds": {
+    "saves / files": 1,
+    "other": 1
+   },
+   "where": [
+    "main.dol:80016730"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCd_Ctrl_c::main",
+   "file": "m_Do/m_Do_MemCard.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 1,
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:800167d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCd_Ctrl_c::restore",
+   "file": "m_Do/m_Do_MemCard.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 1,
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80016a0c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoPrintf_vprintf",
+   "file": "m_Do/m_Do_printf.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:80006984"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoRst_resetCallBack",
+   "file": "m_Do/m_Do_Reset.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "main.dol:8001574c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mant_move",
+   "file": "d/actor/d_a_mant.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "d_a_mant.rel:00001204"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "phase_4",
+   "file": "d/d_s_play.cpp",
+   "blocks": 2,
+   "kinds": {
+    "other": 2
+   },
+   "where": [
+    "main.dol:8025a654",
+    "main.dol:8025baf8"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "uki_catch",
+   "file": "d/actor/d_a_mg_rod.cpp",
+   "blocks": 2,
+   "kinds": {
+    "menus / settings / mods": 2
+   },
+   "where": [
+    "d_a_mg_rod.rel:0000aca0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "COutFont_c::setBlendAnime",
+   "file": "d/d_msg_out_font.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80228490"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "CPaneMgr::CPaneMgr",
+   "file": "d/d_pane_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80253930",
+    "main.dol:80253984"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "CPaneMgr::initiate",
+   "file": "d/d_pane_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80253c08"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "CPaneMgr::reinit",
+   "file": "d/d_pane_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80253b2c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "CPaneMgr::scaleAnime",
+   "file": "d/d_pane_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:802547cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "CPaneMgrAlpha::alphaAnime",
+   "file": "d/d_pane_class_alpha.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80255878"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "CPaneMgrAlpha::alphaAnimeLoop",
+   "file": "d/d_pane_class_alpha.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80255964"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "CheckShopItemCreateHeap",
+   "file": "d/d_a_shop_item_static.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80037c24"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "U_GetAtanTable",
+   "file": "SSystem/SComponent/c_math.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80267640"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2Audience::calcRelPosDolby",
+   "file": "Z2AudioLib/Z2Audience.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:802bdb44"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2Audience::calcRelPosPan",
+   "file": "Z2AudioLib/Z2Audience.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:802bda44"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2Audience::deleteAudible",
+   "file": "Z2AudioLib/Z2Audience.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:802bd4d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2AudioMgr::zeldaGFrameWork",
+   "file": "Z2AudioLib/Z2AudioMgr.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:802cd8b4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2SoundInfo::getPriority",
+   "file": "Z2AudioLib/Z2SoundInfo.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:802bb0e0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2SoundInfo::getStreamFilePath",
+   "file": "Z2AudioLib/Z2SoundInfo.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:802bba10"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2WolfHowlMgr::setCorrectData",
+   "file": "Z2AudioLib/Z2WolfHowlMgr.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:802cb100"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "b_gnd_g_wait",
+   "file": "d/actor/d_a_b_gnd.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_b_gnd.rel:000030b0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "cBgS::ConvDzb",
+   "file": "d/d_bg_s.cpp",
+   "blocks": 1,
+   "kinds": {
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:80074578"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "cCc_Init",
+   "file": "c/c_dylink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:800183dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "cDyl_InitCallback",
+   "file": "c/c_dylink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80018688"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "cDyl_LinkASync",
+   "file": "c/c_dylink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:800185c0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "cDyl_Unlink",
+   "file": "c/c_dylink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8001857c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "cloud_shadow_move",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80061438"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dBgWKCol::initKCollision",
+   "file": "d/d_bg_w_kcol.cpp",
+   "blocks": 1,
+   "kinds": {
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:8007e7d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dBrightCheck_c::_draw",
+   "file": "d/d_bright_check.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80193594"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dBrightCheck_c::modeMove",
+   "file": "d/d_bright_check.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:8019350c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCcS::Draw",
+   "file": "d/d_cc_s.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800872d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dComIfG_resetToOpening",
+   "file": "d/d_com_inf_game.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:8002cd44"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDemo_c::end",
+   "file": "d/d_demo.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80039cf8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDemo_c::update",
+   "file": "d/d_demo.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80039da4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_Gameover_CAPTURE_c::draw",
+   "file": "d/d_gameover.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8019acf8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_TimerScrnDraw_c::anime",
+   "file": "d/d_timer.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8025fb74"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_TimerScrnDraw_c::closeAnime",
+   "file": "d/d_timer.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8025ff98"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_TimerScrnDraw_c::draw",
+   "file": "d/d_timer.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80260690"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_TimerScrnDraw_c::setCounter",
+   "file": "d/d_timer.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8025f180"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_TimerScrnDraw_c::setTimer",
+   "file": "d/d_timer.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8025eef0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_shadowControl_c::reset",
+   "file": "d/d_drawlist.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80055768"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_shadowPoly_c::draw",
+   "file": "d/d_drawlist.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:800543b4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDlst_shadowReal_c::draw",
+   "file": "d/d_drawlist.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:800545d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dDrawPath_c::rendering",
+   "file": "d/d_map_path.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8003c94c",
+    "main.dol:8003ca40",
+    "main.dol:8003cb00",
+    "main.dol:8003cbbc"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dEnvSe_getNearPathPos",
+   "file": "d/d_envse.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_kytag03.rel:00000078",
+    "main.dol:80182ddc"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dEvDtStaff_c::specialProcDirector",
+   "file": "d/d_event_data.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80044ee4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dEvDtStaff_c::specialProcMessage",
+   "file": "d/d_event_data.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80044324"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dEvent_manager_c::setObjectArchive",
+   "file": "d/d_event_manager.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80046800"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_info_c::setSaveDate",
+   "file": "d/d_file_sel_info.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80192c08"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select3D_c::_create",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801903dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select3D_c::toItem3Dpos",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80190fe8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::DataCopyWait2",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:8018a564"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::DataEraseWait2",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80189ffc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::MemCardStatCheck",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:8018e504"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::YesNoSelect",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8018929c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::_create",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:801843cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::_move",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801844fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::backNameInputMove",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80187908"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::backNameInputMove0",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80187824"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::bookIconAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801848a0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::copyBookIconAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80184a48"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::copyDataToSelect",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80187ed4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::copyDataToSelectStart",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8018801c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::dataCopyEffAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80184bfc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::dataDelEffAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80184b44"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::dataSelect",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801853c4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::dataSelectInit",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80185230"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::dataSelectStart",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80185508"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::errYesNoSelect",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8018fa2c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::errorMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8018e1c0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::fileInfoScaleAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8018ff9c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::headerTxtSet",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8018d0e4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::menuMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80186cac"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::menuSelect",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80186774"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::nameInput2",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:8018774c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::nameInput2Move",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801876a0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::nameInputFade",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8018759c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::nameMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80190124"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::nameMoveAnmInitSet",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80190074"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::screenSetYesNo",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8018c524"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::selCopyFileWakuAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8018499c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::selFileWakuAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80184664"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::selectDataBaseMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80184d4c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::selectDataMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80185aac"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::yesNoSelectStart",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801893e4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::yesnoMenuMoveAnm",
+   "file": "d/d_file_select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80188d38"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_warning_c::baseMoveAnm",
+   "file": "d/d_file_sel_warning.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80191fd4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFlower_packet_c::dFlower_packet_c",
+   "file": "d/actor/d_flower.inc",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "d_a_grass.rel:00006004"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dGrass_packet_c::draw",
+   "file": "d/actor/d_grass.inc",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "d_a_grass.rel:000033dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_drawRain",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8006562c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_drawSibuki",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:80066048"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_odour_draw",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8006be0c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_rain_move",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8005d18c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_set_btitex_common",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8005b92c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_snow_init",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8005fbdc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_sun_move",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "camera": 1
+   },
+   "where": [
+    "main.dol:8005bf08"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dLib_getExpandSizeFromAramArchive",
+   "file": "d/d_lib.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80032738"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMap_c::_move",
+   "file": "d/d_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8002a32c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMap_c::_remove",
+   "file": "d/d_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:80029a1c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMap_c::dMap_c",
+   "file": "d/d_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80029874"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMdl_c::draw",
+   "file": "d/d_model.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8009c4fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMdl_c::entryObj",
+   "file": "d/d_model.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:8009c668"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenuMapCommon_c::blinkMove",
+   "file": "d/d_menu_map_common.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801c452c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenuMapCommon_c::moveLightDropAnime",
+   "file": "d/d_menu_map_common.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801c4600"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::_move",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b5cd4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::btkAnimeLoop0",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801b1ce0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::setBackAlpha",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801b1edc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::setItemNameString",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801b61bc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::setItemNameStringNull",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801b6344"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::wait_proc",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b48d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect3D_c::_move",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "input / controls": 1
+   },
+   "where": [
+    "main.dol:801b66c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect3D_c::toItem3Dpos",
+   "file": "d/d_menu_collect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b7660"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::baseScreenInit",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801b91dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::dMenu_DmapBg_c",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b7f20"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::mapScreenAnime",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b884c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::setAButtonString",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b8de4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::setAllAlphaRate",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801ba60c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::setBButtonString",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b8ebc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::setCButtonString",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801b8f94"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::setFloorMessage",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801b944c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::update",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801bb334"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::~dMenu_DmapBg_c",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801ba0bc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapMap_c::_delete",
+   "file": "d/d_menu_dmap_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801c0d04"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapMap_c::setTexture",
+   "file": "d/d_menu_dmap_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801c0d70"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Dmap_c::mapControl",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801bdf6c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Dmap_c::zoomOut_init_proc",
+   "file": "d/d_menu_dmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:801c023c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fishing_c::_draw",
+   "file": "d/d_menu_fishing.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801c514c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fishing_c::screenSetBase",
+   "file": "d/d_menu_fishing.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801c55d8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::allmap_move2",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d1dc4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::btkAnimeLoop",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d49e0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::calcBackAlpha",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d4928"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::calcBlink",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d3cb8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::drawDebugRegionArea",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d564c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::drawDebugStageArea",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d5388"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::regionOriginDraw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d3af8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::scrollAreaDraw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d38fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::setAllAlphaRate",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801d5334"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::stageOriginDraw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d3bbc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::stageTextureDraw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801d3094"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::worldOriginDraw",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d382c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::btkAnimeLoop",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d6df8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::set3DStickString",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801d74ec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::setAButtonString",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d72d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::setAllAlphaRate",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801d6c44"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::setAreaNameString",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d7010"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::setBButtonString",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d7210"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::setCrossLRString",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801d7398"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DTop_c::setTitleNameString",
+   "file": "d/d_menu_fmap2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d6f38"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_FmapMap_c::_create",
+   "file": "d/d_menu_fmap_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801cede8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_FmapMap_c::_delete",
+   "file": "d/d_menu_fmap_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801cee3c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_FmapMap_c::draw",
+   "file": "d/d_menu_fmap_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801cee94"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_FmapMap_c::setTexture",
+   "file": "d/d_menu_fmap_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801cf394"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::drawBatsumarkIcon",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:801ccddc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::drawIcon",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801ccb08",
+    "main.dol:801cd10c"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dMenu_Fmap_c::drawPlayEnterIcon",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801cce98"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::isClose",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801cb038"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::isOpen",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:801cadc4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::spot_map_proc",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:801c9618"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::zoom_spot_to_region_init",
+   "file": "d/d_menu_fmap.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:801c93cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Insect_c::screenSetBase",
+   "file": "d/d_menu_insect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d9644"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Insect_c::screenSetExplain",
+   "file": "d/d_menu_insect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801d98f0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Insect_c::wait_move",
+   "file": "d/d_menu_insect.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801d8ccc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_ItemExplain_c::draw",
+   "file": "d/d_menu_item_explain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801db514"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::_close",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801ddc98"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::slide_left_init",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801de24c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::slide_right_init",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801de164"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::wait_init",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801dde18"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::~dMenu_Letter_c",
+   "file": "d/d_menu_letter.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801dcf34"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::_delete",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e2c1c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::_move",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801e3408"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::confirm_move_move",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:801e4d20"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::confirm_open_move",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801e4c10"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::dpdMenuMove",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:801e80ac"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::setAnimation",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e3aec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::setCursorPos",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e7314"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::setSoundString",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e71cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::setVibString",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e70e8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::setZButtonString",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e7d60"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::vib_move",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801e41f8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::yesnoMenuMoveAnm",
+   "file": "d/d_menu_option.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801e8438"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Ring_c::_draw",
+   "file": "d/d_menu_ring.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:801eacc8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Ring_c::_move",
+   "file": "d/d_menu_ring.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801eabec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Skill_c::wait_move",
+   "file": "d/d_menu_skill.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801f7d94"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::_draw2",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:801f69fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::bookIconAnm",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801f11f4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::errYesNoSelect",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801f4e48"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::errorMoveAnm",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801f5f84"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::memCardDataSaveWait",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:801f28e4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::openSaveSelect3",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801f37a0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::saveSelect",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:801f3934"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::saveSelectStart",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:801f3a94"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::saveYesNoSelect",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801f40d8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::selFileWakuAnm",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801f1148"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::selectDataMoveAnm",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801f5600"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::yesnoMenuMoveAnm",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801f58c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::yesnoSelectStart",
+   "file": "d/d_menu_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:801f4238"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Draw_c::~dMeter2Draw_c",
+   "file": "d/d_meter2_draw.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:802102f8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2_c::_draw",
+   "file": "d/d_meter2.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8021f370"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterButton_c::screenInitButton",
+   "file": "d/d_meter_button.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:802047e8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterButton_c::screenInitText",
+   "file": "d/d_meter_button.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80205834"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterButton_c::setAlphaButtonZAnimeMax",
+   "file": "d/d_meter_button.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:802074d4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterHaihai_c::playBckAnime",
+   "file": "d/d_meter_haihai.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8020bf00"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterHaihai_c::playBpkAnime",
+   "file": "d/d_meter_haihai.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8020c1cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterHaihai_c::playBtkAnime",
+   "file": "d/d_meter_haihai.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8020c078"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterHakusha_c::draw",
+   "file": "d/d_meter_hakusha.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8020c850"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterHakusha_c::updateHakusha",
+   "file": "d/d_meter_hakusha.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8020cd6c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterMap_c::ctrlShowMap",
+   "file": "d/d_meter_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "input / controls": 1
+   },
+   "where": [
+    "main.dol:8020e070"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterMap_c::meter_map_move",
+   "file": "d/d_meter_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "input / controls": 1
+   },
+   "where": [
+    "main.dol:8020e754"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeterString_c::draw",
+   "file": "d/d_meter_string.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8020f1b0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMirror_packet_c::dMirror_packet_c",
+   "file": "d/actor/d_a_mirror.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "d_a_mirror.rel:00000098"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMirror_packet_c::modelDraw",
+   "file": "d/actor/d_a_mirror.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "d_a_mirror.rel:00000728"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMirror_packet_c::reset",
+   "file": "d/actor/d_a_mirror.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_mirror.rel:00000154"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgFlow_c::getInitNodeIndex",
+   "file": "d/d_msg_flow.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8024a784"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgFlow_c::init",
+   "file": "d/d_msg_flow.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80249f90"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgFlow_c::setInitValueGroupChange",
+   "file": "d/d_msg_flow.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8024a618"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::_create",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80233284"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::changeFlowGroupLocal",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80236c90"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::changeGroupLocal",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80236d0c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::continueProc",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80234ff4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::getMessageGroup",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023413c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::getRevoMessageIndex",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80233fd8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::openProc",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80234318"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::readMessageGroupLocal",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80236bf8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgObject_c::selectProc",
+   "file": "d/d_msg_object.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023531c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::closeProc",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023b148"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::dMsgScrn3Select_c",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:802390b4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::open1Proc",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023aa04"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::open2Proc",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023aaf4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::selAnimeMove",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023a398"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::selectAnimeTransform",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023b870"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::selectTrans",
+   "file": "d/d_msg_scrn_3select.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023b4ac"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnArrow_c::arwAnimeMove",
+   "file": "d/d_msg_scrn_arrow.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023be90"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnArrow_c::dotAnimeMove",
+   "file": "d/d_msg_scrn_arrow.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023c010"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnArrow_c::draw",
+   "file": "d/d_msg_scrn_arrow.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023bdc0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnBase_c::draw",
+   "file": "d/d_msg_scrn_base.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023c274"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnBase_c::drawOutFont",
+   "file": "d/d_msg_scrn_base.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023c32c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnBase_c::drawSelf",
+   "file": "d/d_msg_scrn_base.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023c300"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnBase_c::multiDraw",
+   "file": "d/d_msg_scrn_base.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023c234"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnBoss_c::dMsgScrnBoss_c",
+   "file": "d/d_msg_scrn_boss.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023c5c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnBoss_c::drawSelf",
+   "file": "d/d_msg_scrn_boss.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023cb98"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnExplain_c::checkTriggerA",
+   "file": "d/d_msg_scrn_explain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023e640"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnExplain_c::draw",
+   "file": "d/d_msg_scrn_explain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023d918"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnExplain_c::move",
+   "file": "d/d_msg_scrn_explain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023d7d8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnHowl_c::calcMain",
+   "file": "d/d_msg_scrn_howl.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80243838"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnItem_c::dMsgScrnItem_c",
+   "file": "d/d_msg_scrn_item.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8023e79c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnItem_c::exec",
+   "file": "d/d_msg_scrn_item.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8023f888"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnJimaku_c::dMsgScrnJimaku_c",
+   "file": "d/d_msg_scrn_jimaku.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80244558"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnKanban_c::dMsgScrnKanban_c",
+   "file": "d/d_msg_scrn_kanban.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80244e38"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnKanban_c::draw",
+   "file": "d/d_msg_scrn_kanban.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80245618"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnKanban_c::exec",
+   "file": "d/d_msg_scrn_kanban.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80245528"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnPlace_c::dMsgScrnPlace_c",
+   "file": "d/d_msg_scrn_place.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:802463cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnPlace_c::drawSelf",
+   "file": "d/d_msg_scrn_place.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80246a44"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnTalk_c::drawSelf",
+   "file": "d/d_msg_scrn_talk.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80247e4c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnTree_c::dMsgScrnTree_c",
+   "file": "d/d_msg_scrn_tree.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80248954"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrnTree_c::draw",
+   "file": "d/d_msg_scrn_tree.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80249270"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dName_c::initial",
+   "file": "d/d_name.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8024e7a4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dPa_light8PcallBack::draw",
+   "file": "d/d_particle.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8004dd1c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dRenderingFDAmap_c::postRenderingMap",
+   "file": "d/d_map_path.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8003d320"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dRenderingFDAmap_c::renderingDecoration",
+   "file": "d/d_map_path.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8003d3c0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnLogo_c::create",
+   "file": "d/d_s_logo.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80257ae0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnLogo_c::logoInitGC",
+   "file": "d/d_s_logo.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80257c64"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnName_c::FileSelectMainNormal",
+   "file": "d/d_s_name.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80258e78"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnName_c::changeGameScene",
+   "file": "d/d_s_name.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:802590f8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnPly_Create",
+   "file": "d/d_s_play.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:8025ab94"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnPly_Draw",
+   "file": "d/d_s_play.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:802594ac"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnPly_c::resetGame",
+   "file": "d/d_s_play.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80259ac4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSelect_cursor_c::dSelect_cursor_c",
+   "file": "d/d_select_cursor.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80194220"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSelect_cursor_c::setCursorAnimation",
+   "file": "d/d_select_cursor.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80195724"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSelect_icon_c::animation",
+   "file": "d/d_select_icon.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80195a3c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::checkLeftTrigger",
+   "file": "d/d_shop_system.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8019ab60"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::checkRightTrigger",
+   "file": "d/d_shop_system.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8019ab84"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::seq_decide_yes",
+   "file": "d/d_shop_system.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80199e28"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::seq_select",
+   "file": "d/d_shop_system.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8019959c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_dt_c_offsetToPtr",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:8002635c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_getName",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80024e30"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_pathInfoInit",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:80025ea4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_roomControl_c::createMemoryBlock",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80024844"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_roomReadInit",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:80025da8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_rpatInfoInit",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:80025f78"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_searchName",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80024dc0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_startStage_c::set",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8002419c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dStage_tgscInfoInit",
+   "file": "d/d_stage.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80025bfc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSv_horse_place_c::init",
+   "file": "d/d_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80032c0c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSv_player_config_c::init",
+   "file": "d/d_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800345ac"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSv_player_field_last_stay_info_c::init",
+   "file": "d/d_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80032d60"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dSv_player_last_mark_info_c::init",
+   "file": "d/d_save.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80032eb0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dTimer_c::_draw",
+   "file": "d/d_timer.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8025d33c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dTimer_c::_execute",
+   "file": "d/d_timer.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8025cf04"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::changeCutReverseProc",
+   "file": "d/actor/d_a_alink_cut.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800d19c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkCutLargeTurnState",
+   "file": "d/actor/d_a_alink_cut.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800d2abc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkCutTurnInput",
+   "file": "d/actor/d_a_alink_cut.inc",
+   "blocks": 1,
+   "kinds": {
+    "input / controls": 1
+   },
+   "where": [
+    "main.dol:800d13e4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkDamageAction",
+   "file": "d/actor/d_a_alink_damage.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800d7c40"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkHookshotStickBG",
+   "file": "d/actor/d_a_alink_hook.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:801087b0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkMagicArmorHeavy",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800bb408"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkMagicArmorNoDamage",
+   "file": "d/actor/d_a_alink_damage.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800d77c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::checkTreasureRupeeReturn",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8011a6fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::createHeap",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:800a4068"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::damageMagnification",
+   "file": "d/actor/d_a_alink_damage.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800d7208"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::deleteEquipItem",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:800c12dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::getHangMoveAnmSpeed",
+   "file": "d/actor/d_a_alink_hang.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800f9fdc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::initModel",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:800a3d7c",
+    "main.dol:800a3e30"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "daAlink_c::loadModelDVD",
+   "file": "d/actor/d_a_alink_swindow.inc",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80140070"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::midnaTalkTrigger",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800b26ac"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procCoGetItem",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8011ac28"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procCoWarpInit",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8011fd4c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procCutFinishInit",
+   "file": "d/actor/d_a_alink_cut.inc",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:800d34d8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procFrontRollCrashInit",
+   "file": "d/actor/d_a_alink.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800c4f14"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procGanonFinishInit",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8011e9f8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procHookshotFly",
+   "file": "d/actor/d_a_alink_hook.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8010bef0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::procMagneBootsFly",
+   "file": "d/actor/d_a_alink_hvyboots.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:800e3454"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setBodyAngleToCamera",
+   "file": "d/actor/d_a_alink_link.inc",
+   "blocks": 1,
+   "kinds": {
+    "input / controls": 1
+   },
+   "where": [
+    "main.dol:800ce8a0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setGetItemFace",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:801181a0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setGetSubBgm",
+   "file": "d/actor/d_a_alink_demo.inc",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8011a688"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setHookshotSight",
+   "file": "d/actor/d_a_alink_hook.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80108db4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setMetamorphoseEffectStartLink",
+   "file": "d/actor/d_a_alink_effect.inc",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80124738"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setOriginalHeap",
+   "file": "d/actor/d_a_alink_swindow.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8013ffd8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_lockCursor_c::draw",
+   "file": "d/actor/d_a_alink_effect.inc",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80126424"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_lockCursor_c::update",
+   "file": "d/actor/d_a_alink_effect.inc",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80126358"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daArrow_c::atHitCallBack",
+   "file": "d/actor/d_a_arrow.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_arrow.rel:0000020c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daB_DS_c::executeBattle2Dead",
+   "file": "d/actor/d_a_b_ds.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_b_ds.rel:0000b3f4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daB_ZANT_c::create",
+   "file": "d/actor/d_a_b_zant.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_b_zant.rel:00010170"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBalloon2D_c::drawAddScore",
+   "file": "d/actor/d_a_balloon_2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_balloon_2D.rel:00001350"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBalloon2D_c::drawMeter",
+   "file": "d/actor/d_a_balloon_2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_balloon_2D.rel:00000b24"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBalloon2D_c::execute",
+   "file": "d/actor/d_a_balloon_2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_balloon_2D.rel:00000ae0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBalloon2D_c::setComboAlpha",
+   "file": "d/actor/d_a_balloon_2D.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_balloon_2D.rel:0000126c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBdoorL1_c::checkArea",
+   "file": "d/actor/d_a_door_bossL1.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_door_bossL1.rel:00002438"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBdoorL5_c::checkArea",
+   "file": "d/actor/d_a_door_bossL5.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_door_bossL5.rel:00001054"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBdoor_c::checkArea",
+   "file": "d/actor/d_a_door_boss.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_door_boss.rel:00000d24"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBoomerang_sight_c::copyNumData",
+   "file": "d/actor/d_a_boomerang.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_boomerang.rel:00000da8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daBoomerang_sight_c::setSight",
+   "file": "d/actor/d_a_boomerang.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_boomerang.rel:00000e88"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daDemo00_c::execute",
+   "file": "d/actor/d_a_demo00.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "d_a_demo00.rel:00003988"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daDoor20_c::openEnd",
+   "file": "d/actor/d_a_door_shutter.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "d_a_door_shutter.rel:00001868"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_DT_c::pointInSight",
+   "file": "d/actor/d_a_e_dt.cpp",
+   "blocks": 1,
+   "kinds": {
+    "camera": 1
+   },
+   "where": [
+    "d_a_e_dt.rel:000050c4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_MK_BO_Execute",
+   "file": "d/actor/d_a_e_mk_bo.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_e_mk_bo.rel:00001ca4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_MM_MT_Create",
+   "file": "d/actor/d_a_e_mm_mt.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_e_mm_mt.rel:00001fe0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_PH_c::create",
+   "file": "d/actor/d_a_e_ph.cpp",
+   "blocks": 1,
+   "kinds": {
+    "camera": 1
+   },
+   "where": [
+    "d_a_e_ph.rel:000040c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_PM_c::DemoBeforeEscape",
+   "file": "d/actor/d_a_e_pm.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_e_pm.rel:00002a78"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daE_RD_Delete",
+   "file": "d/actor/d_a_e_rd.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_e_rd.rel:00011b5c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daFshop_Delete",
+   "file": "d/actor/d_a_mg_fshop.cpp",
+   "blocks": 1,
+   "kinds": {
+    "input / controls": 1
+   },
+   "where": [
+    "d_a_mg_fshop.rel:0000274c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daGrdWater_c::Draw",
+   "file": "d/actor/d_a_obj_groundwater.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_obj_groundwater.rel:00001194"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMBdoorL1_c::checkArea",
+   "file": "d/actor/d_a_door_mbossL1.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_door_mbossL1.rel:000038f4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMP_ReadThreadCancel",
+   "file": "d/actor/d_a_movie_player.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_movie_player.rel:00003304"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMant_Create",
+   "file": "d/actor/d_a_mant.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "d_a_mant.rel:000016f8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMant_Draw",
+   "file": "d/actor/d_a_mant.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_mant.rel:00000498"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMg_Fish_Create",
+   "file": "d/actor/d_a_mg_fish.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_fish.rel:0000b4f8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMg_Fish_Execute",
+   "file": "d/actor/d_a_mg_fish.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_fish.rel:00009900"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMidna_c::checkMetamorphoseEnableBase",
+   "file": "d/actor/d_a_midna.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_midna.rel:00008948"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMidna_c::setAnm",
+   "file": "d/actor/d_a_midna.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_midna.rel:00004e9c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMidna_c::setBodyPartMatrix",
+   "file": "d/actor/d_a_midna.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_midna.rel:000022d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daMyna_c::destroy",
+   "file": "d/actor/d_a_myna.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_myna.rel:00000838"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpcChin_c::_Evt_GameSucceed_CutMain",
+   "file": "d/actor/d_a_npc_chin.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_npc_chin.rel:000045fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpcIns_c::talk",
+   "file": "d/actor/d_a_npc_ins.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_npc_ins.rel:00003218"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpcTheB_c::create",
+   "file": "d/actor/d_a_npc_theB.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_npc_theB.rel:000004c4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpc_Grz_c::playExpression",
+   "file": "d/actor/d_a_npc_grz.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_npc_grz.rel:00002f14"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpc_Kkri_c::talk",
+   "file": "d/actor/d_a_npc_kkri.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_npc_kkri.rel:00002ae4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpc_Ks_Draw",
+   "file": "d/actor/d_a_npc_ks.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_npc_ks.rel:000007c0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpc_Pouya_c::cutHaveFavorToAsk",
+   "file": "d/actor/d_a_npc_pouya.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_npc_pouya.rel:00002148"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpc_grA_c::talk",
+   "file": "d/actor/d_a_npc_gra.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_npc_gra.rel:0000a374"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpc_grC_c::talk",
+   "file": "d/actor/d_a_npc_grc.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_npc_grc.rel:000033e4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpc_myna2_c::ECut_gameGoalSuccess",
+   "file": "d/actor/d_a_npc_myna2.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_npc_myna2.rel:00002e4c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daNpc_zrA_c::ECut_thanksBlast",
+   "file": "d/actor/d_a_npc_zra.inc",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_npc_zra.rel:0000f0f0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjDrop_c::modeWait",
+   "file": "d/actor/d_a_obj_drop.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_obj_drop.rel:00000fa8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjFchain_c::draw",
+   "file": "d/actor/d_a_obj_fchain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_obj_fchain.rel:000013a4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjKLift00_c::Draw",
+   "file": "d/actor/d_a_obj_klift00.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_obj_klift00.rel:0000102c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjKLift00_c::setMtx",
+   "file": "d/actor/d_a_obj_klift00.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_obj_klift00.rel:00000210"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjLife_c::Create",
+   "file": "d/actor/d_a_obj_life_container.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_obj_life_container.rel:0000050c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObjWchain_c::draw",
+   "file": "d/actor/d_a_obj_wchain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "d_a_obj_wchain.rel:00001990"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObj_Brg_Create",
+   "file": "d/actor/d_a_obj_brg.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_obj_brg.rel:00004830"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daObj_Sw_Draw",
+   "file": "d/actor/d_a_obj_sw.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_obj_sw.rel:00000078"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daOnsTaru_c::mode_init_drop",
+   "file": "d/actor/d_a_obj_onsenTaru.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_obj_onsenTaru.rel:00000ee0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daPy_anmHeap_c::createHeap",
+   "file": "d/actor/d_a_player.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8015ee00"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daPy_sightPacket_c::setSight",
+   "file": "d/actor/d_a_player.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:8015f2fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daShopItem_c::getHeapSize",
+   "file": "d/actor/d_a_shop_item.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_shop_item.rel:000002c4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daShopItem_c::getShopArcname",
+   "file": "d/actor/d_a_shop_item.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_shop_item.rel:00000078"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daSpinner_c::setAnm",
+   "file": "d/actor/d_a_spinner.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_spinner.rel:00001c10"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTagStatue_c::demoProc",
+   "file": "d/actor/d_a_tag_statue_evt.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_tag_statue_evt.rel:0000096c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTag_FWall_Delete",
+   "file": "d/actor/d_a_tag_firewall.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_tag_firewall.rel:000007e0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTbox2_c::create1st",
+   "file": "d/actor/d_a_tbox2.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_tbox2.rel:0000049c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTbox2_c::setGetDemoItem",
+   "file": "d/actor/d_a_tbox2.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_tbox2.rel:00001230"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTbox_c::create1st",
+   "file": "d/actor/d_a_tbox.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_tbox.rel:00004cd0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTbox_c::setGetDemoItem",
+   "file": "d/actor/d_a_tbox.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_tbox.rel:00003988"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTit_HIO_c::daTit_HIO_c",
+   "file": "d/actor/d_a_title.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_title.rel:000000ec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTitle_c::Draw",
+   "file": "d/actor/d_a_title.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_title.rel:00000d48"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daTitle_c::KeyWaitAnm",
+   "file": "d/actor/d_a_title.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_title.rel:00000514"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daVrbox2_Draw",
+   "file": "d/actor/d_a_vrbox2.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "d_a_vrbox2.rel:000000cc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daVrbox_Draw",
+   "file": "d/actor/d_a_vrbox.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "d_a_vrbox.rel:00000078"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "darwFilter",
+   "file": "m_Do/m_Do_graphic.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:800080f4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "demo_camera_shop",
+   "file": "d/actor/d_a_npc_henna.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_npc_henna.rel:00002818"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dmg_rod_Create",
+   "file": "d/actor/d_a_mg_rod.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_rod.rel:0001133c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "e_mk_shoot",
+   "file": "d/actor/d_a_e_mk.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_e_mk.rel:000015d8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fopAc_Create",
+   "file": "f_op/f_op_actor.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8001904c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fopCam_Execute",
+   "file": "f_op/f_op_camera.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8001e180"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fopOvlpReq_phase_Create",
+   "file": "f_op/f_op_overlap_req.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8001e904"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fopOvlpReq_phase_Done",
+   "file": "f_op/f_op_overlap_req.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8001e6ec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fpcLf_Draw",
+   "file": "f_pc/f_pc_leaf.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80021a48"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fpcM_Management",
+   "file": "f_pc/f_pc_manager.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80022158"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fpcNd_Draw",
+   "file": "f_pc/f_pc_node.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80022514"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fpcPf_Get",
+   "file": "f_pc/f_pc_profile.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80023564"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "item_func_MAGIC_LV1",
+   "file": "d/d_item.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:800985a8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "item_func_POU_SPIRIT",
+   "file": "d/d_item.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80099484"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "item_getcheck_func_MAGIC_LV1",
+   "file": "d/d_item.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80099d28"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tMeasureProcessor::do_begin",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80229ac4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tMeasureProcessor::do_name1",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8022b454"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tMeasureProcessor::do_scale",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8022b0b0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tReference::getLineMax",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80228de0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tReference::jmessage_tReference",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80228b04"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tReference::pageSend",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80229034"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "jmessage_tReference::selectMessage",
+   "file": "d/d_msg_class.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:80229168"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "lure_heart",
+   "file": "d/actor/d_a_mg_rod.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_rod.rel:00007974"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "lure_standby",
+   "file": "d/actor/d_a_mg_rod.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_rod.rel:00002f1c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoDvdErr_ThdInit",
+   "file": "m_Do/m_Do_DVDError.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8001659c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoDvdThd::main",
+   "file": "m_Do/m_Do_dvd_thread.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:800157fc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoDvdThd_param_c::mainLoop",
+   "file": "m_Do/m_Do_dvd_thread.cpp",
+   "blocks": 1,
+   "kinds": {
+    "sound": 1
+   },
+   "where": [
+    "main.dol:80015ad8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_3DlineMat0_c::draw",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80012774"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_3DlineMat0_c::init",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:800125e0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_3DlineMat1_c::draw",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:800135d0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_3DlineMat1_c::init",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:80013360"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_3DlineMat1_c::update",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:8001373c",
+    "main.dol:80013fb0"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "mDoExt_initFont0",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80014994"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_invJntPacket::draw",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:80012220"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_modelDiff",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:8000dbd8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_modelEntryDL",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "frame rate / timing": 1
+   },
+   "where": [
+    "main.dol:8000dd64"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoExt_removeMesgFont",
+   "file": "m_Do/m_Do_ext.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80014a2c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoGph_gInf_c::create",
+   "file": "m_Do/m_Do_graphic.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80007e44"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCdRWm_SetCardStat",
+   "file": "m_Do/m_Do_MemCardRWmng.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:800179e4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCdRWm_Store",
+   "file": "m_Do/m_Do_MemCardRWmng.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80017498"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCd_Ctrl_c::LoadSync",
+   "file": "m_Do/m_Do_MemCard.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:80016ab0"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCd_Ctrl_c::loadfile",
+   "file": "m_Do/m_Do_MemCard.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80017274"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCd_main",
+   "file": "m_Do/m_Do_MemCard.cpp",
+   "blocks": 1,
+   "kinds": {
+    "saves / files": 1
+   },
+   "where": [
+    "main.dol:8001741c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoPrintf_vprintf_Interrupt",
+   "file": "m_Do/m_Do_printf.cpp",
+   "blocks": 1,
+   "kinds": {
+    "byte order / 64-bit": 1
+   },
+   "where": [
+    "main.dol:800068dc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "main01",
+   "file": "m_Do/m_Do_main.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8000628c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "myExceptionCallback",
+   "file": "m_Do/m_Do_machine.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8000b7c8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "myMemoryErrorRoutine",
+   "file": "m_Do/m_Do_machine.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:8000b3ec"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "ni_play",
+   "file": "d/actor/d_a_ni.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_ni.rel:000029bc"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "phase_0",
+   "file": "d/d_s_logo.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:80257910",
+    "main.dol:80259d7c",
+    "main.dol:8025b870"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "play_camera",
+   "file": "d/actor/d_a_mg_rod.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_rod.rel:0000ca44",
+    "d_a_ni.rel:00003250"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "renderingAmap_c::isDrawOutSideTrim",
+   "file": "d/d_map.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "main.dol:80028bb4"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "retry_captue_frame",
+   "file": "m_Do/m_Do_graphic.cpp",
+   "blocks": 1,
+   "kinds": {
+    "graphics": 1
+   },
+   "where": [
+    "main.dol:8000a160"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "sc_build",
+   "file": "d/actor/d_a_obj_sw.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_obj_sw.rel:000003e8"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "search_hasira",
+   "file": "d/actor/d_a_e_mk.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "d_a_e_mk.rel:00000564"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "uki_standby",
+   "file": "d/actor/d_a_mg_rod.cpp",
+   "blocks": 1,
+   "kinds": {
+    "menus / settings / mods": 1
+   },
+   "where": [
+    "d_a_mg_rod.rel:00009f5c"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "vrkumo_move",
+   "file": "d/d_kankyo_rain.cpp",
+   "blocks": 1,
+   "kinds": {
+    "other": 1
+   },
+   "where": [
+    "main.dol:800620ac"
+   ],
+   "ambiguous": false
+  }
+ ]
+}

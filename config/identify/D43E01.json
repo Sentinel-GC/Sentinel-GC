@@ -1,0 +1,8 @@
+{
+ "main_exe": "sys/main.dol",
+ "modules": {
+  "tgczljf": "tgcdol/zlj_f.dol"
+ },
+ "rels": [],
+ "executables": []
+}

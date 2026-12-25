@@ -1,0 +1,20 @@
+{
+  "hle": {
+    "80154eb0": "OSLoadContext",
+    "80154e30": "OSSaveContext",
+    "80156cd4": "Nop"
+  },
+  "savecontext": "80154e30",
+  "notes": {
+    "80156cd4": "RealMode(): jumps to BAT-setup code with the MMU off; nothing to do on a host",
+    "modules": "Nightfire.elf is the front end; after START it loads BaseGC_Release.elf (0x80500000) and jumps to it. ColdGC is its twin. driving.elf (same addresses as Nightfire.elf) not added yet."
+  },
+  "modules": {
+    "base": {
+      "exe": "input/BaseGC_Release.elf"
+    },
+    "cold": {
+      "exe": "input/ColdGC_Release.elf"
+    }
+  }
+}

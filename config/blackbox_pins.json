@@ -1,0 +1,14 @@
+{
+ "_doc": "",
+ "hp2": {
+  "why": "v2.02c2 the race music track is picked by an add-with-carry generator, f_8019b978, state 6 words at 80272fb8 (track%d.asf, chosen in f_800fe950) - not a multiply-add, so find_seeds missed it and the two sides played track5 / track3 from 17 s",
+  "pins": [
+   "80272fb8",
+   "80272fbc",
+   "80272fc0",
+   "80272fc4",
+   "80272fc8",
+   "80272fcc"
+  ]
+ }
+}

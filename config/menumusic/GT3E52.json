@@ -1,0 +1,3 @@
+{
+ "note": "v1.73: the v1.72 builds crashed at boot (02 #269, fixed) - this note makes Sentinel try the menu music again after the Update"
+}

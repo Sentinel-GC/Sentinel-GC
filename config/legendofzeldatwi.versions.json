@@ -1,0 +1,2107 @@
+{
+ "game": "legendofzeldatwi",
+ "other": "Wii (RZDP01)",
+ "when": "2026-12-05",
+ "_why": "",
+ "routines_here": 35491,
+ "routines_other": 35602,
+ "only_other": 3949,
+ "only_here": 3838,
+ "feature_routines": {
+  "pointer / remote": 130,
+  "HOME menu": 129,
+  "console-memory saves": 84,
+  "remote speaker": 79,
+  "widescreen": 14
+ },
+ "routines": [
+  {
+   "name": "dShutdownErrorMsg_c::execute",
+   "features": [
+    "HOME menu"
+   ],
+   "uses": [
+    "drawCapture"
+   ],
+   "here": "8009d790",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnLogo_c::~dScnLogo_c",
+   "features": [
+    "HOME menu",
+    "pointer / remote"
+   ],
+   "uses": [
+    "create",
+    "createBaseCsr"
+   ],
+   "here": "802572b8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "fpcM_Management",
+   "features": [
+    "HOME menu",
+    "pointer / remote"
+   ],
+   "uses": [
+    "drawCsr",
+    "execute",
+    "stopMoter",
+    "update",
+    "updateMoterWave"
+   ],
+   "here": "80022158",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "__DVDStoreErrorCode",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "NANDPrivateCreateDirAsync"
+   ],
+   "here": "8034bb88",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::CommandExec",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "saveNAND"
+   ],
+   "here": "80189e28",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::DataCopyWait",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "SaveSyncNAND"
+   ],
+   "here": "8018a4d0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::DataEraseWait",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "SaveSyncNAND"
+   ],
+   "here": "80189f68",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::MemCardLoadWait",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "LoadSyncNAND"
+   ],
+   "here": "8018e7c4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::MemCardMakeGameFile",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "SaveSyncNAND"
+   ],
+   "here": "8018f580",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::MemCardMakeGameFileSelDisp",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "saveNAND"
+   ],
+   "here": "8018f488",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::MemCardSaveDataClear",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "SaveSyncNAND",
+    "loadNAND"
+   ],
+   "here": "80190208",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::MemCardStatCheck",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "loadFileNAND"
+   ],
+   "here": "8018e504",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::dataWrite",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "saveNAND"
+   ],
+   "here": "801f2840",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::makeGameFileDisp",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "saveNAND"
+   ],
+   "here": "801f2514",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::memCardCheck",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "chekNANDFile"
+   ],
+   "here": "801f1720",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::memCardDataLoadWait",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "LoadSyncNAND"
+   ],
+   "here": "801f27cc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::memCardDataSaveWait",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "SaveSyncNAND"
+   ],
+   "here": "801f28e4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::memCardMakeGameFile",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "SaveSyncNAND"
+   ],
+   "here": "801f25ac",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoMemCd_Ctrl_c::main",
+   "features": [
+    "console-memory saves"
+   ],
+   "uses": [
+    "restoreNAND",
+    "storeNAND",
+    "storeSetUpNAND"
+   ],
+   "here": "800167d0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "cAPICPad_recalibrate",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "stopMoter"
+   ],
+   "here": "8026328c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dAttention_c::Run",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getHoldZ1"
+   ],
+   "here": "80072924",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dAttention_c::checkButton",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getHoldZ1"
+   ],
+   "here": "800720f8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dAttention_c::dAttention_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc",
+    "set__Q210dCsr_mng_c7ccObj_cFUsUcUc"
+   ],
+   "here": "80070198",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dAttention_c::~dAttention_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "80070774",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::chaseCamera",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "chkDpdPosIn",
+    "getDpdRatioPos"
+   ],
+   "here": "80168744",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::maptoolIdEvCamera",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getHoldB"
+   ],
+   "here": "80090230",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::observeCamera",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "chkDpdPosIn",
+    "getDpdRatioPos"
+   ],
+   "here": "8017d97c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::subjectCamera",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpdRatioPos",
+    "getHoldMinus",
+    "getHoldPlus",
+    "getHoldZ1"
+   ],
+   "here": "80174ed4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dEvt_control_c::skipper",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getTrigMinus"
+   ],
+   "here": "800429d4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv"
+   ],
+   "here": "801844fc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::screenSet",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q210dCsr_mng_c8bloObj_cFv",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "8018ada0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::screenSet3Menu",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c8bloObj_cFv",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "entryObj"
+   ],
+   "here": "8018c8f4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::screenSetCopySel",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c8bloObj_cFv",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "entryObj"
+   ],
+   "here": "8018bf2c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::screenSetYesNo",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c8bloObj_cFv",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "entryObj"
+   ],
+   "here": "8018c524",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dFile_select_c::~dFile_select_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "8018375c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Calibration_c::step1_move_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos",
+    "minusCalValue",
+    "plusCalValue"
+   ],
+   "here": "801af0c0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Calibration_c::step1_wait_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "801aef60",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Calibration_c::step3_move_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calibrateDist",
+    "getDpd2DPos"
+   ],
+   "here": "801af630",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Calibration_c::step3_wait_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calibrateDist",
+    "getDpd2DPos"
+   ],
+   "here": "801af4f8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Calibration_c::~dMenu_Calibration_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr"
+   ],
+   "here": "801aed64",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::_create",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801afea4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Collect2D_c::_delete",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "801b0100",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::baseScreenInit",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801b91dc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::dpdMove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv",
+    "getDpd2DPos"
+   ],
+   "here": "801ba0b4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_DmapBg_c::~dMenu_DmapBg_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "801ba0bc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Dmap_c::mapControl",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "801bdf6c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::allmap_move2",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "801d1dc4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::dMenu_Fmap2DBack_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801cf56c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::regionMapMove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "801d4b2c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::stageMapMove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "801d4e80",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap2DBack_c::~dMenu_Fmap2DBack_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr"
+   ],
+   "here": "801cfcdc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::portalWarpMapMove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "801cc8dc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::region_map_proc",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "801c8600",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Fmap_c::spot_map_proc",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "801c9618",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Insect_c::dpdMove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv"
+   ],
+   "here": "801da2fc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Insect_c::screenSetBase",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801d9644",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Insect_c::~dMenu_Insect_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "801d82f4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::screenSetMenu",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801df010",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Letter_c::~dMenu_Letter_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "801dcf34",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::_create",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q210dCsr_mng_c8bloObj_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "dMenu_Calibration_c",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801e205c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::_delete",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "801e2c1c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::calibration_close1_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "onCsr",
+    "resetCalibrationValue",
+    "setCalibrationString"
+   ],
+   "here": "801e5434",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::changeTVCheck",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getTrigZ1"
+   ],
+   "here": "801e7df4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::change_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "setCalibrationString"
+   ],
+   "here": "801e48e8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::confirm_close_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "firstCalibrationValue"
+   ],
+   "here": "801e4fb0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::dpdMenuMove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv"
+   ],
+   "here": "801e80ac",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::initialize",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "setCalibrationString"
+   ],
+   "here": "801e8210",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::tv_move_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getTrigZ1"
+   ],
+   "here": "801e5260",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Ring_c::dMenu_Ring_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801e9118",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Ring_c::dpdMove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv",
+    "getDpd2DPos"
+   ],
+   "here": "801ef484",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Ring_c::isMoveEnd",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getTrigMinus"
+   ],
+   "here": "801eb2b4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Ring_c::setActiveCursor",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getTrigZ1"
+   ],
+   "here": "801ec504",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Ring_c::~dMenu_Ring_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "801ea708",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Skill_c::screenSetMenu",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801f8388",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Skill_c::~dMenu_Skill_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "801f7348",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::_delete",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "801f0b28",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv"
+   ],
+   "here": "801f1048",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_save_c::screenSet",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "801ef904",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Draw_c::dMeter2Draw_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "8020fab4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Draw_c::draw",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv"
+   ],
+   "here": "8021151c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Draw_c::~dMeter2Draw_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "802102f8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Info_set2DVibration",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "startMoterWave"
+   ],
+   "here": "8021e9d0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Info_set2DVibrationM",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "startMoterWave"
+   ],
+   "here": "8021e9d4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::dMsgScrn3Select_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "802390b4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::draw",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv"
+   ],
+   "here": "80239dd4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMsgScrn3Select_c::~dMsgScrn3Select_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "802398cc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMw_START_TRIGGER",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getTrigPlus"
+   ],
+   "here": "801fa078",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMw_c::key_wait_proc",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getTrigMinus"
+   ],
+   "here": "801faa48",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dName_c::_move",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv"
+   ],
+   "here": "8024e9a0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dName_c::screenSet",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "802505cc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dName_c::~dName_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "8024e468",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dPa_control_c::calcMenu",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "particleExecute__Q213dComIfG_inf_c9baseCsr_cFv"
+   ],
+   "here": "8004c134",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScnPly_Delete",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "onCsr"
+   ],
+   "here": "802598ac",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScope_c::dScope_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q210dCsr_mng_c6node_cFv",
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q210dCsr_mng_c8bloObj_cFP9J2DScreenUsUcUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "entryObj",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "80193690",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScope_c::draw",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "calc__Q210dCsr_mng_c8bloObj_cFv"
+   ],
+   "here": "80193c68",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dScope_c::~dScope_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr",
+    "releaseObj"
+   ],
+   "here": "8019396c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::deleteObject",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "releaseCsr"
+   ],
+   "here": "8019a564",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::dpdMove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getDpd2DPos"
+   ],
+   "here": "8019aba8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dShopSystem_c::initShopSystem",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__ct__Q213dComIfG_inf_c9baseCsr_cFUc",
+    "create__Q213dComIfG_inf_c9baseCsr_cFv",
+    "entryCsr",
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "80197338",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dVibration_c::Init",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "stopMoterWave"
+   ],
+   "here": "8006ff04",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dVibration_c::Pause",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "stopMoterWave"
+   ],
+   "here": "8006ff38",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dVibration_c::Remove",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "stopMoterWave"
+   ],
+   "here": "8006fff8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dVibration_c::Run",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "startMoterWave",
+    "stopMoterWave"
+   ],
+   "here": "8006f268",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::draw",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "chkDpdOk",
+    "getDpdRatioPos"
+   ],
+   "here": "800cc7fc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::execute",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "entryCsr",
+    "releaseCsr"
+   ],
+   "here": "800c8700",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::playerInit",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "set__Q210dCsr_mng_c5csr_cFPQ213mDoGph_gInf_c5csr_cUsUcUc"
+   ],
+   "here": "800a4cb4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setBodyAngleToCamera",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "chkDpdPosIn",
+    "getDpdRatioPos"
+   ],
+   "here": "800ce8a0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setBoomerangReadyAnime",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "chkDpdPosIn"
+   ],
+   "here": "800e055c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::setStickData",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "getFSTrigSwing",
+    "getHoldZ1",
+    "getTrigSwing",
+    "getTrigZ1"
+   ],
+   "here": "800b271c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "daAlink_c::~daAlink_c",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "__dt__Q210dCsr_mng_c5csr_cFv",
+    "releaseCsr"
+   ],
+   "here": "800cd7ac",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "main01",
+   "features": [
+    "pointer / remote"
+   ],
+   "uses": [
+    "create",
+    "read"
+   ],
+   "here": "8000628c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2AudioMgr::init",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "newSpkSoundMemPool"
+   ],
+   "here": "802cd34c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2CreatureLink::setWolfEyeOpen",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "start"
+   ],
+   "here": "802c3afc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2CreatureLink::startCollisionSE",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "start"
+   ],
+   "here": "802c4784",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2CreatureLink::startLinkSoundLevel",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "startLevel"
+   ],
+   "here": "802c3e68",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2CreatureLink::startLinkSwordSound",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "startLevel"
+   ],
+   "here": "802c46f0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2CreatureLink::startLinkVoice",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "start"
+   ],
+   "here": "802c4320",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2LinkSoundStarter::startSound",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "start"
+   ],
+   "here": "802c4928",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2SeMgr::seStart",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "start"
+   ],
+   "here": "802ab984",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2SeMgr::seStartLevel",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "start",
+    "startLevel"
+   ],
+   "here": "802ac50c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2SoundMgr::startSound",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "start"
+   ],
+   "here": "802a9ee8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "Z2SoundObjBase::startLevelSound",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "start"
+   ],
+   "here": "802be2d4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoAud_Create",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "connect",
+    "init"
+   ],
+   "here": "80006fc0",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoAud_Execute",
+   "features": [
+    "remote speaker"
+   ],
+   "uses": [
+    "update"
+   ],
+   "here": "80007164",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "camera_draw",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "setWideZoomProjection"
+   ],
+   "here": "80181f70",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::CalcTrimSize",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "isWideZoom"
+   ],
+   "here": "80163034",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dCamera_c::eventCamera",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "offWideZoom",
+    "onWideZoom"
+   ],
+   "here": "8017f828",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dEvt_control_c::Step",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "onWideZoom"
+   ],
+   "here": "80042bbc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKy_bg_MAxx_proc",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "setWideZoomLightProjection"
+   ],
+   "here": "801acd24",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dKyr_odour_draw",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "setWideZoomLightProjection"
+   ],
+   "here": "8006be0c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenuMapCommon_c::drawIcon",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "dMeter2Info_getWide2DPosX"
+   ],
+   "here": "801c38e4",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMenu_Option_c::drawHaihai",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "dMeter2Info_getWide2DPosX"
+   ],
+   "here": "801e38cc",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter2Draw_c::drawPikari",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "dMeter2Info_getWide2DPosX"
+   ],
+   "here": null,
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "dMeter2Draw_c::drawPikariHakusha",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "dMeter2Info_getWide2DPosX"
+   ],
+   "here": "8021462c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter_drawHIO_c::dMeter_drawHIO_c",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "updateOnWide"
+   ],
+   "here": "801ff5b8",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "dMeter_ringHIO_c::dMeter_ringHIO_c",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "updateOnWide"
+   ],
+   "here": "802001ac",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "drawCloudShadow",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "setWideZoomLightProjection"
+   ],
+   "here": "8006950c",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoGph_Painter",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "setWideZoomProjection"
+   ],
+   "here": "8000a604",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  },
+  {
+   "name": "mDoGph_gInf_c::create",
+   "features": [
+    "widescreen"
+   ],
+   "uses": [
+    "SCGetAspectRatio",
+    "dMeter2Info_offWide2D",
+    "dMeter2Info_onWide2D",
+    "setTvSize"
+   ],
+   "here": "80007e44",
+   "modules": [
+    "main.dol"
+   ],
+   "ambiguous": false
+  }
+ ]
+}

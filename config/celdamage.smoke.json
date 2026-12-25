@@ -1,0 +1,15 @@
+{
+ "_doc": "",
+ "secs": 75,
+ "env": {
+  "GPU": "1",
+  "PAD_SCRIPT": "720:START,726:,1500:START,1506:"
+ },
+ "files_min": {
+  "CS_Opening3.pix": 2000000,
+  "CS_Opening3.cut": 2000000,
+  "rh_piLaunch.pix": 1000000
+ },
+ "prims_min": 50000,
+ "card": true
+}

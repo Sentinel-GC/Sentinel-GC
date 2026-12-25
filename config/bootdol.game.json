@@ -1,0 +1,3 @@
+{"id": "GO7E69", "title": "James Bond 007: NightFire", "short_title": "NightFire", "main_exe": "boot.dol",
+ "pc_game_dir": "X:\\ROMS\\007 - Nightfire (USA)",
+ "notes": "test: the real boot path (boot.dol -> Nightfire.elf)"}

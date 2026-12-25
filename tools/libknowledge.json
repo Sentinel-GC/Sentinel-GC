@@ -1,0 +1,25 @@
+{
+ "_doc": "",
+ "libraries": [
+  {"name": "MusyX", "markers": ["MusyX", "Factor 5"], "by": "Factor 5's sound engine",
+   "risks": ["times its synth tick against the real-time clock: PC stalls look like an overloaded DSP -> voice stealing (Rogue Leader froze at mission start, 02 #281) - the DSP-time clock is a known bug shape, patched at conversion"]},
+  {"name": "CRI", "markers": ["(c)CRI", "CRI Middleware", "ADXF", "ADXT"], "by": "CRI Middleware (ADX audio, ADXF file system)",
+   "risks": ["file and audio servers run in their own threads woken every retrace; the file server reads ONE request at a time, lowest stream slot first, so loads queued later can finish before earlier ones at a fast disc: Soul Calibur II's Weapon Master load froze at Sentinel's fast disc speed (solved v1.75e: Disc speed \"real console\" recommended for it, tools/gamedefaults.json, 02 #282) - a CRI game frozen on a loading screen: try real console first"]},
+  {"name": "Sofdec", "markers": ["Sofdec"], "by": "CRI's movie player",
+   "risks": ["movies decoded on the CPU into textures / the XFB - watch the intro and story movies"]},
+  {"name": "Bink", "markers": ["RAD Game Tools", "Bink"], "by": "RAD's movie player",
+   "risks": ["writes its pictures straight into the XFB the VI shows (Hunter's logos were black until v1.73, 02 #271)"]},
+  {"name": "HVQM", "markers": ["HVQM"], "by": "Nintendo's HVQM movie codec",
+   "risks": ["movies decoded on the CPU - watch the intro movies"]},
+  {"name": "EAGL", "markers": ["EAGL"], "by": "EA's graphics layer (NightFire, Hot Pursuit 2)",
+   "risks": ["paces the GPU with FIFO breakpoints and write-gather redirects (NightFire's driving mission, 02 #240)",
+             "draws its logo / movies as textured quads (Hot Pursuit 2's EA logo, 02 #175 / #176)"]},
+  {"name": "HAL-HSD", "markers": ["sysdolphin", "HSD_"], "by": "HAL Laboratory's library (Melee)",
+   "risks": ["asserts on the ARAM size (16 MB expected, 02 #226)", "longjmp out of animation code (02 #228)",
+             "z-textures and depth tricks on the title screen (02 #230)"]},
+  {"name": "JSystem", "markers": ["JSystem", "JKRHeap", "JASystem", "JAudio"], "by": "Nintendo EAD's library (Mario Kart DD, Twilight Princess)",
+   "risks": ["JAudio's DSP program is the Zelda family, not AX (runtime/zelda.c)", "movie start waits on the VI field order (Mario Kart DD's intro, 02 #119)"]},
+  {"name": "Miles", "markers": ["Miles Sound", "Miles"], "by": "RAD's Miles Sound System",
+   "risks": ["no Sentinel problem known yet - first game with trouble here: add it"]}
+ ]
+}

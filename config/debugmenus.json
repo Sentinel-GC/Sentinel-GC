@@ -1,0 +1,111 @@
+{
+ "_doc": "",
+ "games": {
+  "supermonkeyball": {
+   "menu": "DEBUG MODE (800305fc) + the developers BOOT MENU (80009684): GAME START / STAGE SELECT / MINI MODE / OPTION / TEST MODE",
+   "switch": "word r13-0x6304 = 0x802f1edc bit 0 (retail leaves it 0): 800094fc then runs the debug boot handler 80009c6c instead of the retail 80009f68, and 800305fc allows DEBUG MODE",
+   "codes": [
+    "$Debug mode allowed",
+    "AR 042F1EDC 00000001"
+   ],
+   "open": "boot menu: press Start (or A) at the memory-card notice (script START; not with an analog trigger held), DD/DU move, A picks. STAGE SELECT: DU/DD/DL/DR change the stage (incl. EXTRA floors), A plays. DEBUG MODE: hold the R trigger (analog, script RA) + Start",
+   "confirmed": "2026-11-12 DEBUG MODE (802f1ee0 0 -> 3, text on screen); boot menu opened (801eec3c = 1, cursor 801eec40 moves) and STAGE SELECT -> Stage 1 played, and EXTRA floor 3 (normally locked) loaded and played (cloud boots, sheets)",
+   "next": "MINI MODE / OPTION / TEST MODE contents; the stage-number variable (for a direct warp without the menu)",
+   "level_select": {
+    "how": "boot menu -> STAGE SELECT (index 1): 801eec28 |= 2, mode 9",
+    "note": "first game with a real level select for the level-tour deep run (06 F)"
+   }
+  },
+  "melee": {
+   "menu": "the developers debug menu = major scene 6 (dated FEB 13 2002): VERSUS MODE (MODE: DAIRANTOU / RULE ...), RESULT TEST, LANGUAGE, PUBLICITY, DBLEVEL (MASTER), IK DEBUG FLAG, NEW DEFCALC, GLOBAL DATA EDIT, MODE TEAM TEST ...",
+   "switch": "retail never requests scene 6 (Dolphin's hints for GALE01 r2 - 0422D638 38000006 / 041BFA20 - patch CODE, which cannot act on translated code). Ours is DATA only: the major-scene table 803daca4 (0x14-byte entries, id at +1; 801a43a0 takes the FIRST entry with the id) - entry 803dad08 (scene 6) is given id 1, so asking for the main menu opens the debug menu",
+   "codes": [
+    "$Main menu opens the developers debug menu",
+    "AR 003DAD09 00000001"
+   ],
+   "open": "boot: A past the opening, A past the memory-card notice, A at the title screen, Start = the debug menu (scene 0x01 now resolves to the debug entry). Leaving the code off gives the normal main menu back",
+   "confirmed": "2026-11-12 cloud boot GALE01 rev 2: 80479d30 -> 01, the debug menu drawn (DATE FEB 13 2002 ...), A opened its VERSUS MODE page",
+   "not_working": "writing the pending major scene (80479d31 = 6 + 80479d3c / 80479d64) from the title screen: the scene loop re-routes it through the memory-card check (0x18)",
+   "next": "which entries load a match / a stage (level select: VERSUS MODE -> stage); DbLevel (r13-0x6c98 = 804d4a08; /develop.ini absent -> 0) for in-match debug keys; Master Hand / Giga Bowser via the debug versus mode"
+  },
+  "marioparty4": {
+   "menu": "the developers select menu = overlay selmenuDLL (index 86 of the 99-entry overlay table 8012fde0): PAGE 1/7, numbered entries 401: WAKUGURI DIVING, 402: PURURUN! BIGSLIME, 403: TAORERUKABE!, 404: CRAYON RUNNER ... (minigames by working title)",
+   "switch": "retail never loads selmenuDLL. DATA only: overlay table entry 74 (modeseldll, the mode-select screen after the title) is pointed at the selmenuDLL name string 8012fd0e, so the mode select loads the developers menu",
+   "codes": [
+    "$Mode select opens the developers select menu",
+    "AR 04130030 8012FD0E"
+   ],
+   "open": "press Start through the intro + title (script 300-4200/60+6:START, stop at @selmenuDll); then D-pad / A in the menu. Leaving the code off gives the normal mode select back",
+   "confirmed": "2026-11-12 cloud boot GMPE01: [game] objdll Link DLL:dll/selmenuDLL.rel, PAGE 1/7 drawn; repeated Start in it launched minigame m401dll (= it is a working minigame / level select)",
+   "level_select": {
+    "how": "selmenu entry -> overlay (m401dll ...)",
+    "note": "every minigame directly; 7 pages - map them for the level tour (06 F)"
+   },
+   "next": "map the 7 pages (boards w01-w06? story?), what modeltestdll shows"
+  },
+  "mariokartdoubled": {
+   "menu": "SceneTest (scene 0xE; TCRF \"the only functional remnant of the debug menu\")",
+   "switch": "scene change is DATA: 801d1d78(id) = next scene r13-0x567c (803cbda4) + flags r13-0x5666 / -0x5668 (803cbdba / 803cbdb8) = 1; current scene r13-0x5680 (803cbda0): 4 boot, 0xC title, 0xA menu",
+   "codes": [
+    "(partial) $Title screen -> SceneTest",
+    "AR 8C3CBDA0 0000000C",
+    "AR 043CBDA4 0000000E",
+    "AR 003CBDBA 00000001",
+    "AR 003CBDB8 00000001"
+   ],
+   "open": "NOT YET: the switch reaches scene 0xE (803cbda0 = 0xE) but the screen stays black and A / D-pad do nothing",
+   "not_working": "TCRF's USA code also puts state 2 in the manager at r13-0x5600 (+0x44; 801d9704 = its state machine: state 2 loads something and sets r13-0x566c bit 0). Writing that state as data did not set the bit (state 2 has more conditions: r13-0x5644 in {0, 0xF}, 801d9944, 801cee1c(2), 80114aa8)",
+   "next": "read 801d9704 state 2 conditions + what scene 0xE draws with (JUTDbPrint / a font resource?); TCRF also: a debug CAMERA in races (port 1 Up) works in retail - check it",
+   "status": "partial",
+   "debug_camera": "TCRF: 'start a race, press Up on port 1'. Tried 2026-11-12 in a race (Luigi Circuit, blank card): no effect on retail - it needs TCRF's codes too (not read yet: Gecko lines = code inserts or data?)",
+   "race_script": "config/mariokartdoubled.deep.json PAD_SCRIPT + 5600/5800/6000/6200: A (Mushroom Cup), 7000: A held = a race from a BLANK card (the deep script alone stops at Select Cup on a blank card); race from ~6300"
+  },
+  "starfoxassault": {
+   "status": "partial",
+   "menu": "no debug menu text left (\"PERA DEBUG\" unreferenced; the \"STAGE :\" list = normal VS stages). TCRF leftovers: unused VS maps Map07 + Map11 (load by forcing the map id at match start), an unfinished first-person mode, Battle City / Star Luster unlockable only in the Japanese version",
+   "switch": "not found yet: the VS map id at match start (files: m0-m10.rel, mb*.rel, fpc/resvs.fpc; main.dol strings sim:map_data_00..31.dat)",
+   "next": "record a VS match start (the player recording or a pad script through the VS menus), --watch the map id, then force 7 / 11 as data; first-person mode: find its flag"
+  },
+  "legendofzeldatwi": {
+   "menu": "debug mode (TCRF): the developers CONSOLE (heap dump, 'Start StageName:RoomNo [F_SP102:0]', 'Press L+R trigger to control console', 'Press [Z] trigger to close this window'); TCRF also: hardware-usage bars, crash debugger combos",
+   "switch": "disc revision byte 0x80000007 >= 0x91 (read once at boot -> needs the v1.99i codes-before-boot, runtime/main.c)",
+   "codes": [
+    "$Debug mode (disc revision 0x91)",
+    "AR 04000004 30310091"
+   ],
+   "open": "controller in PORT 3 (script PAD_SCRIPT_P3): Z opens / closes the console, D-pad L/U/R pages, L+R options",
+   "confirmed": "2026-11-12 cloud boot GZ2E01: 80000004 = 30310091 from VI field 0; the console drawn by field 960 on the title cinematic (sheet)",
+   "notes": "the console showed the game's own 'free: cannot free memory block (815e3ec0)' (inside the game heap 813accb0-817facb0 per Dolphin's log). Not compared yet: Dolphin (cloud, DVDRoot boot of the partial TP files) stopped after the SDK banners. FOUND ON THE WAY: TP's OSReport is the game's OWN (0x80006dcc, m_Do_printf) -> the SDK-signature hook misses it -> none of TP's messages reach Sentinel's log (Dolphin shows 25 at start-up). Fix planned: 06 'TP-OSREPORT'. A UART (EXI 0x20010000) capture was tried and dropped: retail console type -> the SDK never writes the UART (Dolphin reports a devkit).",
+   "next": "console pages (D-pad) + L+R options; whether a map / stage select exists (TCRF lists none for retail); the free() message vs Dolphin"
+  },
+  "nf_sentinel": {
+   "menu": "the developers DEBUG FMV VIEWER (a scrolling list of every video: Castle - Halo Jump, Castle - Gondola, Estate - Meet Mayhew, Estate - Mayhew Death, Tower Inf - Intro / Outro, Nuclear Plant - Interview / Entering Vent, Tower Escape - Dom Death / Lobby Rescue, Evil Base - Descent All / Kiko Death, Space Station - Arrival, Arrival - Happy Ending, Menu - BG Loop / FE Loop). + a forced-map switch (see map_switch)",
+   "switch": "the next-screen byte 80206d27 (Nightfire.elf .bss; driving.elf has an instruction there whose byte is 0x0C): the main menu's Codenames option writes 0x25 on our GO7E69 rev 0 (TCRF's code waits for 0x1B - it never fires here); 0x4F = the FMV viewer",
+   "codes": [
+    "$Main-menu Codenames opens the Debug FMV Viewer",
+    "AR 08206D27 00000025",
+    "DATA AR 00206D27 0000004F"
+   ],
+   "next": "play a video from the list (D-pad + A); a level select among the 6 maps on the disc = the mission menu already",
+   "open": "title -> main menu, A on Codenames (the first entry: nightfire.scripts.json \"mission\" up to field 6000)",
+   "confirmed": "2026-11-12 cloud boot: 80206d24 = 4000004f at field 6001 (the code active from 6001), the FMV list drawn from 6200 (sheet)",
+   "map_switch": {
+    "codes": [
+     "AR 0C207C18 07000005",
+     "DATA AR 04207C18 07000046"
+    ],
+    "result": "TestRoom2 (0x46) - and every unused map of def_Startup.cfg - is NOT on the GameCube disc: files/gc has only 07000001-05 + 07000048 (+ 07000500 / 999). The forced id took (80207c18 = 07000046, 2026-11-12 cloud boot) and the game then spun on a black loading screen (0 draws) - TCRF: an invalid id = a dummy loading screen + crash"
+   }
+  },
+  "sonicriders": {
+   "status": "partial",
+   "menu": "no debug-menu text found (debugfind 2026-11-14: 3 functions in main.dol use debug-like text, none looks like a menu; most of the game's code and all its menus are in files/_Main.rel, which the finder does not read yet). TCRF (Sonic Riders): nothing documented for the GameCube version; the PC version holds a TEST LEVEL (a long oval track with no objects) - the GameCube disc has a track file set '0' / '0M' / '0V' next to the 19 real ones ('1'..'19'), probably the same track",
+   "switch": "not found yet: the track id the race loads (file name = the id: '1' = Metal City) - forcing it to 0 at the track select would load the test track",
+   "next": "find where the chosen track id is kept (value finder on a recording: track select -> '1' read), stage files/0, 0M, 0V from X:\\Games\\import\\sonic_riders, force the id with a DATA code; teach debugfind to read REL modules (also tp, automodellista)"
+  }
+ },
+ "scan_2026_11_12": {
+  "_doc": "",
+  "next": "per game: TCRF (tcrf.net) for known leftovers as a MAP, then confirm ourselves; teach debugfind to read RELs (tp, automodellista) and script files (namco); games with nothing left go straight to phase 2 (our own menu)"
+ }
+}

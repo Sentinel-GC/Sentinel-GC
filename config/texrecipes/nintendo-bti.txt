@@ -1,0 +1,15 @@
+# learned by tools/texlearn.py from GM4E01 (85 textures the game used)
+# learned by tools/texlearn.py from GZ2E01 (74 textures the game used)
+name nintendo-bti
+kind ptrW
+dh 2
+ptr 26 32 -2
+fmt -2 8
+fmt_map 0=0 1=1 2=2 3=3 4=4 5=5 6=6 8=8 9=9 10=10 14=14
+scope_magic 52415243 00020018 00020080 00020020 02020020 02020028 4a504143 02020030
+scope_ext .arc .jpc
+walign 32 2
+talign 32 0
+pal ptrW 10 32 -2
+tlut_const 2
+inv 8:0 15:0 16:0 17:0 20:0

@@ -1,0 +1,495 @@
+{
+ "_doc": "",
+ "games": {
+  "automodellista": {
+   "paths": [
+    "aram-dma",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-fog",
+    "gfx-fog-range-adjustment",
+    "gfx-texture-coordinates-in-texels-setup-unit-scale",
+    "gfx-texture-post-transform",
+    "memcard",
+    "pe-events-held",
+    "picture-wait",
+    "poll-token",
+    "xfb-layered"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   },
+   "from_logs": [
+    "aram-dma",
+    "fifo-multibuffer",
+    "gfx-fog",
+    "gfx-fog-range-adjustment",
+    "gfx-texture-coordinates-in-texels-setup-unit-scale",
+    "gfx-texture-post-transform",
+    "memcard",
+    "poll-token",
+    "xfb-layered"
+   ]
+  },
+  "celdamage": {
+   "paths": [
+    "aram-dma",
+    "dsp-reset",
+    "dvd-audio-stream",
+    "fifo-short-route",
+    "gfx-fog",
+    "gfx-texture-post-transform",
+    "memcard",
+    "pe-events-held",
+    "picture-wait",
+    "poll-exi",
+    "poll-interrupts",
+    "poll-token",
+    "threads-heavy",
+    "tmem-preload",
+    "xfb-layered"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "everythingornoth": {
+   "paths": [
+    "aram-dma",
+    "fifo-breakpoint",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-texture-post-transform",
+    "interpreter",
+    "virtual-memory"
+   ],
+   "from": {
+    "smoke": "2026-12-20"
+   }
+  },
+  "fromrussiawithlo": {
+   "paths": [
+    "aram-dma",
+    "fifo-breakpoint",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-texture-post-transform",
+    "interpreter",
+    "poll-dsp",
+    "virtual-memory"
+   ],
+   "from": {
+    "smoke": "2026-12-20"
+   }
+  },
+  "fzerogx": {
+   "paths": [
+    "aram-dma",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-constant-destination-alpha",
+    "gfx-fog",
+    "gfx-pictures-the-cpu-writes-into-the-xfb-videos",
+    "gfx-texture-post-transform",
+    "gfx-the-console-s-text-font-ipl-rom",
+    "interpreter",
+    "ipl-font",
+    "pe-events-held",
+    "poll-interrupts",
+    "virtual-memory",
+    "xfb-cpu-drawn",
+    "xfb-from-ram"
+   ],
+   "from": {
+    "smoke": "2026-12-20"
+   }
+  },
+  "hp2": {
+   "paths": [
+    "aram-dma",
+    "efb-copy",
+    "fifo-breakpoint",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-fog",
+    "gfx-fog-range-adjustment",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-indirect-textures",
+    "gfx-lines-points",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-z-freeze-co-planar-decals-shadows",
+    "memcard",
+    "picture-wait",
+    "poll-dsp",
+    "poll-exi"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20",
+    "pc": "2026-12-21"
+   },
+   "from_pc": [
+    "aram-dma",
+    "efb-copy",
+    "fifo-breakpoint",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-fog",
+    "gfx-fog-range-adjustment",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-indirect-textures",
+    "gfx-lines-points",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-z-freeze-co-planar-decals-shadows",
+    "memcard",
+    "picture-wait",
+    "poll-dsp",
+    "poll-exi"
+   ],
+   "pc_sessions": 5
+  },
+  "hunter": {
+   "paths": [
+    "aram-dma",
+    "gfx-pictures-the-cpu-writes-into-the-xfb-videos",
+    "gfx-texture-post-transform",
+    "memcard",
+    "pe-events-held",
+    "poll-dsp",
+    "poll-interrupts",
+    "threads-heavy",
+    "xfb-cpu-drawn",
+    "xfb-from-ram"
+   ],
+   "from": {
+    "smoke": "2026-12-20"
+   }
+  },
+  "legendofzeldatwi": {
+   "paths": [
+    "aram-dma",
+    "efb-depth-read",
+    "gfx-constant-destination-alpha",
+    "gfx-fog",
+    "gfx-fog-range-adjustment",
+    "gfx-indirect-textures",
+    "gfx-pixel-logic-operations-or-and-xor-instead-of-blending",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-the-cpu-reads-the-screen-depth-efb-peek",
+    "gfx-z-textures",
+    "memcard",
+    "pe-events-held",
+    "poll-dsp"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "mariokartdoubled": {
+   "paths": [
+    "aram-dma",
+    "gfx-constant-destination-alpha",
+    "gfx-fog",
+    "gfx-indirect-textures",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-z-textures",
+    "memcard",
+    "poll-dsp"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "marioparty4": {
+   "paths": [
+    "aram-dma",
+    "coroutines",
+    "fifo-short-route",
+    "gfx-fog",
+    "gfx-indirect-texture-lod",
+    "gfx-indirect-textures",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "longjmp",
+    "memcard",
+    "pe-events-held",
+    "poll-exi"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "mariopowertennis": {
+   "paths": [
+    "aram-dma",
+    "fifo-breakpoint",
+    "fifo-multibuffer",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-texture-post-transform",
+    "interpreter",
+    "pe-events-held"
+   ],
+   "from": {
+    "smoke": "2026-12-20"
+   }
+  },
+  "melee": {
+   "paths": [
+    "aram-dma",
+    "efb-copy",
+    "gfx-fog",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "longjmp",
+    "memcard",
+    "picture-wait",
+    "xfb-layered",
+    "xfb-split"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20",
+    "pc": "2026-12-20"
+   },
+   "from_pc": [
+    "aram-dma",
+    "efb-copy",
+    "gfx-fog",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "longjmp",
+    "memcard",
+    "picture-wait"
+   ],
+   "pc_sessions": 1
+  },
+  "metroidprime": {
+   "paths": [
+    "aram-dma",
+    "efb-copy",
+    "fifo-breakpoint",
+    "fifo-short-route",
+    "gfx-constant-destination-alpha",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "memcard",
+    "pe-events-held",
+    "picture-wait",
+    "poll-dsp",
+    "threads-heavy",
+    "xfb-layered"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "namcomuseum": {
+   "paths": [
+    "aram-dma",
+    "dsp-reset",
+    "dvd-audio-stream",
+    "gfx-lines-points",
+    "gfx-texture-post-transform",
+    "interpreter",
+    "memcard",
+    "poll-dsp",
+    "poll-interrupts",
+    "poll-token",
+    "threads-heavy"
+   ],
+   "from": {
+    "smoke": "2026-12-20"
+   }
+  },
+  "nf_sentinel": {
+   "paths": [
+    "aram-dma",
+    "dsp-reset",
+    "fifo-breakpoint",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-fog",
+    "gfx-fog-range-adjustment",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-indirect-textures",
+    "gfx-pictures-the-cpu-writes-into-the-xfb-videos",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-z-freeze-co-planar-decals-shadows",
+    "memcard",
+    "poll-interrupts",
+    "xfb-cpu-drawn",
+    "xfb-from-ram"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "sonicmegacollect": {
+   "paths": [
+    "aram-dma",
+    "gfx-texture-post-transform",
+    "gfx-the-console-s-text-font-ipl-rom",
+    "ipl-font",
+    "memcard",
+    "xfb-layered"
+   ],
+   "from": {
+    "smoke": "2026-12-20"
+   },
+   "from_logs": [
+    "aram-dma",
+    "gfx-texture-post-transform",
+    "gfx-the-console-s-text-font-ipl-rom",
+    "ipl-font",
+    "xfb-layered"
+   ]
+  },
+  "sonicriders": {
+   "paths": [
+    "aram-dma",
+    "efb-copy",
+    "efb-copy-container",
+    "efb-depth-read",
+    "efb-peek-late",
+    "gfx-constant-destination-alpha",
+    "gfx-fog",
+    "gfx-fog-range-adjustment",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-the-cpu-reads-the-screen-depth-efb-peek",
+    "memcard",
+    "pe-events-held",
+    "picture-wait",
+    "xfb-layered",
+    "xfb-split"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "soulcalibur2": {
+   "paths": [
+    "aram-dma",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-texture-post-transform",
+    "memcard",
+    "poll-dsp"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "starfoxassault": {
+   "paths": [
+    "aram-dma",
+    "gfx-fog",
+    "gfx-fog-range-adjustment",
+    "gfx-lines-points",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-the-console-s-text-font-ipl-rom",
+    "ipl-font",
+    "memcard",
+    "pe-events-held"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  },
+  "starwars": {
+   "paths": [
+    "aram-dma",
+    "efb-copy",
+    "efb-readback",
+    "fifo-breakpoint",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-fog",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-indirect-textures",
+    "gfx-line-point-texture-coordinate-offsets",
+    "gfx-lines-points",
+    "gfx-multisampling-drawn-without",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-z-freeze-co-planar-decals-shadows",
+    "interpreter",
+    "memcard",
+    "picture-wait",
+    "poll-command-processor",
+    "poll-dsp",
+    "threads-heavy",
+    "tmem-preload",
+    "virtual-memory",
+    "xfb-layered",
+    "xfb-split"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20",
+    "pc": "2026-12-20"
+   },
+   "from_pc": [
+    "aram-dma",
+    "efb-copy",
+    "efb-readback",
+    "fifo-breakpoint",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-fog",
+    "gfx-gx-fifo-breakpoint",
+    "gfx-indirect-textures",
+    "gfx-line-point-texture-coordinate-offsets",
+    "gfx-lines-points",
+    "gfx-multisampling-drawn-without",
+    "gfx-screen-copies-to-textures-efb-copy",
+    "gfx-texture-post-transform",
+    "gfx-z-freeze-co-planar-decals-shadows",
+    "interpreter",
+    "memcard",
+    "picture-wait",
+    "poll-command-processor",
+    "poll-dsp",
+    "tmem-preload",
+    "virtual-memory",
+    "xfb-layered",
+    "xfb-split"
+   ],
+   "pc_sessions": 2
+  },
+  "supermonkeyball": {
+   "paths": [
+    "aram-dma",
+    "dvd-audio-stream",
+    "fifo-multibuffer",
+    "fifo-short-route",
+    "gfx-lines-points",
+    "gfx-texture-post-transform",
+    "memcard",
+    "poll-controller",
+    "poll-dsp",
+    "poll-interrupts",
+    "threads-heavy"
+   ],
+   "from": {
+    "smoke": "2026-12-20",
+    "deep": "2026-12-20"
+   }
+  }
+ }
+}

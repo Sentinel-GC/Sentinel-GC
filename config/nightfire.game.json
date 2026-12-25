@@ -1,0 +1,11 @@
+{
+  "_doc": "",
+  "id": "GO7E69",
+  "title": "James Bond 007: NightFire",
+  "short_title": "NightFire",
+  "main_exe": "Nightfire.elf",
+  "notes": "Main exe is the front end; BaseGC_Release.elf (loader) relaunches it; driving.elf for driving levels.",
+  "pc_port_dir": "<sentinel>",
+  "pc_data_rel": "game",
+  "_layout": ""
+}

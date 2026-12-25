@@ -1,0 +1,10 @@
+{
+ "_doc": "",
+ "secs": 90,
+ "files_min": {
+  "title.bin": 3000000,
+  "opmov_a00.thp": 500000
+ },
+ "prims_min": 3000,
+ "card": true
+}

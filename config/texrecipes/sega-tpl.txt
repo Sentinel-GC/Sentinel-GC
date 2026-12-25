@@ -1,0 +1,11 @@
+# learned by tools/texlearn.py from GMBE8P (8 textures the game used)
+name sega-tpl
+kind ptrAbs
+dh 2
+ptr -3 24 0
+fmt -5 8
+fmt_map 14=14
+scope_magic 0000003e 0000002e 00000060
+scope_ext .tpl
+walign 16 12
+talign 32 0

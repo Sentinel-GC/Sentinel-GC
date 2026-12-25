@@ -1,0 +1,38 @@
+{
+ "_doc": "",
+ "melee": {
+  "card": {
+   "verdict": "open",
+   "why": "the earlier 'harmless' was measured with Dolphin on a blank 16 MB card of its own (the Black Box copied the card to a file Dolphin never opened - corrected, dolphin_card_file); run Melee --card again before judging"
+  },
+  "dvd": {
+   "verdict": "harmless",
+   "why": "the same disc data wherever both read the same place (0 mismatches); the game's background loads finish in another order and Dolphin had read 3 MB more by field 3000 - a loading order, not a reading error"
+  },
+  "aram": {
+   "verdict": "harmless",
+   "why": "a file streamed into ARAM in 16 KB pieces: Dolphin's disc hands one piece over short (0x8e0), so every later piece is shifted - the same file, the same ARAM area",
+   "signature": "aram:piece-size"
+  }
+ },
+ "starwars": {
+  "aram": {
+   "verdict": "open",
+   "why": "Sentinel pages 4 KB blocks out of ARAM (ARStartDMA, from ARAM 0xa00000 up) BEFORE the SDK's ARAM size probe (__ARChecksize, field 76); Dolphin probes first (field 18) - an order difference at boot, the lead from the first Black Box run, now with the callers' names. Dolphin runs Rogue Leader at about 1/7 speed here, so only 200 fields compared"
+  },
+  "dvd": {
+   "verdict": "open",
+   "why": "follows the ARAM order above (Sentinel's boot reaches the next file sooner); no data mismatch"
+  },
+  "int": {
+   "verdict": "harmless",
+   "why": "Sentinel keeps a cause bit set while its source is still asking (level), Dolphin raises it again each time - the raise order differs by design; useful only for a hang hunt"
+  }
+ },
+ "hp2": {
+  "dvd": {
+   "verdict": "harmless",
+   "why": "both read the same pieces until the menu music: Sentinel plays Audio/Music/track7.asf, Dolphin track9.asf (other runs other tracks) - the game picks its menu music at random (not by the C-library rand); both go on to the same race track (tracks/Parkland/level02). 2026-12-11 (names corrected: from vdisc/fst.bin)"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "_about": "",
+ "hp2": {
+  "hp2_race_zfreeze": "open: the player car's shine (reflection on bonnet / roof) flatter in Sentinel - environment / reflection drawing to look into"
+ },
+ "mariopowertennis": {
+  "mpt_court_nearclip": "open: the item on the court dark brown in Sentinel, orange in Dolphin; the net differs - colour / blending to look into"
+ },
+ "legendofzeldatwi": {
+  "tp_minimap_lptexoff": "open: a few ground patches differ - texture detail level / lighting to look into"
+ },
+ "mariokartdoubled": {
+  "mkdd_cup_tlut": "open: a few small spots (0.2 %) - palette textures to look into"
+ }
+}

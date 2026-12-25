@@ -1,0 +1,15 @@
+{
+ "main_exe": "files/Nightfire.elf",
+ "modules": {
+  "base": "files/BaseGC_Release.elf",
+  "cold": "files/ColdGC_Release.elf",
+  "driving": "files/driving.elf"
+ },
+ "rels": [],
+ "executables": [
+  "files/driving.elf",
+  "files/BaseGC_Release.elf",
+  "files/Nightfire.elf",
+  "files/ColdGC_Release.elf"
+ ]
+}

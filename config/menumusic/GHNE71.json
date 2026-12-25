@@ -1,0 +1,6 @@
+{
+ "script": "480:A,486:,720:A,726:,1500:START,1506:,1800:START,1806:,2100:START,2106:,2400:START,2406:,2700:START,2706:,3000:START,3006:,3300:START,3306:,3600:START,3606:,3900:START,3906:",
+ "secs": 170,
+ "after": 60,
+ "note": "v1.73 (report: only movie sound): blank card -> 'No Hunter: The Reckoning Settings file found. Create one?' (A = yes), then Bink logos + intro movie (DM, WW, HV, Creed, intro) - START every 5 s from 25 s to 65 s skips them; the music after 60 s"
+}

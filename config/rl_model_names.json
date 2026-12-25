@@ -1,0 +1,2393 @@
+{
+"_doc": "",
+"names": {
+"rl_l00_00_a0": [
+"Bantha",
+"C"
+],
+"rl_l00_00_15b20": [
+"Tatooine building",
+"B"
+],
+"rl_l00_00_17f80": [
+"Tatooine building",
+"B"
+],
+"rl_l00_00_1a0a0": [
+"Tatooine building",
+"B"
+],
+"rl_l00_00_1d900": [
+"Tatooine building",
+"B"
+],
+"rl_l00_00_1f9a0": [
+"Tatooine building",
+"B"
+],
+"rl_l00_00_21ba0": [
+"Tatooine building",
+"B"
+],
+"rl_l00_00_23b00": [
+"C-3PO",
+"C"
+],
+"rl_l00_00_2bfa0": [
+"Dewback",
+"C"
+],
+"rl_l00_00_2f600": [
+"Escape pod",
+"V"
+],
+"rl_l00_00_38a00": [
+"Tatooine building",
+"B"
+],
+"rl_l00_00_3fbe0": [
+"Tatooine building",
+"B"
+],
+"rl_l00_00_67480": [
+"Small part",
+"P"
+],
+"rl_l00_00_69280": [
+"R2-D2",
+"C"
+],
+"rl_l00_00_6fb80": [
+"Sandcrawler",
+"V"
+],
+"rl_l00_00_94380": [
+"Landspeeder",
+"V"
+],
+"rl_l00_00_99e80": [
+"Creature",
+"C"
+],
+"rl_l00_00_9dd80": [
+"Jawa",
+"C"
+],
+"rl_l00_00_a1aa0": [
+"Sky funnel",
+"K"
+],
+"rl_l00_00_a4620": [
+"Sky funnel",
+"K"
+],
+"rl_l00_00_a80c0": [
+"Imperial Shuttle",
+"I"
+],
+"rl_l00_00_da2c0": [
+"TIE Fighter",
+"I"
+],
+"rl_l00_01_a0": [
+"Sky dome",
+"K"
+],
+"rl_l00_01_16e0": [
+"Cloud cards",
+"K"
+],
+"rl_l00_01_1c00": [
+"Cloud cards",
+"K"
+],
+"rl_l00_01_20a0": [
+"Cloud cards",
+"K"
+],
+"rl_l00_02_a0": [
+"Sky dome",
+"K"
+],
+"rl_l00_02_14a0": [
+"Cloud cards",
+"K"
+],
+"rl_l00_02_1980": [
+"Cloud cards",
+"K"
+],
+"rl_l00_02_1ec0": [
+"Cloud cards",
+"K"
+],
+"rl_l00_03_a0": [
+"Planet",
+"S"
+],
+"rl_l00_04_a0": [
+"Sky dome",
+"K"
+],
+"rl_l00_04_14a0": [
+"Cloud cards",
+"K"
+],
+"rl_l00_04_19e0": [
+"Cloud cards",
+"K"
+],
+"rl_l00_04_1ec0": [
+"Cloud cards",
+"K"
+],
+"rl_l01_00_a0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_00_2a00": [
+"Death Star surface",
+"D"
+],
+"rl_l01_00_3680": [
+"Death Star tower",
+"D"
+],
+"rl_l01_00_4e00": [
+"Death Star tower",
+"D"
+],
+"rl_l01_00_5b40": [
+"Death Star tower",
+"D"
+],
+"rl_l01_00_6c00": [
+"Death Star gun turret",
+"D"
+],
+"rl_l01_00_8420": [
+"Death Star tower",
+"D"
+],
+"rl_l01_00_9260": [
+"Death Star tower",
+"D"
+],
+"rl_l01_00_a400": [
+"Death Star tower",
+"D"
+],
+"rl_l01_00_bba0": [
+"Death Star tower",
+"D"
+],
+"rl_l01_00_c900": [
+"Death Star tower",
+"D"
+],
+"rl_l01_00_d4e0": [
+"Planet",
+"S"
+],
+"rl_l01_00_11140": [
+"Planet",
+"S"
+],
+"rl_l01_00_3d440": [
+"Planet ring",
+"S"
+],
+"rl_l01_00_3e1c0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_00_3f1c0": [
+"X-wing",
+"R"
+],
+"rl_l01_01_a0": [
+"Death Star tower",
+"D"
+],
+"rl_l01_01_2f80": [
+"Death Star tower",
+"D"
+],
+"rl_l01_01_7a40": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_b100": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_b480": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_ce60": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_d1e0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_e9e0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_ed60": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_11240": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_115c0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_12bc0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_12f40": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_14940": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_14cc0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_15c20": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_15fa0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_18740": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_18ac0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_1a460": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_1a7e0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_1c2a0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_1c620": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_1f180": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_1f500": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_21020": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_213a0": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_21720": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_21b80": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_25680": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_25e80": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_27b40": [
+"Death Star surface",
+"D"
+],
+"rl_l01_01_289e0": [
+"Y-wing",
+"R"
+],
+"rl_l01_01c00_1c00": [
+"Light beam",
+"K"
+],
+"rl_l01_01c02_5c0": [
+"Light beam",
+"K"
+],
+"rl_l01_01c02_a00": [
+"Light beam",
+"K"
+],
+"rl_l01_02_20a60": [
+"Death Star tower",
+"D"
+],
+"rl_l01_03_a0": [
+"Death Star trench part",
+"D"
+],
+"rl_l01_03_1060": [
+"Death Star trench part",
+"D"
+],
+"rl_l01_03_26a0": [
+"Death Star trench part",
+"D"
+],
+"rl_l01_03_3b20": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_a780": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_aea0": [
+"Death Star exhaust port",
+"D"
+],
+"rl_l01_03_22760": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_28b00": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_29340": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_2ce20": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_2d4a0": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_32ea0": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_33700": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_3a9c0": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_3b020": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_40a40": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_412a0": [
+"Death Star trench wall",
+"D"
+],
+"rl_l01_03_46320": [
+"Millennium Falcon",
+"R"
+],
+"rl_l01_03_47fe0": [
+"Millennium Falcon",
+"R"
+],
+"rl_l01_03_a16e0": [
+"TIE Advanced (Vader)",
+"I"
+],
+"rl_l01_03c01_b60": [
+"Light beam",
+"K"
+],
+"rl_l01_03c01_15a0": [
+"Light beam",
+"K"
+],
+"rl_l02_00_a0": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_1340": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_2c80": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_3ec0": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_56c0": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_6500": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_8100": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_9380": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_a460": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_bbe0": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_d520": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_e600": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_f100": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_109e0": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_121a0": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_13ba0": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_15480": [
+"Wreckage",
+"P"
+],
+"rl_l02_00_17500": [
+"Nebulon-B frigate",
+"R"
+],
+"rl_l02_00_5dc20": [
+"Rebel cruiser",
+"R"
+],
+"rl_l02_00_dfa40": [
+"A-wing",
+"R"
+],
+"rl_l02_01_39aa0": [
+"Imperial tower",
+"X"
+],
+"rl_l02_01_3a700": [
+"Small part",
+"P"
+],
+"rl_l02_01_3c680": [
+"TIE bomber",
+"I"
+],
+"rl_l02_02_a0": [
+"Planet",
+"S"
+],
+"rl_l02_02_3440": [
+"Small part",
+"P"
+],
+"rl_l02_02_5de0": [
+"B-wing",
+"R"
+],
+"rl_l02_02_36320": [
+"Imperial Shuttle",
+"I"
+],
+"rl_l02_02_941c0": [
+"Naboo Starfighter",
+"R"
+],
+"rl_l02_02_b9400": [
+"Buick Electra",
+"V"
+],
+"rl_l02_02_cfec0": [
+"Slave I",
+"O"
+],
+"rl_l02_02_f87c0": [
+"TIE interceptor",
+"I"
+],
+"rl_l03_00_79540": [
+"Small part",
+"P"
+],
+"rl_l03_00_854c0": [
+"Building block",
+"X"
+],
+"rl_l03_00_85b60": [
+"Cargo pods",
+"X"
+],
+"rl_l03_00_8d120": [
+"Figure at a console",
+"C"
+],
+"rl_l03_00_926a0": [
+"Figure at a console",
+"C"
+],
+"rl_l03_00_96980": [
+"Figure at a console",
+"C"
+],
+"rl_l03_00_9b920": [
+"Figure at a console",
+"C"
+],
+"rl_l03_00_a0ae0": [
+"Building",
+"B"
+],
+"rl_l03_00_aa420": [
+"Antenna tower",
+"X"
+],
+"rl_l03_00_b23a0": [
+"Probe droid",
+"I"
+],
+"rl_l03_00_b65a0": [
+"Trooper with a gun",
+"C"
+],
+"rl_l03_00_bb800": [
+"Trooper with a gun",
+"C"
+],
+"rl_l03_00_bf260": [
+"Gun tower",
+"X"
+],
+"rl_l03_00_c3840": [
+"Tower base",
+"X"
+],
+"rl_l03_00_c5260": [
+"Imperial Shuttle",
+"I"
+],
+"rl_l03_00_d6e20": [
+"Bunker",
+"X"
+],
+"rl_l03_00_da060": [
+"Figure",
+"C"
+],
+"rl_l03_00_e40a0": [
+"Sky dome",
+"K"
+],
+"rl_l03_00_e54c0": [
+"Cloud cards",
+"K"
+],
+"rl_l03_00_e59a0": [
+"Cloud cards",
+"K"
+],
+"rl_l03_00_e5f80": [
+"Cloud cards",
+"K"
+],
+"rl_l03_00_ebba0": [
+"Rebel transport",
+"R"
+],
+"rl_l03_00_194960": [
+"Rebel transport",
+"R"
+],
+"rl_l03_00_1ce960": [
+"Snowspeeder",
+"R"
+],
+"rl_l03_01c05_4340": [
+"Light beam",
+"K"
+],
+"rl_l04_01_a0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_d1e0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_ede0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_fc80": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_1bf80": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_1e820": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_20020": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_20a80": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_26020": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_27cc0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_28600": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_2e480": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_30a60": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_324a0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_33260": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_35620": [
+"Asteroid",
+"S"
+],
+"rl_l04_01_36960": [
+"Small cruiser",
+"O"
+],
+"rl_l04_01_5a920": [
+"Imperial craft",
+"I"
+],
+"rl_l04_01_643c0": [
+"Imperial craft",
+"I"
+],
+"rl_l04_01_6b620": [
+"Space mine",
+"S"
+],
+"rl_l04_01_6e340": [
+"Space mine",
+"S"
+],
+"rl_l04_01_6f380": [
+"Space mine",
+"S"
+],
+"rl_l04_01_6fca0": [
+"Space mine",
+"S"
+],
+"rl_l04_01_707e0": [
+"Space mine",
+"S"
+],
+"rl_l04_01_71960": [
+"Tower",
+"X"
+],
+"rl_l04_01_72240": [
+"Tower",
+"X"
+],
+"rl_l04_01_727c0": [
+"Tower",
+"X"
+],
+"rl_l04_01_72b80": [
+"Tower",
+"X"
+],
+"rl_l04_01_73460": [
+"Tower",
+"X"
+],
+"rl_l04_01_739e0": [
+"Tower",
+"X"
+],
+"rl_l04_01_73da0": [
+"Explosion cards",
+"K"
+],
+"rl_l04_01_74580": [
+"Explosion cards",
+"K"
+],
+"rl_l04_01_74e20": [
+"Planet",
+"S"
+],
+"rl_l04_01_78820": [
+"Backdrop panel",
+"K"
+],
+"rl_l04_01_78c20": [
+"Backdrop panel",
+"K"
+],
+"rl_l04_01_79020": [
+"Backdrop panel",
+"K"
+],
+"rl_l04_01c00_6780": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_361a0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_430e0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_4c120": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_513e0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_52140": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_5a4a0": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_5c300": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_5d340": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_5d840": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_64740": [
+"Asteroid",
+"S"
+],
+"rl_l04_01c00_65860": [
+"Asteroid",
+"S"
+],
+"rl_l04_02_a0": [
+"Prison platform",
+"X"
+],
+"rl_l04_02_6f00": [
+"Prison platform",
+"X"
+],
+"rl_l04_02_111e0": [
+"Prison platform",
+"X"
+],
+"rl_l04_02_25480": [
+"Prison platform",
+"X"
+],
+"rl_l04_02_30640": [
+"Building",
+"B"
+],
+"rl_l04_02_35040": [
+"Dome",
+"B"
+],
+"rl_l04_02_36240": [
+"Imperial Shuttle",
+"I"
+],
+"rl_l04_02_4f020": [
+"Watch tower",
+"X"
+],
+"rl_l04_02_5c680": [
+"Gun tower",
+"X"
+],
+"rl_l04_02_62ea0": [
+"Pylon",
+"X"
+],
+"rl_l04_02_65820": [
+"Pylon",
+"X"
+],
+"rl_l04_02_67c80": [
+"Pylon",
+"X"
+],
+"rl_l04_02_6a020": [
+"Pylon",
+"X"
+],
+"rl_l04_02_6df40": [
+"Tower frame",
+"X"
+],
+"rl_l04_02_75ee0": [
+"Imperial transport",
+"V"
+],
+"rl_l04_02_7a760": [
+"Transport truck",
+"V"
+],
+"rl_l04_02_7e280": [
+"Gun emplacement",
+"X"
+],
+"rl_l04_02_83920": [
+"Dome",
+"B"
+],
+"rl_l04_02_85b80": [
+"Explosion cards",
+"K"
+],
+"rl_l04_02_86260": [
+"Explosion cards",
+"K"
+],
+"rl_l04_02_86900": [
+"Backdrop panel",
+"K"
+],
+"rl_l04_02_86d00": [
+"Backdrop panel",
+"K"
+],
+"rl_l04_02_87100": [
+"Shockwave ring",
+"K"
+],
+"rl_l04_02_88b20": [
+"Cargo vehicle",
+"V"
+],
+"rl_l05_00_c80": [
+"Rebel cruiser",
+"R"
+],
+"rl_l05_00_4e8c0": [
+"Nebulon-B frigate",
+"R"
+],
+"rl_l05_00_95740": [
+"Star Destroyer",
+"I"
+],
+"rl_l05_00_3e3f20": [
+"Tower",
+"X"
+],
+"rl_l05_00_3e9e20": [
+"Tower",
+"X"
+],
+"rl_l05_00_3efba0": [
+"Tower",
+"X"
+],
+"rl_l05_00_3f67e0": [
+"Tower",
+"X"
+],
+"rl_l05_00_3fc0e0": [
+"Dish",
+"X"
+],
+"rl_l05_00_4051e0": [
+"Dish",
+"X"
+],
+"rl_l05_00_411640": [
+"Platform",
+"X"
+],
+"rl_l05_00_412bc0": [
+"Rock",
+"X"
+],
+"rl_l05_00_414660": [
+"Landing platform",
+"X"
+],
+"rl_l05_00_4177e0": [
+"Gun turret",
+"X"
+],
+"rl_l05_00_418620": [
+"Tower base",
+"X"
+],
+"rl_l05_00_419620": [
+"Planet",
+"S"
+],
+"rl_l05_00_41d080": [
+"Explosion cards",
+"K"
+],
+"rl_l05_01c01_1780": [
+"Flash",
+"K"
+],
+"rl_l06_00_7b880": [
+"Tree",
+"X"
+],
+"rl_l06_00_7c3e0": [
+"Tree",
+"X"
+],
+"rl_l06_00_7cb00": [
+"Tree",
+"X"
+],
+"rl_l06_00_7d080": [
+"Tree",
+"X"
+],
+"rl_l06_00_7dc20": [
+"Tree",
+"X"
+],
+"rl_l06_00_7e280": [
+"Tree",
+"X"
+],
+"rl_l06_00_7e800": [
+"Tree",
+"X"
+],
+"rl_l06_00_7f480": [
+"Tree",
+"X"
+],
+"rl_l06_00_7fb40": [
+"Tree",
+"X"
+],
+"rl_l06_00_1b7240": [
+"Bunker",
+"X"
+],
+"rl_l06_00_1b8c20": [
+"Landing platform",
+"X"
+],
+"rl_l06_00_1bc380": [
+"Trooper with a gun",
+"C"
+],
+"rl_l06_00_1c58a0": [
+"Trooper with a gun",
+"C"
+],
+"rl_l06_00_1cb700": [
+"Trooper with a gun",
+"C"
+],
+"rl_l06_00_1d77e0": [
+"Dome",
+"B"
+],
+"rl_l06_00_1d8be0": [
+"Cloud cards",
+"K"
+],
+"rl_l07_00_39a0": [
+"Bunker",
+"X"
+],
+"rl_l07_00_8500": [
+"Tower frame",
+"X"
+],
+"rl_l07_00_15ae0": [
+"Building",
+"B"
+],
+"rl_l07_00_1ab80": [
+"Small part",
+"P"
+],
+"rl_l07_00_1cee0": [
+"Small part",
+"P"
+],
+"rl_l07_00_1f1c0": [
+"Small part",
+"P"
+],
+"rl_l07_00_22780": [
+"Building",
+"B"
+],
+"rl_l07_00_298a0": [
+"Base section",
+"X"
+],
+"rl_l07_00_2c180": [
+"Base section",
+"X"
+],
+"rl_l07_00_2f360": [
+"Base section",
+"X"
+],
+"rl_l07_00_33a80": [
+"Base section",
+"X"
+],
+"rl_l07_00_36680": [
+"Base section",
+"X"
+],
+"rl_l07_00_3aae0": [
+"Base section",
+"X"
+],
+"rl_l07_00_40fe0": [
+"Base section",
+"X"
+],
+"rl_l07_00_4e400": [
+"Landing pad",
+"X"
+],
+"rl_l07_00_5f7e0": [
+"Bunker",
+"X"
+],
+"rl_l07_00_647a0": [
+"Gun emplacement",
+"X"
+],
+"rl_l07_00_68f20": [
+"Watch tower",
+"X"
+],
+"rl_l07_00_71080": [
+"Tower base",
+"X"
+],
+"rl_l07_00_72880": [
+"Ground tile",
+"X"
+],
+"rl_l07_00_72ee0": [
+"Ground tile",
+"X"
+],
+"rl_l07_00_73260": [
+"Ground tile",
+"X"
+],
+"rl_l07_00_73920": [
+"Ground tile",
+"X"
+],
+"rl_l07_00_74300": [
+"Ground tile",
+"X"
+],
+"rl_l07_00_74680": [
+"Ground tile",
+"X"
+],
+"rl_l07_00_75480": [
+"Antenna tower",
+"X"
+],
+"rl_l07_00_78e20": [
+"Trooper with a gun",
+"C"
+],
+"rl_l07_00_7bd80": [
+"Trooper with a gun",
+"C"
+],
+"rl_l07_00_83dc0": [
+"Trooper with a gun",
+"C"
+],
+"rl_l07_01_a0": [
+"Sky dome",
+"K"
+],
+"rl_l07_01_2300": [
+"Shockwave ring",
+"K"
+],
+"rl_l07_02_a0": [
+"Sky dome",
+"K"
+],
+"rl_l07_02_14c0": [
+"Cloud cards",
+"K"
+],
+"rl_l07_02_1b60": [
+"Cloud cards",
+"K"
+],
+"rl_l07_02_2200": [
+"Cloud cards",
+"K"
+],
+"rl_l08_00_380": [
+"Bespin balloon",
+"V"
+],
+"rl_l08_00_22c80": [
+"Bespin tank",
+"X"
+],
+"rl_l08_00_24360": [
+"Bespin tank",
+"X"
+],
+"rl_l08_00_26e80": [
+"Bespin tank",
+"X"
+],
+"rl_l08_00_2aa60": [
+"Bespin city platform",
+"B"
+],
+"rl_l08_00_34bc0": [
+"Bespin city platform",
+"B"
+],
+"rl_l08_00_3cfe0": [
+"Gun turret",
+"X"
+],
+"rl_l08_00_45ae0": [
+"Planet",
+"S"
+],
+"rl_l08_00_479a0": [
+"Cloud cards",
+"K"
+],
+"rl_l08_00_495a0": [
+"Cloud cards",
+"K"
+],
+"rl_l08_00_49c00": [
+"Cloud cards",
+"K"
+],
+"rl_l08_01c01_1360": [
+"Light beam",
+"K"
+],
+"rl_l08_02_9400": [
+"Platform",
+"X"
+],
+"rl_l08_02_9a60": [
+"Bespin tank",
+"X"
+],
+"rl_l08_02_dc20": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_eb00": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_112c0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_11d40": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_148a0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_151c0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_157e0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_16b00": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_19e20": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_1ad60": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_1d000": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_1eb00": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_21080": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_21bc0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_22d80": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_23580": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_28920": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_29620": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_2a080": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_2b280": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_2f140": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_2fd20": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_30700": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_31800": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_35540": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_36400": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_371c0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_386a0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_3c7e0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_3dec0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_3e7a0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_3f640": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_42aa0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_439e0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_443e0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_489a0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_49880": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_4a400": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_4b320": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_4c440": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_4caa0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_4dac0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_4e1e0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_55180": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_56e60": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_59ba0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_5af00": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_5bcc0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_5cde0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_5d3a0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_5d9c0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_5dfe0": [
+"Bespin tower",
+"B"
+],
+"rl_l08_02_5e4a0": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_5f500": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_600e0": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_61140": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_621a0": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_632a0": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_64400": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_65460": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_66a00": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_67b20": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_68b80": [
+"Landing pads",
+"X"
+],
+"rl_l08_02_69be0": [
+"Gun emplacement",
+"X"
+],
+"rl_l08_02_72a20": [
+"City surface",
+"X"
+],
+"rl_l08_02_76680": [
+"City surface",
+"X"
+],
+"rl_l08_02_77340": [
+"City surface",
+"X"
+],
+"rl_l08_02_791c0": [
+"City surface",
+"X"
+],
+"rl_l08_02_79680": [
+"City surface",
+"X"
+],
+"rl_l08_02_7c460": [
+"City surface",
+"X"
+],
+"rl_l08_02_7cea0": [
+"City surface",
+"X"
+],
+"rl_l08_02_7f560": [
+"City surface",
+"X"
+],
+"rl_l08_02_800a0": [
+"City surface",
+"X"
+],
+"rl_l08_02_82d40": [
+"City surface",
+"X"
+],
+"rl_l08_02_83a20": [
+"City surface",
+"X"
+],
+"rl_l08_02_86540": [
+"City surface",
+"X"
+],
+"rl_l08_02_86a00": [
+"City surface",
+"X"
+],
+"rl_l08_02_88f40": [
+"City surface",
+"X"
+],
+"rl_l08_02_89420": [
+"City surface",
+"X"
+],
+"rl_l08_02_8d320": [
+"City surface",
+"X"
+],
+"rl_l08_02_8e480": [
+"City surface",
+"X"
+],
+"rl_l08_02_91460": [
+"City surface",
+"X"
+],
+"rl_l08_02_91f60": [
+"City surface",
+"X"
+],
+"rl_l08_02_94c00": [
+"City surface",
+"X"
+],
+"rl_l08_02_95740": [
+"City surface",
+"X"
+],
+"rl_l08_02_99be0": [
+"City surface",
+"X"
+],
+"rl_l08_02_9a960": [
+"City surface",
+"X"
+],
+"rl_l08_02_9de00": [
+"City surface",
+"X"
+],
+"rl_l08_02_9e780": [
+"City surface",
+"X"
+],
+"rl_l08_02_a1280": [
+"City surface",
+"X"
+],
+"rl_l08_02_a1b80": [
+"City surface",
+"X"
+],
+"rl_l08_02_a5ce0": [
+"City surface",
+"X"
+],
+"rl_l08_02_a6fe0": [
+"City surface",
+"X"
+],
+"rl_l08_02_aa700": [
+"City surface",
+"X"
+],
+"rl_l08_02_ab420": [
+"City surface",
+"X"
+],
+"rl_l08_02_ad5c0": [
+"City surface",
+"X"
+],
+"rl_l08_02_ae0a0": [
+"City surface",
+"X"
+],
+"rl_l08_02_b0040": [
+"City surface",
+"X"
+],
+"rl_l08_02_b0b20": [
+"City surface",
+"X"
+],
+"rl_l08_02_b2fc0": [
+"City surface",
+"X"
+],
+"rl_l08_02_b3880": [
+"City surface",
+"X"
+],
+"rl_l08_02_b6800": [
+"City surface",
+"X"
+],
+"rl_l08_02_b72a0": [
+"City surface",
+"X"
+],
+"rl_l08_02_ba4a0": [
+"City surface",
+"X"
+],
+"rl_l08_02_baf00": [
+"City surface",
+"X"
+],
+"rl_l08_02_bde60": [
+"City surface",
+"X"
+],
+"rl_l08_02_c9300": [
+"Cloud Car",
+"O"
+],
+"rl_l09_00_c80": [
+"Rebel cruiser",
+"R"
+],
+"rl_l09_00_dfb00": [
+"Sky dome",
+"K"
+],
+"rl_l09_00_10af40": [
+"Explosion cards",
+"K"
+],
+"rl_l09_00_10bbc0": [
+"Shockwave ring",
+"K"
+],
+"rl_l09_00_10c820": [
+"Sky dome",
+"K"
+],
+"rl_l09_00_144c60": [
+"Backdrop panel",
+"K"
+],
+"rl_l09_00_144fe0": [
+"Explosion cards",
+"K"
+],
+"rl_l09_01c01_35a0": [
+"Light beam",
+"K"
+],
+"rl_l09_01c01_1b3c0": [
+"Small craft",
+"O"
+],
+"rl_l10_01_a0": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_38c0": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_3c40": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_5b00": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_6120": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_79a0": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_7d20": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_a200": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_a580": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_be60": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_c1e0": [
+"Death Star tower",
+"D"
+],
+"rl_l10_01_da80": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_de00": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_118c0": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_12320": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_14360": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_14980": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_162a0": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_16d00": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_18f80": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_19300": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_19760": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_19ae0": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_1ae20": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_1b1a0": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_1c880": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_1cc00": [
+"Death Star tower",
+"D"
+],
+"rl_l10_01_1ece0": [
+"Death Star surface",
+"D"
+],
+"rl_l10_01_1f7c0": [
+"Death Star mast",
+"D"
+],
+"rl_l10_01_36cc0": [
+"Death Star tower",
+"D"
+],
+"rl_l10_01_388a0": [
+"Death Star tower",
+"D"
+],
+"rl_l10_01_3a6a0": [
+"Death Star tower",
+"D"
+],
+"rl_l10_01_3bfc0": [
+"Death Star tower",
+"D"
+],
+"rl_l10_01_3ca60": [
+"Death Star tower",
+"D"
+],
+"rl_l10_01_3d460": [
+"Death Star tower",
+"D"
+],
+"rl_l10_01_3e040": [
+"Death Star tower",
+"D"
+],
+"rl_l10_02_a0": [
+"Reactor core part",
+"D"
+],
+"rl_l10_02_e0440": [
+"Reactor core part",
+"D"
+],
+"rl_l10_02_efc80": [
+"Reactor core part",
+"D"
+],
+"rl_l10_02_f9860": [
+"Reactor core part",
+"D"
+],
+"rl_l10_02_ff340": [
+"Backdrop panel",
+"K"
+],
+"rl_l10_02_ff6c0": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_120ca0": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_141060": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_161460": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_1755c0": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_1a3fa0": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_1d2340": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_1f5a40": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_209dc0": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_2387c0": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_268980": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_28c020": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02_2db760": [
+"Death Star tunnel",
+"D"
+],
+"rl_l10_02c02_50f40": [
+"Light beam",
+"K"
+],
+"rl_l10_02c05_8e0": [
+"Light beam",
+"K"
+],
+"rl_l10_02c06_39d40": [
+"Light beam",
+"K"
+],
+"rl_l10_04_e0440": [
+"Reactor core part",
+"D"
+],
+"rl_l10_04_f9280": [
+"Reactor core part",
+"D"
+],
+"rl_l11_01c00_ca0": [
+"Light beam",
+"K"
+],
+"rl_l11_01c00_3280": [
+"Millennium Falcon",
+"R"
+],
+"rl_l11_01c01_9e0": [
+"Light beam",
+"K"
+],
+"rl_l11_01c02_3a60": [
+"Light beam",
+"K"
+],
+"rl_l12_00_7c20": [
+"Asteroid",
+"S"
+],
+"rl_l12_00_ffc0": [
+"Asteroid",
+"S"
+],
+"rl_l12_00_1dfc0": [
+"Planet",
+"S"
+],
+"rl_l12_00_219c0": [
+"Shockwave ring",
+"K"
+],
+"rl_l12_00_22020": [
+"Shockwave ring",
+"K"
+],
+"rl_l12_01c00_3dd00": [
+"Asteroid",
+"S"
+],
+"rl_l12_01c00_49fe0": [
+"Asteroid",
+"S"
+],
+"rl_l12_01c00_4e080": [
+"Asteroid",
+"S"
+],
+"rl_l12_02_a0": [
+"Asteroid",
+"S"
+],
+"rl_l12_02_6e00": [
+"Asteroid",
+"S"
+],
+"rl_l12_02_8aa0": [
+"Asteroid",
+"S"
+],
+"rl_l12_02_9b20": [
+"Asteroid",
+"S"
+],
+"rl_l12_03c00_22e0": [
+"Asteroid",
+"S"
+],
+"rl_l14_01c00_1500": [
+"Light beam",
+"K"
+],
+"rl_l14_01c00_133360": [
+"Rebel cruiser",
+"R"
+],
+"rl_l14_01c00_180ce0": [
+"Light beam",
+"K"
+],
+"rl_l15_00_39e0": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_dec0": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_f600": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_f980": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_114c0": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_23ec0": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_26940": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_276c0": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_2b9e0": [
+"Death Star surface",
+"D"
+],
+"rl_l15_00_2d340": [
+"Death Star tower",
+"D"
+],
+"rl_l15_01c00_3a0": [
+"Light beam",
+"K"
+],
+"rl_l16_01_a0": [
+"Death Star surface",
+"D"
+],
+"rl_l16_01_1a1e0": [
+"Death Star surface",
+"D"
+],
+"rl_l16_01c02_9a0": [
+"Light beam",
+"K"
+],
+"rl_l16_02_3b20": [
+"Death Star trench wall",
+"D"
+],
+"rl_l16_02_a780": [
+"Death Star trench wall",
+"D"
+],
+"rl_l16_02_314c0": [
+"Death Star trench wall",
+"D"
+],
+"rl_l17_00_db580": [
+"Building",
+"B"
+],
+"rl_l17_00_dc560": [
+"Building",
+"B"
+],
+"rl_l17_00_dd600": [
+"Building",
+"B"
+],
+"rl_l17_00_de020": [
+"Building",
+"B"
+],
+"rl_l17_00_dec80": [
+"Building",
+"B"
+],
+"rl_l17_00_1033e0": [
+"Antenna tower",
+"X"
+],
+"rl_l17_00_106e60": [
+"Massassi temple",
+"B"
+],
+"rl_l17_00_117280": [
+"Massassi temple",
+"B"
+],
+"rl_l17_00_11f660": [
+"Massassi temple",
+"B"
+],
+"rl_l17_00_1277e0": [
+"Wall",
+"X"
+],
+"rl_l17_00_1285a0": [
+"Gun emplacement",
+"X"
+],
+"rl_l17_00_12b760": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_12db60": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_12e9c0": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_12f220": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_130fa0": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_131ca0": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_132560": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_134180": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_134f40": [
+"Jungle tree",
+"X"
+],
+"rl_l17_00_13c200": [
+"Trooper with a gun",
+"C"
+],
+"rl_l17_00_140bc0": [
+"Trooper with a gun",
+"C"
+],
+"rl_l17_00_1489c0": [
+"Sky dome",
+"K"
+],
+"rl_l17_00_149e00": [
+"Cloud cards",
+"K"
+],
+"rl_l17_00_14a900": [
+"Cloud cards",
+"K"
+],
+"rl_l17_00_14af80": [
+"Cloud cards",
+"K"
+],
+"rl_l17_00_14bc60": [
+"Planet",
+"S"
+],
+"rl_l17_00_1786a0": [
+"Shockwave ring",
+"K"
+],
+"rl_l18_00_87b40": [
+"Millennium Falcon",
+"R"
+],
+"rl_l18_00_1117a0": [
+"Rebel pilot",
+"C"
+],
+"rl_l18_00_128f40": [
+"Snowspeeder",
+"R"
+],
+"rl_l18_00_1a3b80": [
+"X-wing",
+"R"
+],
+"rl_l19_00_100": [
+"Hangar gantry",
+"X"
+],
+"rl_l19_00_17e60": [
+"Hangar stairs",
+"X"
+],
+"rl_l19_00_19d00": [
+"Ramp",
+"X"
+],
+"rl_l19_00_1a5e0": [
+"Hangar gantry",
+"X"
+],
+"rl_l19_00_29cc0": [
+"Ramp",
+"X"
+],
+"rl_l19_00_2a5a0": [
+"Hangar block",
+"X"
+],
+"rl_l19_00_2ac40": [
+"Hangar block",
+"X"
+],
+"rl_l19_00_2b1c0": [
+"Hangar block",
+"X"
+],
+"rl_l19_00_2b6a0": [
+"Hangar block",
+"X"
+],
+"rl_l19_00_2bca0": [
+"Hangar block",
+"X"
+],
+"rl_l19_00_2c340": [
+"Ladder",
+"X"
+],
+"rl_l19_00_2d0e0": [
+"Hangar part",
+"X"
+],
+"rl_l19_00_2e8e0": [
+"Hangar gantry",
+"X"
+],
+"rl_l19_00_37820": [
+"A-wing",
+"R"
+],
+"rl_l19_00_a4880": [
+"B-wing",
+"R"
+],
+"rl_l19_00_1a9d20": [
+"Naboo Starfighter",
+"R"
+],
+"rl_l19_00_1e3440": [
+"Buick Electra",
+"V"
+],
+"rl_l19_00_201000": [
+"Slave I",
+"O"
+],
+"rl_l19_00_27e140": [
+"TIE Fighter",
+"I"
+],
+"rl_l19_00_2fb260": [
+"TIE Advanced (Vader)",
+"I"
+],
+"rl_l19_00_36e7c0": [
+"X-wing",
+"R"
+],
+"rl_l19_00_3e12a0": [
+"Y-wing",
+"R"
+],
+"rl_l20_00_d4ae0": [
+"Ramp",
+"X"
+],
+"rl_l21_00_a0": [
+"Hangar lights",
+"X"
+],
+"rl_l21_00_98540": [
+"Imperial Shuttle",
+"I"
+],
+"rl_l22_00_a0": [
+"City block",
+"X"
+],
+"rl_l22_00_11120": [
+"City block",
+"X"
+],
+"rl_l22_00_17b60": [
+"City block",
+"X"
+],
+"rl_l22_00_1aee0": [
+"Figure",
+"C"
+],
+"rl_l22_01c00_2cda0": [
+"X-wing",
+"R"
+],
+"rl_l22_01c00_1e5c00": [
+"Light beam",
+"K"
+],
+"rl_l22_01c00_1e5fc0": [
+"Light beam",
+"K"
+],
+"rl_l22_01c00_1e6480": [
+"Light beam",
+"K"
+]
+}
+}

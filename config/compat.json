@@ -1,0 +1,234 @@
+{
+ "_doc": "",
+ "games": {
+  "GZ2E01": {
+   "title": "The Legend of Zelda: Twilight Princess",
+   "rating": "playable",
+   "issues": [
+    {
+     "text": "part of the on-screen display (hearts, item buttons) can be drawn wrongly",
+     "note": "06 W5 TP HUD"
+    }
+   ],
+   "game": "legendofzeldatwi",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GSWE64": {
+   "title": "Star Wars Rogue Squadron II: Rogue Leader",
+   "rating": "playable",
+   "issues": [
+    {
+     "text": "the sound can lag behind or break up in busy moments",
+     "note": "06 W11 / notes 27"
+    }
+   ],
+   "game": "starwars",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GEOE08": {
+   "title": "Capcom vs. SNK 2 EO",
+   "rating": "playable",
+   "issues": [
+    {
+     "text": "instant replays take no pictures",
+     "note": "02 #584, 06 W8"
+    }
+   ]
+  },
+  "GMXE70": {
+   "title": "Enter the Matrix",
+   "rating": "playable",
+   "issues": [
+    {
+     "text": "some picture glitches remain",
+     "note": "06 W16"
+    }
+   ]
+  },
+  "GLME01": {
+   "title": "Luigi's Mansion",
+   "rating": "problems",
+   "issues": [
+    {
+     "text": "far too slow to play (about one frame every ten seconds)",
+     "note": "06 W15 speed test 2026-12-07"
+    }
+   ]
+  },
+  "GMSE01": {
+   "title": "Super Mario Sunshine",
+   "rating": "problems",
+   "issues": [
+    {
+     "text": "stops by itself soon after starting",
+     "note": "06 W15 speed test 2026-12-07 (interrupts disabled 3 s)"
+    }
+   ]
+  },
+  "PZLE01": {
+   "title": "The Legend of Zelda: Collector's Edition",
+   "rating": "problems",
+   "issues": [
+    {
+     "text": "stops by itself soon after starting",
+     "note": "06 W15 speed test 2026-12-07 (interrupts disabled 3 s)"
+    }
+   ]
+  },
+  "GM8E01": {
+   "title": "Metroid Prime",
+   "rating": "playable",
+   "issues": [
+    {
+     "text": "can slow down in places at a high resolution with AI HD textures on a mid-range graphics card",
+     "note": "06 W6, 02 #593 (run12 on an AMD GPU)"
+    }
+   ],
+   "game": "metroidprime",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GH2E69": {
+   "title": "Need for Speed: Hot Pursuit 2",
+   "rating": "playable",
+   "issues": [
+    {
+     "text": "can slow down in busy races (the graphics work falls behind)",
+     "note": "06 W6"
+    }
+   ],
+   "game": "hp2",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GAUE08": {
+   "title": "Auto Modellista",
+   "rating": "great",
+   "issues": [],
+   "game": "automodellista",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GCLE69": {
+   "title": "Cel Damage",
+   "rating": "great",
+   "issues": [],
+   "game": "celdamage",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GHNE71": {
+   "title": "Hunter: The Reckoning",
+   "rating": "starts",
+   "issues": [],
+   "game": "hunter",
+   "evidence": {
+    "starts": "2026-12-11"
+   }
+  },
+  "GM4E01": {
+   "title": "Mario Kart: Double Dash!!",
+   "rating": "great",
+   "issues": [],
+   "game": "mariokartdoubled",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GMPE01": {
+   "title": "Mario Party 4",
+   "rating": "great",
+   "issues": [],
+   "game": "marioparty4",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GALE01": {
+   "title": "Super Smash Bros. Melee",
+   "rating": "great",
+   "issues": [],
+   "game": "melee",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "G5NEAF": {
+   "title": "Namco Museum 50th Anniversary",
+   "rating": "starts",
+   "issues": [],
+   "game": "namcomuseum",
+   "evidence": {
+    "starts": "2026-12-11"
+   }
+  },
+  "GO7E69": {
+   "title": "007: NightFire",
+   "rating": "great",
+   "issues": [],
+   "game": "nf_sentinel",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GXEE8P": {
+   "title": "Sonic Riders",
+   "rating": "great",
+   "issues": [],
+   "game": "sonicriders",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GRSEAF": {
+   "title": "Soul Calibur II",
+   "rating": "great",
+   "issues": [],
+   "game": "soulcalibur2",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GF7E01": {
+   "title": "Star Fox Assault",
+   "rating": "great",
+   "issues": [],
+   "game": "starfoxassault",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  },
+  "GMBE8P": {
+   "title": "Super Monkey Ball",
+   "rating": "great",
+   "issues": [],
+   "game": "supermonkeyball",
+   "evidence": {
+    "starts": "2026-12-11",
+    "plays": "2026-12-10"
+   }
+  }
+ },
+ "updated": "2026-12-12"
+}

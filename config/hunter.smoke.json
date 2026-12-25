@@ -1,0 +1,11 @@
+{
+ "_doc": "",
+ "secs": 60,
+ "card": true,
+ "card_file": "config/hunter.deep.card.gz",
+ "files_min": {
+  "KERNEL.JAM": 15000000,
+  "WW_Logo.bik": 4000000
+ },
+ "ram_pictures_min": 300
+}

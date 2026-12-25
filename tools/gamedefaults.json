@@ -1,0 +1,329 @@
+{
+ "_doc": "",
+ "GRSEAF": {
+  "name": "soulcalibur2",
+  "settings": {
+   "DVD_SPEED_MBPS": "3"
+  },
+  "why": {
+   "DVD_SPEED_MBPS": "Weapon Master map (02 #282): the map mode kills its loader tasks once the neighbour-stage preloads finish, assuming the 3 stage pieces queued earlier finished first. At 16 MB/s CRI's one-read-at-a-time server (lowest stream index first) read a piece queued earlier LAST; its task was killed one frame before it copied the done flag -> state 0x100 waited forever. At 3 MB/s the pieces finish in order (replay gone live at field 8075)."
+  }
+ },
+ "GHNE71": {
+  "name": "hunter",
+  "settings": {
+   "RENDERER": "vulkan"
+  },
+  "why": {
+   "RENDERER": "Vulkan graphics: a test run on an AMD graphics card - gameplay at a steady 29-30 fps (about 24 with OpenGL in fights), the graphics card only 3.5-5 ms per frame; picture the same as OpenGL. If Vulkan ever fails to start, the game falls back to OpenGL by itself."
+  }
+ },
+ "GM8E01": {
+  "name": "metroidprime",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": {
+   "ANISO": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list)."
+  }
+ },
+ "GQSE": {
+  "name": "talesofsymphonia",
+  "settings": {
+   "DVD_SPEED_MBPS": "3"
+  },
+  "why": "Real drive speed: Swiss (the GameCube homebrew loader that plays games from SD cards) lists this game among those that go wrong when the disc reads faster than a real drive (its per-game \"Emulate read speed\" list) - the same thing Soul Calibur II's Weapon Master map showed here. Not seen in Sentinel yet: from Swiss's experience on real consoles.",
+  "source": "swiss-gc config.c emulateReadSpeedEntries"
+ },
+ "GQSP": {
+  "name": "talesofsymphonia",
+  "settings": {
+   "DVD_SPEED_MBPS": "3"
+  },
+  "why": "Real drive speed: Swiss (the GameCube homebrew loader that plays games from SD cards) lists this game among those that go wrong when the disc reads faster than a real drive (its per-game \"Emulate read speed\" list) - the same thing Soul Calibur II's Weapon Master map showed here. Not seen in Sentinel yet: from Swiss's experience on real consoles.",
+  "source": "swiss-gc config.c emulateReadSpeedEntries"
+ },
+ "GQSD": {
+  "name": "talesofsymphonia",
+  "settings": {
+   "DVD_SPEED_MBPS": "3"
+  },
+  "why": "Real drive speed: Swiss (the GameCube homebrew loader that plays games from SD cards) lists this game among those that go wrong when the disc reads faster than a real drive (its per-game \"Emulate read speed\" list) - the same thing Soul Calibur II's Weapon Master map showed here. Not seen in Sentinel yet: from Swiss's experience on real consoles.",
+  "source": "swiss-gc config.c emulateReadSpeedEntries"
+ },
+ "GQSF": {
+  "name": "talesofsymphonia",
+  "settings": {
+   "DVD_SPEED_MBPS": "3"
+  },
+  "why": "Real drive speed: Swiss (the GameCube homebrew loader that plays games from SD cards) lists this game among those that go wrong when the disc reads faster than a real drive (its per-game \"Emulate read speed\" list) - the same thing Soul Calibur II's Weapon Master map showed here. Not seen in Sentinel yet: from Swiss's experience on real consoles.",
+  "source": "swiss-gc config.c emulateReadSpeedEntries"
+ },
+ "GQSI": {
+  "name": "talesofsymphonia",
+  "settings": {
+   "DVD_SPEED_MBPS": "3"
+  },
+  "why": "Real drive speed: Swiss (the GameCube homebrew loader that plays games from SD cards) lists this game among those that go wrong when the disc reads faster than a real drive (its per-game \"Emulate read speed\" list) - the same thing Soul Calibur II's Weapon Master map showed here. Not seen in Sentinel yet: from Swiss's experience on real consoles.",
+  "source": "swiss-gc config.c emulateReadSpeedEntries"
+ },
+ "GQSS": {
+  "name": "talesofsymphonia",
+  "settings": {
+   "DVD_SPEED_MBPS": "3"
+  },
+  "why": "Real drive speed: Swiss (the GameCube homebrew loader that plays games from SD cards) lists this game among those that go wrong when the disc reads faster than a real drive (its per-game \"Emulate read speed\" list) - the same thing Soul Calibur II's Weapon Master map showed here. Not seen in Sentinel yet: from Swiss's experience on real consoles.",
+  "source": "swiss-gc config.c emulateReadSpeedEntries"
+ },
+ "GTOJ": {
+  "name": "gtoj",
+  "settings": {
+   "DVD_SPEED_MBPS": "3"
+  },
+  "why": "Real drive speed: Swiss (the GameCube homebrew loader that plays games from SD cards) lists this game among those that go wrong when the disc reads faster than a real drive (its per-game \"Emulate read speed\" list) - the same thing Soul Calibur II's Weapon Master map showed here. Not seen in Sentinel yet: from Swiss's experience on real consoles.",
+  "source": "swiss-gc config.c emulateReadSpeedEntries"
+ },
+ "GM8J": {
+  "name": "metroidprime",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GM8P": {
+  "name": "metroidprime",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GAFE": {
+  "name": "animalcrossing",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GAFJ": {
+  "name": "animalcrossing",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GAFP": {
+  "name": "animalcrossing",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GAFU": {
+  "name": "animalcrossing",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GADE": {
+  "name": "(Swiss list GADE)",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GAEE": {
+  "name": "(Swiss list GAEE)",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GAEJ": {
+  "name": "(Swiss list GAEJ)",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "PGSE": {
+  "name": "(Swiss list PGSE)",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "PKBJ": {
+  "name": "(Swiss list PKBJ)",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "PZLE": {
+  "name": "legendofzelda",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "PZLJ": {
+  "name": "legendofzelda",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "PZLP": {
+  "name": "legendofzelda",
+  "settings": {
+   "ANISO": "0"
+  },
+  "why": "Sharper textures at an angle kept off: Swiss (the GameCube loader) turns anisotropic filtering off for this game because its picture looks wrong with it (Swiss's per-game list).",
+  "source": "swiss-gc config.c (anisotropic filtering off list)"
+ },
+ "GXEE8P": {
+  "name": "sonicriders",
+  "settings": {
+   "PEEK_LATE": "1",
+   "IDLE_SLEEP": "2"
+  },
+  "why": {
+   "PEEK_LATE": "Fast screen reads on: this game reads the depth behind its light flares about 6 times a frame (11822 reads in a test race), and at every one the game and the graphics thread waited for the graphics card - together about 12 ms of each frame at 4x (43 fps where the card alone needed 19 ms). With it on, the reads no longer stop the game: replayed on that race, 99 % of them would have been answered at once. A flare appears or fades a frame or two later, nothing else changes. First judged from a recording and cloud runs - to be confirmed in play (turn off 'Play with recommended settings' to compare).",
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 37 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GSWE64": {
+  "name": "starwars",
+  "settings": {
+   "XFB_TEX": "clean",
+   "AUDIO_CATCHUP": "1",
+   "AUDIO_SMOOTH": "1",
+   "CP_STATUS_NOWAIT": "default",
+   "IDLE_SLEEP": "1"
+  },
+  "why": {
+   "XFB_TEX": "Clean fade: this game fades out by drawing the last screen back as a texture (after the save select, between its menus); without the setting that half second is coloured static. Clean shows the screen that was there, fading. \"As the console's bytes\" is the other choice - most likely what a real GameCube shows.",
+   "AUDIO_CATCHUP": "Sound keeps its pace: a test session lost 10 to 14 % of its sound time after late moments (770 short silences in 12 minutes, the grainy sound). On, the sound clock makes that time up.",
+   "AUDIO_SMOOTH": "Smooth sound speed: a test session played 30 of 117 seconds slowed down, with the speed changing every few milliseconds (a warble) and every sample re-blended (dull, grainy). On, the sound passes through untouched while the buffer is normal and any speed change is slow and tiny.",
+   "CP_STATUS_NOWAIT": "The engine's default (on since v2.02c3, 02 #797): test sessions sounded worse with it because the busy answer left out the breakpoint bit - the game's interrupt handler never finished its work and the sound code missed its lists (0.85 per buffer). Told now: 0.3 % of the sound missing instead of 25 % in a cloud run.",
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 35 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "*": {
+  "name": "every game",
+  "settings": {
+   "AUDIO_CATCHUP": "1",
+   "VK_PRESENT_EARLY": "1"
+  },
+  "why": {
+   "AUDIO_CATCHUP": "Sound keeps its pace (v2.01q, for every game): after a late moment the sound clock keeps its pace and the late pieces are made up right after, instead of the sound running dry (Rogue Leader lost 10 to 14 % of its sound without it). Recordings name this setting, so older ones replay as they were made.",
+   "VK_PRESENT_EARLY": "Vulkan: the drawing goes to the card before the wait for the screen (v2.01q): a Speed test of 51 games - the slowest 1 % of frames 17 ms instead of 43 (median of 11 games), 4 % more frames a second, Crash Nitro Kart 89 -> 239. Not for Cel Damage and Crazy Taxi (a little slower there)."
+  }
+ },
+ "GCLE69": {
+  "name": "celdamage",
+  "settings": {
+   "VK_PRESENT_EARLY": "default",
+   "IDLE_SLEEP": "2"
+  },
+  "why": {
+   "VK_PRESENT_EARLY": "A Speed test: Cel Damage ran a little slower with the drawing sent early on Vulkan (125 vs 133 frames a second) - not recommended here.",
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 24 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GCTE51": {
+  "name": "crazytaxi",
+  "settings": {
+   "VK_PRESENT_EARLY": "default"
+  },
+  "why": {
+   "VK_PRESENT_EARLY": "A Speed test: Crazy Taxi ran a little slower with the drawing sent early on Vulkan (139 vs 148 frames a second) - not recommended here."
+  }
+ },
+ "GH2E69": {
+  "name": "hp2",
+  "settings": {
+   "IDLE_SLEEP": "1"
+  },
+  "why": {
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 59 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GZ2E01": {
+  "name": "legendofzeldatwi",
+  "settings": {
+   "IDLE_SLEEP": "2"
+  },
+  "why": {
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 72 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GM4E01": {
+  "name": "mariokartdoubled",
+  "settings": {
+   "IDLE_SLEEP": "1"
+  },
+  "why": {
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 59 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GMPE01": {
+  "name": "marioparty4",
+  "settings": {
+   "IDLE_SLEEP": "2"
+  },
+  "why": {
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 72 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GALE01": {
+  "name": "melee",
+  "settings": {
+   "IDLE_SLEEP": "2"
+  },
+  "why": {
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 31 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GO7E69": {
+  "name": "nf_sentinel",
+  "settings": {
+   "IDLE_SLEEP": "2"
+  },
+  "why": {
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 19 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GF7E01": {
+  "name": "starfoxassault",
+  "settings": {
+   "IDLE_SLEEP": "2"
+  },
+  "why": {
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 80 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ },
+ "GMBE8P": {
+  "name": "supermonkeyball",
+  "settings": {
+   "IDLE_SLEEP": "2"
+  },
+  "why": {
+   "IDLE_SLEEP": "CPU saver proven for this game (v2.02c Part E, tools/idleproof.py): 66 % less CPU in 40 s of its deep run, not slower, its recording replays exactly"
+  }
+ }
+}

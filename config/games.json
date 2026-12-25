@@ -1,0 +1,196 @@
+{
+ "_doc": "",
+ "games": [
+  {
+   "title": "007: NightFire",
+   "pc": "nightfire",
+   "cloud": "nf_sentinel",
+   "import": "nightfire",
+   "pc_import": "007 - Nightfire (USA)",
+   "notes": "04"
+  },
+  {
+   "title": "Mario Kart: Double Dash!!",
+   "pc": "mariokartdoubled",
+   "cloud": "mariokartdoubled",
+   "import": "mkdd",
+   "pc_import": "Mario Kart Double Dash",
+   "notes": "19"
+  },
+  {
+   "title": "Super Monkey Ball",
+   "pc": "supermonkeyball",
+   "cloud": "supermonkeyball",
+   "import": "smb",
+   "pc_import": "super_monkey_ball",
+   "notes": "20"
+  },
+  {
+   "title": "NFS: Hot Pursuit 2",
+   "pc": "hp2",
+   "cloud": "hp2",
+   "import": "hp2",
+   "pc_import": "Need For Speed Hot Pursuit 2 (U)",
+   "notes": "21"
+  },
+  {
+   "title": "Zelda: Twilight Princess",
+   "pc": "legendofzeldatwi",
+   "cloud": "legendofzeldatwi",
+   "import": "tp",
+   "pc_import": "The Legend of Zelda Twilight Princess",
+   "notes": "22",
+   "partial_import": true
+  },
+  {
+   "title": "Soul Calibur II",
+   "pc": "soulcalibur2",
+   "cloud": "soulcalibur2",
+   "import": "sc2",
+   "pc_import": "Soulcalibur II (USA)",
+   "notes": "23"
+  },
+  {
+   "title": "Super Smash Bros. Melee",
+   "pc": "supersmashbrosme",
+   "cloud": "melee",
+   "import": "melee",
+   "pc_import": "Super Smash Bros Melee",
+   "notes": "24",
+   "partial_import": true
+  },
+  {
+   "title": "Metroid Prime",
+   "pc": "metroidprime",
+   "cloud": "metroidprime",
+   "import": "metroidprime",
+   "pc_import": "Metroid Prime (U)",
+   "notes": "25",
+   "partial_import": true
+  },
+  {
+   "title": "Cel Damage",
+   "pc": "celdamage",
+   "cloud": "celdamage",
+   "import": "celdamage",
+   "pc_import": "cel_damage",
+   "notes": "26",
+   "partial_import": true
+  },
+  {
+   "title": "Star Wars Rogue Squadron II: Rogue Leader",
+   "pc": "starwars",
+   "cloud": "starwars",
+   "import": "rogueleader",
+   "pc_import": "star_wars_-_rogue_squadron_ii_-_rogue_leader",
+   "notes": "27",
+   "partial_import": true
+  },
+  {
+   "title": "Mario Party 4",
+   "pc": "marioparty4",
+   "cloud": "marioparty4",
+   "import": "mp4",
+   "pc_import": "mario_party_4_(v1.01)",
+   "notes": "29",
+   "partial_import": true
+  },
+  {
+   "title": "Star Fox Assault",
+   "pc": "starfoxassault",
+   "cloud": "starfoxassault",
+   "import": "sfa",
+   "pc_import": "star_fox_assault",
+   "notes": "30",
+   "partial_import": true
+  },
+  {
+   "title": "Tony Hawk's Pro Skater 3",
+   "pc": "tonyhawksproskat",
+   "cloud": "thps3",
+   "import": "thps3",
+   "pc_import": "tony_hawks_pro_skater_3",
+   "notes": "32"
+  },
+  {
+   "title": "Hunter: The Reckoning",
+   "pc": "hunter",
+   "cloud": "hunter",
+   "import": "hunter",
+   "pc_import": "hunter_-_the_reckoning",
+   "notes": "33"
+  },
+  {
+   "title": "Namco Museum 50th Anniversary",
+   "pc": "namcomuseum",
+   "cloud": "namcomuseum",
+   "import": "namco",
+   "pc_import": "namco_museum_-_50th_anniversary",
+   "notes": "35"
+  },
+  {
+   "title": "Auto Modellista",
+   "pc": "automodellista",
+   "cloud": "automodellista",
+   "import": "automodellista",
+   "pc_import": "Auto Modellista (USA).nkit",
+   "notes": "38",
+   "pc_import_root": "X:\\Games\\import"
+  },
+  {
+   "title": "Sonic Mega Collection",
+   "pc": "sonicmegacollect",
+   "cloud": "sonicmegacollect",
+   "import": "sonicmegacollect",
+   "pc_import": "Sonic Mega Collection (USA).nkit",
+   "notes": "39",
+   "partial_import": true,
+   "pc_import_root": "X:\\Games\\import"
+  },
+  {
+   "title": "Sonic Riders",
+   "pc": "sonicriders",
+   "cloud": "sonicriders",
+   "import": "sonic_riders",
+   "pc_import": "sonic_riders",
+   "notes": "40",
+   "partial_import": true,
+   "pc_import_root": "X:\\Games\\import"
+  },
+  {
+   "title": "Mario Power Tennis",
+   "pc": "mariopowertennis",
+   "cloud": "mariopowertennis",
+   "import": "mpt",
+   "pc_import": "mario_power_tennis_(v1.01)"
+  },
+  {
+   "title": "007: From Russia With Love",
+   "pc": "fromrussiawithlo",
+   "cloud": "fromrussiawithlo",
+   "import": "frwl",
+   "pc_import": "007 From Russia With Love"
+  },
+  {
+   "title": "F-Zero GX",
+   "pc": "fzerogx",
+   "cloud": "fzerogx",
+   "import": "fzerogx",
+   "pc_import": "f-zero_gx"
+  },
+  {
+   "title": "007: Everything or Nothing",
+   "pc": "everythingornoth",
+   "cloud": "everythingornoth",
+   "import": "eon",
+   "pc_import": "007_-_everything_or_nothing"
+  },
+  {
+   "title": "Prince of Persia: The Sands of Time",
+   "pc": "princeofpersia",
+   "cloud": "princeofpersia",
+   "import": "princeofpersia",
+   "pc_import": "prince_of_persia_-_the_sands_of_time_(v1.01)"
+  }
+ ]
+}

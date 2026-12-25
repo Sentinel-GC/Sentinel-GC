@@ -1,0 +1,191 @@
+From b0289faf4ffcc960e42f82b9e6ea034668ac3746 Mon Sep 17 00:00:00 2001
+Subject: [PATCH 1/4] GDB stub: ps1 (ids 200-231), GQR0-7 (232-239), fpscr
+ write updates the rounding/flush mode (Project Sentinel diff tool, local
+ only)
+
+---
+ Source/Core/Core/PowerPC/GDBStub.cpp | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/Source/Core/Core/PowerPC/GDBStub.cpp b/Source/Core/Core/PowerPC/GDBStub.cpp
+index f8e6c51..bc73233 100644
+--- a/Source/Core/Core/PowerPC/GDBStub.cpp
++++ b/Source/Core/Core/PowerPC/GDBStub.cpp
+@@ -424,6 +424,14 @@ static void ReadRegister()
+   {
+     wbe32hex(reply, ppc_state.sr[id - 71]);
+   }
++  else if (id >= 200 && id < 232)   /* Sentinel diff tool: ps1 */
++  {
++    wbe64hex(reply, ppc_state.ps[id - 200].PS1AsU64());
++  }
++  else if (id >= 232 && id < 240)   /* Sentinel diff tool: GQR0-7 */
++  {
++    wbe32hex(reply, ppc_state.spr[SPR_GQR0 + id - 232]);
++  }
+   else if (id >= 88 && id < 104)
+   {
+     wbe32hex(reply, ppc_state.spr[SPR_IBAT0U + id - 88]);
+@@ -646,6 +654,14 @@ static void WriteRegister()
+     ppc_state.sr[id - 71] = re32hex(bufptr);
+     system.GetMMU().SRUpdated();
+   }
++  else if (id >= 200 && id < 232)
++  {
++    ppc_state.ps[id - 200].SetPS1(re64hex(bufptr));
++  }
++  else if (id >= 232 && id < 240)
++  {
++    ppc_state.spr[SPR_GQR0 + id - 232] = re32hex(bufptr);
++  }
+   else if (id >= 88 && id < 104)
+   {
+     ppc_state.spr[SPR_IBAT0U + id - 88] = re32hex(bufptr);
+@@ -675,6 +691,7 @@ static void WriteRegister()
+       break;
+     case 70:
+       ppc_state.fpscr.Hex = re32hex(bufptr);
++      PowerPC::RoundingModeUpdated(ppc_state);
+       break;
+     case 87:
+       ppc_state.spr[SPR_PVR] = re32hex(bufptr);
+-- 
+2.43.0
+
+
+From 029cbe465a51c4cbad15c69f2e79288000354b82 Mon Sep 17 00:00:00 2001
+Subject: [PATCH 2/4] Headless: hidapi init failure is a warning; GDB stub
+ buffer 2 MB for whole-RAM transfers (Project Sentinel diff tool, local only)
+
+---
+ Source/Core/Core/HW/WiimoteReal/IOhidapi.cpp | 2 +-
+ Source/Core/Core/PowerPC/GDBStub.cpp         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Source/Core/Core/HW/WiimoteReal/IOhidapi.cpp b/Source/Core/Core/HW/WiimoteReal/IOhidapi.cpp
+index 36c9a23..1af6c0a 100644
+--- a/Source/Core/Core/HW/WiimoteReal/IOhidapi.cpp
++++ b/Source/Core/Core/HW/WiimoteReal/IOhidapi.cpp
+@@ -94,7 +94,7 @@ WiimoteScannerHidapi::WiimoteScannerHidapi()
+ #define hid_init hidapi_hid_init
+ #endif
+   int ret = hid_init();
+-  ASSERT_MSG(WIIMOTE, ret == 0, "Couldn't initialise hidapi.");
++  if (ret != 0) WARN_LOG_FMT(WIIMOTE, "Couldn't initialise hidapi (headless: ignored).");
+ }
+ 
+ WiimoteScannerHidapi::~WiimoteScannerHidapi()
+diff --git a/Source/Core/Core/PowerPC/GDBStub.cpp b/Source/Core/Core/PowerPC/GDBStub.cpp
+index bc73233..d50bb2a 100644
+--- a/Source/Core/Core/PowerPC/GDBStub.cpp
++++ b/Source/Core/Core/PowerPC/GDBStub.cpp
+@@ -40,7 +40,7 @@ namespace GDBStub
+ {
+ static std::optional<Common::SocketContext> s_socket_context;
+ 
+-#define GDB_BFR_MAX 10000
++#define GDB_BFR_MAX 0x200000  /* Sentinel diff tool: whole-RAM transfers in few packets (was 10000) */
+ 
+ #define GDB_STUB_START '$'
+ #define GDB_STUB_END '#'
+-- 
+2.43.0
+
+
+From 1b6da450f0b08dc22ec7e4b70015bbe3c97e99c8 Mon Sep 17 00:00:00 2001
+Subject: [PATCH 3/4] GDB stub: XER read/write through GetXER/SetXER (SO/OV/CA
+ are kept split) - Project Sentinel CPU oracle
+
+---
+ Source/Core/Core/PowerPC/GDBStub.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Source/Core/Core/PowerPC/GDBStub.cpp b/Source/Core/Core/PowerPC/GDBStub.cpp
+index d50bb2a..c9db08c 100644
+--- a/Source/Core/Core/PowerPC/GDBStub.cpp
++++ b/Source/Core/Core/PowerPC/GDBStub.cpp
+@@ -456,7 +456,7 @@ static void ReadRegister()
+       wbe32hex(reply, CTR(ppc_state));
+       break;
+     case 69:
+-      wbe32hex(reply, ppc_state.spr[SPR_XER]);
++      wbe32hex(reply, ppc_state.GetXER().Hex);   /* the live XER (SO/OV/CA are kept split) */
+       break;
+     case 70:
+       wbe32hex(reply, ppc_state.fpscr.Hex);
+@@ -687,7 +687,7 @@ static void WriteRegister()
+       CTR(ppc_state) = re32hex(bufptr);
+       break;
+     case 69:
+-      ppc_state.spr[SPR_XER] = re32hex(bufptr);
++      ppc_state.SetXER(UReg_XER(re32hex(bufptr)));   /* Sentinel diff tool: SO/OV/CA reach the CPU */
+       break;
+     case 70:
+       ppc_state.fpscr.Hex = re32hex(bufptr);
+-- 
+2.43.0
+
+
+From 40aa52301c1789ab169482e4ff98135fade6f9d7 Mon Sep 17 00:00:00 2001
+Subject: [PATCH 4/4] GDB stub: whole state in one g/G packet (ps0, ps1, pc msr
+ cr lr ctr xer fpscr, GQRs); G skips its command letter - Project Sentinel CPU
+ oracle
+
+---
+ Source/Core/Core/PowerPC/GDBStub.cpp | 27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/Source/Core/Core/PowerPC/GDBStub.cpp b/Source/Core/Core/PowerPC/GDBStub.cpp
+index c9db08c..bd68726 100644
+--- a/Source/Core/Core/PowerPC/GDBStub.cpp
++++ b/Source/Core/Core/PowerPC/GDBStub.cpp
+@@ -603,6 +603,18 @@ static void ReadRegisters()
+     wbe32hex(bufptr + i * 8, ppc_state.gpr[i]);
+   }
+   bufptr += 32 * 8;
++  /* Sentinel diff tool: the whole state in one packet (a packet round trip costs ~0.1 s) - ps0, ps1, then
++     pc msr cr lr ctr xer fpscr, then GQR0-7 */
++  for (i = 0; i < 32; i++, bufptr += 16) wbe64hex(bufptr, ppc_state.ps[i].PS0AsU64());
++  for (i = 0; i < 32; i++, bufptr += 16) wbe64hex(bufptr, ppc_state.ps[i].PS1AsU64());
++  wbe32hex(bufptr, ppc_state.pc); bufptr += 8;
++  wbe32hex(bufptr, ppc_state.msr.Hex); bufptr += 8;
++  wbe32hex(bufptr, ppc_state.cr.Get()); bufptr += 8;
++  wbe32hex(bufptr, LR(ppc_state)); bufptr += 8;
++  wbe32hex(bufptr, CTR(ppc_state)); bufptr += 8;
++  wbe32hex(bufptr, ppc_state.GetXER().Hex); bufptr += 8;
++  wbe32hex(bufptr, ppc_state.fpscr.Hex); bufptr += 8;
++  for (i = 0; i < 8; i++, bufptr += 8) wbe32hex(bufptr, ppc_state.spr[SPR_GQR0 + i]);
+ 
+   SendReply((char*)bfr);
+ }
+@@ -613,13 +625,26 @@ static void WriteRegisters()
+   auto& ppc_state = system.GetPPCState();
+ 
+   u32 i;
+-  u8* bufptr = s_cmd_bfr;
++  u8* bufptr = s_cmd_bfr + 1;   /* Sentinel diff tool: skip the 'G' (it was read as part of r0) */
+ 
+   for (i = 0; i < 32; i++)
+   {
+     ppc_state.gpr[i] = re32hex(bufptr + i * 8);
+   }
+   bufptr += 32 * 8;
++  if (s_cmd_len >= 1 + 32 * 8 + 64 * 16 + 15 * 8)   /* Sentinel diff tool: the whole state (same layout as 'g') */
++  {
++    for (i = 0; i < 32; i++, bufptr += 16) ppc_state.ps[i].SetPS0(re64hex(bufptr));
++    for (i = 0; i < 32; i++, bufptr += 16) ppc_state.ps[i].SetPS1(re64hex(bufptr));
++    ppc_state.pc = re32hex(bufptr); bufptr += 8;
++    ppc_state.msr.Hex = re32hex(bufptr); bufptr += 8; system.GetPowerPC().MSRUpdated();
++    ppc_state.cr.Set(re32hex(bufptr)); bufptr += 8;
++    LR(ppc_state) = re32hex(bufptr); bufptr += 8;
++    CTR(ppc_state) = re32hex(bufptr); bufptr += 8;
++    ppc_state.SetXER(UReg_XER(re32hex(bufptr))); bufptr += 8;
++    ppc_state.fpscr.Hex = re32hex(bufptr); bufptr += 8; PowerPC::RoundingModeUpdated(ppc_state);
++    for (i = 0; i < 8; i++, bufptr += 8) ppc_state.spr[SPR_GQR0 + i] = re32hex(bufptr);
++  }
+ 
+   SendReply("OK");
+ }
+-- 
+2.43.0
+

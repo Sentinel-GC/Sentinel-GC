@@ -1,0 +1,14 @@
+Function names from decompilation projects (names and addresses only - none of their code ships in Sentinel).
+Shipped as names and addresses only, never code - credited here.
+
+  config/melee.decomp.names             doldecomp/melee            https://github.com/doldecomp/melee
+                                        (no licence file found in the repository, checked 2026-12-06)
+  config/legendofzeldatwi.decomp.names  zeldaret/tp                https://github.com/zeldaret/tp            CC0-1.0
+  config/marioparty4.decomp.names       mariopartyrd/marioparty4   https://github.com/mariopartyrd/marioparty4  CC0-1.0
+  config/sdksigs.json                   signatures of Nintendo SDK / C library / JSystem routines, from: Dolphin's
+                                        totaldb.dsy (dolphin-emu/dolphin, GPL-2.0-or-later; config/dolphin/README.txt),
+                                        the three projects above (their SDK routines only), Mario Kart: Double Dash!!'s
+                                        own link map (from the player's disc) and routines we identified ourselves.
+
+Read from each project's config/<version>/symbols.txt by tools/sdksigs.py (config/decomps.json lists them). Thank you to
+everyone who worked on these projects.

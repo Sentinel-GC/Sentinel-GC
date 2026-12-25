@@ -1,0 +1,46 @@
+{
+ "_doc": "",
+ "CZLE": {
+  "title": "The Legend of Zelda: Ocarina of Time",
+  "status": "works",
+  "note": "the emulator's own game (logo, title, attract demo ~20 fps in the cloud)"
+ },
+ "NSME": {
+  "title": "Super Mario 64",
+  "status": "works",
+  "note": "title, Mario's face, demo; 10-17 fps in its demo on the 2-core cloud (heavier)"
+ },
+ "NKTE": {
+  "title": "Mario Kart 64",
+  "status": "works",
+  "note": "logo, race demo ~27 fps in the cloud"
+ },
+ "NFXE": {
+  "title": "Star Fox 64",
+  "status": "works",
+  "note": "title, intro at 30 fps in the cloud"
+ },
+ "NWRE": {
+  "title": "Wave Race 64",
+  "status": "works",
+  "note": "race demo, Watercraft Select answers the controller; ~20 fps in the cloud"
+ },
+ "NN6E": {
+  "title": "Dr. Mario 64",
+  "status": "works",
+  "note": "title, menus and Classic play in the cloud (60 fps). Fix: the emulator's code generator measured one function longer than it wrote (an OS call it swaps out shortened it mid-measure) and wrote past its buffer; a code hack interprets that function's first instruction so both passes agree",
+  "env": {
+   "N64_HACKS": "8000a590:00002021:ffffffff"
+  }
+ },
+ "NGEE": {
+  "title": "GoldenEye 007",
+  "status": "partial",
+  "note": "Nintendo's emulator never finished GoldenEye support (it halts in Dolphin too); finished in Sentinel step by step: N64_JR (returns to N64 addresses), N64_ROMCODE (code at 0x7F000000 read from the cartridge), three music wait loops through the emulator's code-hack list, and for every N64 game (tools/knownmodulefixes.json): a lone G_RDPHALF_2 no longer drops the display list, a projection matrix holding the camera is split, palettes loaded from inside their image. Intro, menus, briefing and the Dam play with walls, characters and textures; the sky is still black (raw RDP triangles) and it runs ~12-14 fps in the cloud",
+  "env": {
+   "N64_JR": "1",
+   "N64_ROMCODE": "7F000000:34B30:1000000:files/{rom}",
+   "N64_HACKS": "70006ed4:0c00488c:8c82002c,70006ed8:8e040000:ffffffff,7000725c:0c00488c:8c82002c,70007260:8e040000:ffffffff,700075e4:0c00488c:8c82002c,700075e8:8e040000:ffffffff"
+  }
+ }
+}

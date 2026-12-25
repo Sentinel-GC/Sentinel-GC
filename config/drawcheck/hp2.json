@@ -1,0 +1,144 @@
+{
+ "frames": {
+  "hp2_race_zfreeze": {
+   "at": "2026-12-10",
+   "models": 33,
+   "verdicts": {
+    "coordinates": 3,
+    "drawn": 19,
+    "partly": 10,
+    "moved": 1
+   },
+   "tex_on_disc": 64,
+   "tex_same": 57,
+   "tex_differ": [
+    "b1f4a141c82d6f6f-0000000000000000",
+    "b8c49cfef6b6093d-0000000000000000",
+    "57d45ac57be3ee71-0000000000000000",
+    "8982b3d3c82778d1-52e3de63327b8977"
+   ],
+   "not_same": [
+    {
+     "model": "Alpine level00 piece 115",
+     "verdict": "coordinates disagree",
+     "found": 0.0,
+     "foreign": 0.833
+    },
+    {
+     "model": "Alpine level00 piece 116",
+     "verdict": "coordinates disagree",
+     "found": 0.0,
+     "foreign": 0.833
+    },
+    {
+     "model": "Parkland comp30",
+     "verdict": "drawn differently",
+     "found": 0.114,
+     "foreign": 0.758
+    },
+    {
+     "model": "Parkland comp08",
+     "verdict": "coordinates disagree",
+     "found": 0.039,
+     "foreign": 0.746
+    },
+    {
+     "model": "Parkland comp14",
+     "verdict": "drawn differently",
+     "found": 0.443,
+     "foreign": 0.735
+    },
+    {
+     "model": "Parkland comp26",
+     "verdict": "drawn differently",
+     "found": 0.121,
+     "foreign": 0.728
+    },
+    {
+     "model": "Parkland comp18",
+     "verdict": "drawn differently",
+     "found": 0.066,
+     "foreign": 0.714
+    },
+    {
+     "model": "Parkland comp23",
+     "verdict": "drawn differently",
+     "found": 0.16,
+     "foreign": 0.701
+    },
+    {
+     "model": "Parkland comp13",
+     "verdict": "drawn differently",
+     "found": 0.346,
+     "foreign": 0.692
+    },
+    {
+     "model": "Parkland comp33",
+     "verdict": "drawn differently",
+     "found": 0.387,
+     "foreign": 0.683
+    },
+    {
+     "model": "Parkland comp15",
+     "verdict": "drawn differently",
+     "found": 0.57,
+     "foreign": 0.662
+    },
+    {
+     "model": "Parkland comp16",
+     "verdict": "drawn differently",
+     "found": 0.178,
+     "foreign": 0.454
+    },
+    {
+     "model": "Parkland comp17",
+     "verdict": "drawn differently",
+     "found": 0.088,
+     "foreign": 0.425
+    },
+    {
+     "model": "Parkland comp34",
+     "verdict": "drawn differently",
+     "found": 0.098,
+     "foreign": 0.424
+    },
+    {
+     "model": "Parkland comp25",
+     "verdict": "drawn differently",
+     "found": 0.1,
+     "foreign": 0.424
+    },
+    {
+     "model": "Parkland comp24",
+     "verdict": "drawn differently",
+     "found": 0.104,
+     "foreign": 0.414
+    },
+    {
+     "model": "Parkland comp19",
+     "verdict": "drawn differently",
+     "found": 0.058,
+     "foreign": 0.378
+    },
+    {
+     "model": "Parkland comp27",
+     "verdict": "drawn differently",
+     "found": 0.063,
+     "foreign": 0.366
+    },
+    {
+     "model": "Alpine level00 piece 118",
+     "verdict": "drawn differently",
+     "found": 0.652,
+     "foreign": 0.36
+    },
+    {
+     "model": "Alpine level00 piece 113",
+     "verdict": "drawn differently",
+     "found": 0.167,
+     "foreign": 0.238
+    }
+   ]
+  }
+ }
+}

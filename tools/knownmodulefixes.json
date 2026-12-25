@@ -1,0 +1,81 @@
+{
+ "_doc": "",
+ "fixes": [
+  {
+   "name": "N64 emulator: skip a lone G_RDPHALF_2 (0xB3) in F3DEX display lists",
+   "why": "Nintendo's F3DEX1 parser (rdpParseGBI case 0xB3) returns 0 = 'unknown command', and rspPopDL then drops the REST of the display list. GoldenEye sends 0xB3 for its sky (raw RDP triangles): every level drew nothing after it (02 #-, notes 37). A texture rectangle's own 0xB3 is consumed by the 0xE4 handler and never reaches this case, so the change only touches display lists that were dropped anyway. Found with scratchpad n64host_b3: guard, hand, gun, pillar drawn.",
+   "addr": "0x8007743c",
+   "size": 4,
+   "value": "0x38600001",
+   "expect": "0x38600000",
+   "expect_words": {
+    "0x8007742c": "0x2c030000",
+    "0x80077430": "0x408203c4",
+    "0x80077434": "0x38600000",
+    "0x80077438": "0x480003c0",
+    "0x8007743c": "0x38600000",
+    "0x80077440": "0x480003b8"
+   }
+  }
+ ],
+ "ctx_hooks": [
+  {
+   "name": "N64 emulator: a projection matrix that also holds the camera (GoldenEye) is split into projection + camera",
+   "why": "frameSetMatrix (US Collector's Edition SIM 0x8001F97C) keeps an N64 PROJECTION load as the GameCube projection, of which GXSetProjection can only use the perspective terms. GoldenEye loads projection x camera as ONE matrix (its level geometry has identity model matrices), so every wall and floor was projected with nonsense (x scale 0.014, offset -1.19: off screen) - the Dam showed only the guard, the gun and a pillar. runtime/n64fix.c rt_n64_projection: when the loaded matrix is perspective x affine (checked exactly, residual tiny), it is loaded as the perspective part and the camera part is given as a following projection MULTIPLY - the emulator's own path for games that send them separately (matrixProjectionExtra, applied on the CPU to every vertex). Pure projections (Ocarina, Mario 64, ...) are left alone. N64_PROJ=0 turns it off.",
+   "addr": "0x8001f97c",
+   "fn": "rt_n64_projection",
+   "expect_words": {
+    "0x8001f97c": "0x7c0802a6",
+    "0x8001f984": "0x9421ff48",
+    "0x8001f988": "0xbf4100a0",
+    "0x8001f98c": "0x7c7d1b78",
+    "0x8001f990": "0x7c9e2378",
+    "0x8001f994": "0x7cba2b78",
+    "0x8001f998": "0x7cdc3378",
+    "0x8001f99c": "0x7cfb3b78",
+    "0x8001f9a0": "0x7d1f4378",
+    "0x8001f9a4": "0x48082999",
+    "0x8001f9a8": "0x2c1a0001"
+   }
+  },
+  {
+   "name": "N64 emulator: G_LOADTLUT with a start offset (GoldenEye's palettes)",
+   "why": "The RDP's LOADTLUT loads entries sl..sh of the texture image (w0 sl/tl, w1 sh). Nintendo's rdpParseGBI case 0xF0 only reads (w1 >> 14) & 0x3FF as the count and frameLoadTLUT always starts at the image's first entry - right for libultra's gsDPLoadTLUTCmd (sl = 0) but not for GoldenEye, which keeps each palette right after its texture in one image and loads it with sl = the texture's length (w0 f0af0000 w1 07e30000: entries 700..908): every palette texture (guards, rails, Bond's hand, signs) was drawn with the texture's own pixels as colours. runtime/n64fix.c rt_n64_tlut (frameLoadTLUT 0x8001EBDC, after the image pointer r31 and the count r27 are read): when the command at pFrame->pnGBI - 8 is that LOADTLUT with sl or tl not 0, r31 += (tl/4 * width + sl/4) * 2 and r27 = sh/4 - sl/4 + 1. Commands with sl = tl = 0 (every libultra game) are not touched.",
+   "addr": "0x8001ebdc",
+   "fn": "rt_n64_tlut",
+   "expect_words": {
+    "0x8001ebac": "0x7c0802a6",
+    "0x8001ebbc": "0x7c7e1b78",
+    "0x8001ebc0": "0x1c05002c",
+    "0x8001ebc4": "0x83fe00e8",
+    "0x8001ebd8": "0x3b640001",
+    "0x8001ebdc": "0x3b400000",
+    "0x8001ebf0": "0xa07f0000"
+   }
+  },
+  {
+   "name": "N64 emulator: raw RDP triangles sent through G_RDPHALF commands are drawn (GoldenEye's sky)",
+   "why": "A Fast3D display list can carry a triangle the RSP did not make: the RDP command words (opcode 0xC8-0xCF, edge + shade + texture + depth coefficients) 32 bits at a time in G_RDPHALF_1 (0xB4) / G_RDPHALF_CONT (0xB2), the last in G_RDPHALF_2 (0xB3). Nintendo's rdpParseGBI has 'case 0xC8 ... 0xCF: break' - nothing drawn: GoldenEye's sky (one 0xCE triangle per frame) stayed black. runtime/n64fix.c rt_n64_rdptri at rspParseGBI_F3DEX1 (0x80076188, r4 = ppnGBI): the words are collected (exact count for the opcode, B4/B2 alternating, B3 last, else left alone), the edge walk is turned back into screen corner points in horizontal strips with their shade / texture (S/W, perspective-correct) / depth, and drawn through the frame's own aDraw[1] (current combiner, blender, tile) in a temporary screen projection; every frame setting it changes is put back; the display-list pointer is left on the final 0xB3, which the 'lone G_RDPHALF_2' fix above consumes (its patched word 0x8007743c = 0x38600001 is one of the expect_words, so this hook is only made together with it). Uses frameSetMode 0x80020020, frameDrawReset 0x80020308 (expect_words cover both). N64_RDPTRI=0 turns it off.",
+   "addr": "0x80076188",
+   "fn": "rt_n64_rdptri",
+   "expect_words": {
+    "0x80076188": "0x7c0802a6",
+    "0x80076190": "0x9421fbd0",
+    "0x80076198": "0x7c7f1b78",
+    "0x8007619c": "0x7c9b2378",
+    "0x800761a4": "0x83840000",
+    "0x800761a8": "0x806338e8",
+    "0x8007742c": "0x2c030000",
+    "0x80077430": "0x408203c4",
+    "0x8007743c": "0x38600001",
+    "0x80020020": "0x38000001",
+    "0x80020024": "0x80c3008c",
+    "0x80020308": "0x8003007c",
+    "0x80020324": "0x9003012c",
+    "0x80020328": "0x3806790c",
+    "0x80020330": "0x90030130",
+    "0x8002790c": "0x7c0802a6"
+   }
+  }
+ ]
+}

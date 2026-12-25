@@ -1,0 +1,46 @@
+{
+ "note": "Dave Mirra Freestyle BMX 2: the 10 songs of assets/audio/music.zsd (disc-streamed DTK, 48 kHz) in the order of the game's credits (assets/credits.txt, BMX SOUNDTRACK). Checked: a recorded menu clip = song 3 (Moment of Truth, the start menu song) by waveform match; Awake 304.6 s / Makes No Difference 190.5 s fit the records. start 2: the menu plays Moment of Truth first.",
+ "titles": [
+  [
+   "Sublime",
+   "Doin' Time"
+  ],
+  [
+   "Methods of Mayhem",
+   "Hypocritical"
+  ],
+  [
+   "Gang Starr",
+   "Moment of Truth"
+  ],
+  [
+   "The Cult",
+   "She Sells Sanctuary"
+  ],
+  [
+   "Rage Against The Machine",
+   "Wake Up"
+  ],
+  [
+   "Godsmack",
+   "Awake"
+  ],
+  [
+   "Ozzy Osbourne",
+   "Paranoid"
+  ],
+  [
+   "Sum 41",
+   "Makes No Difference"
+  ],
+  [
+   "Fenix TX",
+   "All My Fault"
+  ],
+  [
+   "A Tribe Called Quest",
+   "Buggin' Out"
+  ]
+ ],
+ "start": 2
+}

@@ -1,0 +1,1027 @@
+{
+ "game": "melee",
+ "kinds": {
+  "costumes": {
+   "differ": [
+    {
+     "explained": null,
+     "foreign": 0.213,
+     "found": 0.56,
+     "key": "PlGkNr",
+     "name": "Giga Bowser",
+     "verdict": "drawn differently"
+    },
+    {
+     "explained": null,
+     "foreign": 0.077,
+     "found": 1.0,
+     "key": "PlCaBu",
+     "name": "Captain Falcon - blue",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.077,
+     "found": 1.0,
+     "key": "PlCaGr",
+     "name": "Captain Falcon - green",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.078,
+     "found": 1.0,
+     "key": "PlCaGy",
+     "name": "Captain Falcon - grey",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.077,
+     "found": 1.0,
+     "key": "PlCaNr",
+     "name": "Captain Falcon",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.077,
+     "found": 1.0,
+     "key": "PlCaRe",
+     "name": "Captain Falcon - red",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.077,
+     "found": 1.0,
+     "key": "PlCaWh",
+     "name": "Captain Falcon - white",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.082,
+     "found": 1.0,
+     "key": "PlDkBk",
+     "name": "Donkey Kong - black",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.082,
+     "found": 1.0,
+     "key": "PlDkBu",
+     "name": "Donkey Kong - blue",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.082,
+     "found": 1.0,
+     "key": "PlDkGr",
+     "name": "Donkey Kong - green",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.082,
+     "found": 1.0,
+     "key": "PlDkNr",
+     "name": "Donkey Kong",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.082,
+     "found": 1.0,
+     "key": "PlDkRe",
+     "name": "Donkey Kong - red",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.058,
+     "found": 1.0,
+     "key": "PlDrBk",
+     "name": "Dr. Mario - black",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.058,
+     "found": 1.0,
+     "key": "PlDrBu",
+     "name": "Dr. Mario - blue",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": 0.058,
+     "found": 1.0,
+     "key": "PlDrGr",
+     "name": "Dr. Mario - green",
+     "verdict": "partly drawn"
+    }
+   ],
+   "dolphin": {
+    "frames": 77,
+    "median": 0.0011,
+    "worst": [
+     0.03,
+     "PlGkNr"
+    ]
+   },
+   "drawn": 130,
+   "no_frame": 0,
+   "no_shared_picture": 0,
+   "same": 53
+  },
+  "items": {
+   "differ": [
+    {
+     "explained": 0.0052,
+     "foreign": 0.988,
+     "found": 0.5,
+     "key": "ItCo_item1_33",
+     "name": "Cloaking Device",
+     "verdict": "drawn differently"
+    },
+    {
+     "explained": 0.6531,
+     "foreign": 0.164,
+     "found": 0.852,
+     "key": "ItCo_item3_12",
+     "name": "Entei",
+     "verdict": "moved by a texture matrix"
+    },
+    {
+     "explained": 0.6667,
+     "foreign": 0.333,
+     "found": 1.0,
+     "key": "ItCo_item3_43",
+     "name": "Item 3-43",
+     "verdict": "drawn differently"
+    }
+   ],
+   "dolphin": {
+    "frames": 79,
+    "median": 0.0016,
+    "worst": [
+     0.0248,
+     "ItCo_item1_2"
+    ]
+   },
+   "drawn": 79,
+   "no_frame": 0,
+   "no_shared_picture": 35,
+   "same": 40
+  },
+  "stages": {
+   "differ": [
+    {
+     "explained": 0.4887,
+     "foreign": 0.511,
+     "found": 0.091,
+     "key": "GrKg_obj6",
+     "name": "Kongo Jungle",
+     "verdict": "drawn differently"
+    },
+    {
+     "explained": 0.9147,
+     "foreign": 0.085,
+     "found": 0.546,
+     "key": "GrPs_obj2",
+     "name": "Pok\u00e9mon Stadium",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.9427,
+     "foreign": 0.057,
+     "found": 0.708,
+     "key": "GrFs_obj6",
+     "name": "Fourside",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.9116,
+     "foreign": 0.088,
+     "found": 0.718,
+     "key": "GrI2_obj2",
+     "name": "Mushroom Kingdom II",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.9451,
+     "foreign": 0.055,
+     "found": 0.866,
+     "key": "GrTKp_obj2",
+     "name": "Break the Targets - Bowser",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.9296,
+     "foreign": 0.07,
+     "found": 0.963,
+     "key": "GrI1_obj3",
+     "name": "Mushroom Kingdom",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.821,
+     "foreign": 0.179,
+     "found": 0.971,
+     "key": "GrOk_obj3",
+     "name": "Kongo Jungle (N64)",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.9379,
+     "foreign": 0.062,
+     "found": 1.0,
+     "key": "GrTLk_obj2",
+     "name": "Break the Targets - Link",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.9213,
+     "foreign": 0.079,
+     "found": 1.0,
+     "key": "GrTPe_obj2",
+     "name": "Break the Targets - Peach",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.9026,
+     "foreign": 0.097,
+     "found": 1.0,
+     "key": "GrTZd_obj2",
+     "name": "Break the Targets - Zelda",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": 0.75,
+     "foreign": 0.25,
+     "found": 1.0,
+     "key": "GrTe_obj1",
+     "name": "Stage Te",
+     "verdict": "drawn differently"
+    }
+   ],
+   "dolphin": {
+    "frames": 386,
+    "median": 0.001,
+    "worst": [
+     0.1831,
+     "GrEF3_obj1"
+    ]
+   },
+   "drawn": 386,
+   "no_frame": 0,
+   "no_shared_picture": 92,
+   "same": 231
+  },
+  "trophies": {
+   "differ": [
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 0.199,
+     "key": "trophy_255",
+     "name": "Trophy: Heracros",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 0.476,
+     "key": "trophy_058",
+     "name": "Trophy: FigureListBase_Top",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 0.57,
+     "key": "trophy_081",
+     "name": "Trophy: Gigakoopa",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 0.688,
+     "key": "trophy_254",
+     "name": "Trophy: Haganeil",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 0.999,
+     "key": "trophy_213",
+     "name": "Trophy: Kart",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 1.0,
+     "key": "trophy_036",
+     "name": "Trophy: Iceclimber",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 1.0,
+     "key": "trophy_084",
+     "name": "Trophy: Food",
+     "verdict": "drawn differently"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 1.0,
+     "key": "trophy_114",
+     "name": "Trophy: Box",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 1.0,
+     "key": "trophy_118",
+     "name": "Trophy: Coin",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 1.0,
+     "key": "trophy_165",
+     "name": "Trophy: Catharine",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 1.0,
+     "key": "trophy_168",
+     "name": "Trophy: Toosanzo",
+     "verdict": "partly drawn"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 1.0,
+     "key": "trophy_167",
+     "name": "Trophy: Heiho",
+     "verdict": "drawn differently"
+    },
+    {
+     "explained": null,
+     "foreign": null,
+     "found": 1.0,
+     "key": "trophy_290",
+     "name": "Trophy: Sheriff",
+     "verdict": "drawn differently"
+    }
+   ],
+   "dolphin": {
+    "frames": 0,
+    "median": null,
+    "worst": null
+   },
+   "drawn": 293,
+   "no_frame": 0,
+   "no_shared_picture": 23,
+   "same": 257
+  }
+ },
+ "moves": {
+  "m1.gxc_2470.gxc|hal_d7cc3522d574": {
+   "best": [
+    [
+     0.0299,
+     "SpecialN",
+     26
+    ],
+    [
+     0.0363,
+     "SpecialN",
+     38
+    ],
+    [
+     0.0456,
+     "SpecialN",
+     34
+    ],
+    [
+     0.0462,
+     "SpecialN",
+     27
+    ],
+    [
+     0.0487,
+     "SpecialN",
+     39
+    ]
+   ],
+   "loaded": [
+    "Appeal",
+    "AppealL",
+    "AppealR",
+    "Attack11",
+    "Attack12",
+    "Attack13",
+    "AttackAirB",
+    "AttackAirF",
+    "AttackAirHi",
+    "AttackAirLw",
+    "AttackAirN",
+    "AttackDash",
+    "AttackHi3",
+    "AttackHi4",
+    "AttackLw3",
+    "AttackLw4",
+    "AttackS3Hi",
+    "AttackS3Lw",
+    "AttackS3S",
+    "AttackS4",
+    "AttackS4Hi",
+    "AttackS4Lw",
+    "AttackS4S",
+    "CaptureCut",
+    "CaptureDamageHi",
+    "CaptureDamageLw",
+    "CaptureJump",
+    "CapturePulledHi",
+    "CapturePulledLw",
+    "CaptureWaitHi",
+    "CaptureWaitLw",
+    "Catch",
+    "CatchAttack",
+    "CatchCut",
+    "CatchDash",
+    "CatchWait",
+    "CliffAttackQuick",
+    "CliffAttackSlow",
+    "CliffCatch",
+    "CliffClimbQuick"
+   ],
+   "model": "hal_d7cc3522d574",
+   "pairs": 7824,
+   "proven": true,
+   "rest_pose": 0.4074
+  },
+  "m1.gxc_2478.gxc|hal_d7cc3522d574": {
+   "best": [
+    [
+     0.0356,
+     "SpecialN",
+     30
+    ],
+    [
+     0.0436,
+     "SpecialN",
+     31
+    ],
+    [
+     0.0569,
+     "SpecialN",
+     29
+    ],
+    [
+     0.0729,
+     "SpecialN",
+     25
+    ],
+    [
+     0.0763,
+     "SpecialN",
+     35
+    ]
+   ],
+   "loaded": [
+    "Appeal",
+    "AppealL",
+    "AppealR",
+    "Attack11",
+    "Attack12",
+    "Attack13",
+    "AttackAirB",
+    "AttackAirF",
+    "AttackAirHi",
+    "AttackAirLw",
+    "AttackAirN",
+    "AttackDash",
+    "AttackHi3",
+    "AttackHi4",
+    "AttackLw3",
+    "AttackLw4",
+    "AttackS3Hi",
+    "AttackS3Lw",
+    "AttackS3S",
+    "AttackS4",
+    "AttackS4Hi",
+    "AttackS4Lw",
+    "AttackS4S",
+    "CaptureCut",
+    "CaptureDamageHi",
+    "CaptureDamageLw",
+    "CaptureJump",
+    "CapturePulledHi",
+    "CapturePulledLw",
+    "CaptureWaitHi",
+    "CaptureWaitLw",
+    "Catch",
+    "CatchAttack",
+    "CatchCut",
+    "CatchDash",
+    "CatchWait",
+    "CliffAttackQuick",
+    "CliffAttackSlow",
+    "CliffCatch",
+    "CliffClimbQuick"
+   ],
+   "model": "hal_d7cc3522d574",
+   "pairs": 7824,
+   "proven": true,
+   "rest_pose": 0.3793
+  },
+  "m1.gxc_2486.gxc|hal_d7cc3522d574": {
+   "best": [
+    [
+     0.0339,
+     "SpecialN",
+     36
+    ],
+    [
+     0.047,
+     "SpecialN",
+     37
+    ],
+    [
+     0.0526,
+     "SpecialN",
+     35
+    ],
+    [
+     0.0538,
+     "SpecialN",
+     24
+    ],
+    [
+     0.0546,
+     "SpecialN",
+     25
+    ]
+   ],
+   "loaded": [
+    "Appeal",
+    "AppealL",
+    "AppealR",
+    "Attack11",
+    "Attack12",
+    "Attack13",
+    "AttackAirB",
+    "AttackAirF",
+    "AttackAirHi",
+    "AttackAirLw",
+    "AttackAirN",
+    "AttackDash",
+    "AttackHi3",
+    "AttackHi4",
+    "AttackLw3",
+    "AttackLw4",
+    "AttackS3Hi",
+    "AttackS3Lw",
+    "AttackS3S",
+    "AttackS4",
+    "AttackS4Hi",
+    "AttackS4Lw",
+    "AttackS4S",
+    "CaptureCut",
+    "CaptureDamageHi",
+    "CaptureDamageLw",
+    "CaptureJump",
+    "CapturePulledHi",
+    "CapturePulledLw",
+    "CaptureWaitHi",
+    "CaptureWaitLw",
+    "Catch",
+    "CatchAttack",
+    "CatchCut",
+    "CatchDash",
+    "CatchWait",
+    "CliffAttackQuick",
+    "CliffAttackSlow",
+    "CliffCatch",
+    "CliffClimbQuick"
+   ],
+   "model": "hal_d7cc3522d574",
+   "pairs": 7824,
+   "proven": true,
+   "rest_pose": 0.4075
+  },
+  "q2.gxc_2482.gxc|hal_2aabb6313045": {
+   "best": [
+    [
+     0.0432,
+     "SpecialNLoop",
+     11
+    ],
+    [
+     0.148,
+     "SpecialNLoop",
+     0
+    ],
+    [
+     0.165,
+     "SpecialNLoop",
+     10
+    ],
+    [
+     0.1794,
+     "SpecialAirNLoop",
+     1
+    ],
+    [
+     0.1989,
+     "SpecialAirNLoop",
+     2
+    ]
+   ],
+   "loaded": [
+    "Appeal",
+    "AppealL",
+    "AppealR",
+    "Attack11",
+    "Attack12",
+    "Attack13",
+    "AttackAirB",
+    "AttackAirF",
+    "AttackAirHi",
+    "AttackAirLw",
+    "AttackAirN",
+    "AttackDash",
+    "AttackHi3",
+    "AttackHi4",
+    "AttackLw3",
+    "AttackLw4",
+    "AttackS3",
+    "AttackS3Hi",
+    "AttackS3Lw",
+    "AttackS3S",
+    "AttackS4",
+    "AttackS4Hi",
+    "AttackS4Lw",
+    "AttackS4S",
+    "CaptureCut",
+    "CaptureDamageHi",
+    "CaptureDamageLw",
+    "CaptureJump",
+    "CapturePulledHi",
+    "CapturePulledLw",
+    "CaptureWaitHi",
+    "CaptureWaitLw",
+    "Catch",
+    "CatchAttack",
+    "CatchCut",
+    "CatchDash",
+    "CatchWait",
+    "CliffAttackQuick",
+    "CliffAttackSlow",
+    "CliffCatch"
+   ],
+   "model": "hal_2aabb6313045",
+   "pairs": 2286,
+   "proven": true,
+   "rest_pose": 0.4381
+  },
+  "q2.gxc_2482.gxc|hal_2f87298a627a": {
+   "best": [
+    [
+     0.0458,
+     "SpecialN",
+     31
+    ],
+    [
+     0.1924,
+     "AttackS4S",
+     26
+    ],
+    [
+     0.1933,
+     "AttackS4S",
+     27
+    ],
+    [
+     0.207,
+     "AttackS4Lw",
+     27
+    ],
+    [
+     0.2141,
+     "AttackS4Lw",
+     26
+    ]
+   ],
+   "loaded": [
+    "Appeal",
+    "AppealL",
+    "AppealR",
+    "Attack11",
+    "Attack12",
+    "Attack13",
+    "AttackAirB",
+    "AttackAirF",
+    "AttackAirHi",
+    "AttackAirLw",
+    "AttackAirN",
+    "AttackDash",
+    "AttackHi3",
+    "AttackHi4",
+    "AttackLw3",
+    "AttackLw4",
+    "AttackS3",
+    "AttackS3Hi",
+    "AttackS3Lw",
+    "AttackS3S",
+    "AttackS4",
+    "AttackS4Hi",
+    "AttackS4Lw",
+    "AttackS4S",
+    "CaptureCut",
+    "CaptureDamageHi",
+    "CaptureDamageLw",
+    "CaptureJump",
+    "CapturePulledHi",
+    "CapturePulledLw",
+    "CaptureWaitHi",
+    "CaptureWaitLw",
+    "Catch",
+    "CatchAttack",
+    "CatchCut",
+    "CatchDash",
+    "CatchWait",
+    "CliffAttackQuick",
+    "CliffAttackSlow",
+    "CliffCatch"
+   ],
+   "model": "hal_2f87298a627a",
+   "pairs": 11232,
+   "proven": true,
+   "rest_pose": 0.4013
+  },
+  "q2.gxc_2482.gxc|hal_d7cc3522d574": {
+   "best": [
+    [
+     0.0269,
+     "SpecialN",
+     31
+    ],
+    [
+     0.0385,
+     "SpecialN",
+     29
+    ],
+    [
+     0.0521,
+     "SpecialN",
+     30
+    ],
+    [
+     0.055,
+     "SpecialN",
+     25
+    ],
+    [
+     0.0556,
+     "SpecialN",
+     32
+    ]
+   ],
+   "loaded": [
+    "Appeal",
+    "AppealL",
+    "AppealR",
+    "Attack11",
+    "Attack12",
+    "Attack13",
+    "AttackAirB",
+    "AttackAirF",
+    "AttackAirHi",
+    "AttackAirLw",
+    "AttackAirN",
+    "AttackDash",
+    "AttackHi3",
+    "AttackHi4",
+    "AttackLw3",
+    "AttackLw4",
+    "AttackS3",
+    "AttackS3Hi",
+    "AttackS3Lw",
+    "AttackS3S",
+    "AttackS4",
+    "AttackS4Hi",
+    "AttackS4Lw",
+    "AttackS4S",
+    "CaptureCut",
+    "CaptureDamageHi",
+    "CaptureDamageLw",
+    "CaptureJump",
+    "CapturePulledHi",
+    "CapturePulledLw",
+    "CaptureWaitHi",
+    "CaptureWaitLw",
+    "Catch",
+    "CatchAttack",
+    "CatchCut",
+    "CatchDash",
+    "CatchWait",
+    "CliffAttackQuick",
+    "CliffAttackSlow",
+    "CliffCatch"
+   ],
+   "model": "hal_d7cc3522d574",
+   "pairs": 7824,
+   "proven": true,
+   "rest_pose": 0.3947
+  }
+ },
+ "music": {
+  "bass_share": [
+   0.47,
+   0.471
+  ],
+  "envelope": 0.998,
+  "fields": [
+   1950,
+   2450
+  ],
+  "game": "melee",
+  "lag_ms": 345.0,
+  "level": [
+   3122.1,
+   3125.0
+  ],
+  "seconds": 8.0,
+  "waveform": 0.939
+ },
+ "recipe": {
+  "costumes": "",
+  "items": "the game itself loads ItCo.usd; the copy's itPublicData offset is rewritten to point at one item's joint tree (repoint)",
+  "light": "",
+  "match": "A VS match with scripted ports: the scene codes only act while the scene is not VS yet (AR type 2 = if byte !=), or the character select restarts every field. Port picks are for the select screen BEFORE all characters are unlocked (the unlock code moves the portraits - new picks needed for the 25-character screen). The stage select cursor glides: SD brakes it on Hyrule Temple (a big level that does not change).",
+  "stages": "map_head's offset rewritten to one stage object's joint tree; judged by 'foreign' (an object uses few of its stage's pictures)",
+  "stand": "The Trophy Gallery shows trophy 0 when only trophy 0 is owned; its model comes from TyDataf.dat tyModelFileTbl row 0 (84 bytes: id u32, file[32] at +4, root symbol[48] at +36). Pointing row 0 at any file + root symbol makes the game load and draw that model itself. A wrong symbol stops on the game's own assert 'Cannot find symbol'.",
+  "trophies": "only trophy N owned: the gallery opens on it; judged against the reader's trophy models only (the stand and panel are not the trophy)"
+ },
+ "sound": {
+  "against_dolphin": {
+   "bass_share": [
+    0.006,
+    0.006
+   ],
+   "envelope": 0.945,
+   "lag_ms": 0.0,
+   "level": [
+    3177.7,
+    3178.3
+   ],
+   "seconds": 2.69,
+   "waveform": 0.433
+  },
+  "dolphin": {
+   "from": "BLACKBOX_AUDIO",
+   "left_before_press": 0.0,
+   "list": [
+    [
+     2460,
+     "765532",
+     "10000"
+    ],
+    [
+     2477,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2477,
+     "7e2062",
+     "10000"
+    ],
+    [
+     2492,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2505,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2518,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2530,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2550,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2563,
+     "7e7dc2",
+     "10000"
+    ]
+   ],
+   "subtracted": true,
+   "voices": 9
+  },
+  "fields": [
+   2460,
+   2564
+  ],
+  "fighter": "Pikachu",
+  "game": "melee",
+  "lined_up_on": "pikachu:12",
+  "move": "SpecialN",
+  "reader": [
+   {
+    "dolphin": [
+     0.716,
+     0.428
+    ],
+    "recording": "pikachu:12",
+    "sentinel": [
+     0.714,
+     0.425
+    ]
+   }
+  ],
+  "sentinel": {
+   "from": "MUSIC_DUMP, music off",
+   "left_before_press": 0.0025,
+   "list": [
+    [
+     2460,
+     "765532",
+     "10000"
+    ],
+    [
+     2477,
+     "7e2062",
+     "10000"
+    ],
+    [
+     2477,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2492,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2505,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2518,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2530,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2550,
+     "7e7dc2",
+     "10000"
+    ],
+    [
+     2563,
+     "7e7dc2",
+     "10000"
+    ]
+   ],
+   "subtracted": false,
+   "voices": 9
+  },
+  "voices_same": true
+ },
+ "when": "2026-12-14"
+}

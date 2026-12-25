@@ -1,0 +1,8 @@
+{
+ "_doc": "",
+ "secs": 60,
+ "files_min": {
+  "frontend.ngc": 10000000
+ },
+ "prims_min": 100000
+}

@@ -1,0 +1,9 @@
+[
+ {
+  "pattern": "GX command stream desync: .*last primitive op 98 \\(vat 0\\).*vertex size 8, VCD 00007e00",
+  "scenes": [
+   "multiplayer"
+  ],
+  "note": "02 #70 / 10: multiplayer maps (seen on 07000024, 07000027) - a primitive with VCD 0x7e00 parsed with vertex size 8; still open"
+ }
+]

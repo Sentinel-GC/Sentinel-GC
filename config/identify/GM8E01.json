@@ -1,0 +1,23 @@
+{
+ "main_exe": "sys/main.dol",
+ "modules": {},
+ "rels": [
+  [
+   "rnesemud",
+   "files/NESemuD.rel"
+  ],
+  [
+   "rnesemup",
+   "files/NESemuP.rel"
+  ],
+  [
+   "rnesemu",
+   "files/NESemu.rel"
+  ]
+ ],
+ "executables": [
+  "files/NESemuD.rel",
+  "files/NESemuP.rel",
+  "files/NESemu.rel"
+ ]
+}

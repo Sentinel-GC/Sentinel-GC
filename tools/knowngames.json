@@ -1,0 +1,218 @@
+{
+ "_doc": "",
+ "GO7E69": {
+  "name": "nightfire",
+  "short_title": "NightFire",
+  "main_exe": "files/Nightfire.elf",
+  "modules": {
+   "base": "files/BaseGC_Release.elf",
+   "cold": "files/ColdGC_Release.elf",
+   "driving": "files/driving.elf"
+  },
+  "value_hooks": {
+   "0x8010b8e8": {
+    "fpr": 0,
+    "fn": "rt_ws_aspect",
+    "why": "v2.01v (02 #568; the edge pop-in report of run9): the camera set-up 8010b84c reads its aspect at 8010b8e4 - lfs f0 = 1.3333 (801b23f8) - or, when the game's own wide flag (8029ebd8) is on, 1.7778 (801b23fc) - and keeps it in the camera (+0x100) for its projection AND what it draws; found by tools/opwide.py scan (O1), the camera's 4:3 measured by the run-time census ([ws] 3D views: 1.3333, 60 deg). With the hook the game itself sees 16:9 (the slot05 state, cam+0x100 = 1.7778: the walls / window frames at the left edge drawn)"
+   }
+  },
+  "hle": {
+   "80154eb0": "OSLoadContext",
+   "80154e30": "OSSaveContext",
+   "80156cd4": "Nop"
+  },
+  "savecontext": "80154e30",
+  "why": "Boot Nightfire.elf directly. v1.36 generalisation test (gcport --no-known + portdiff): the REAL boot path (sys/main.dol = BaseGC loader -> Nightfire.elf as a module) now reaches the title screen with identical code, but on START the loader hands over to driving.elf instead of the menu and the game stops - the loader's choice depends on state the direct boot sets differently (open question 10; same mechanism as the driving levels, which the direct boot can't reach yet: driving.elf is not in this build). 80156cd4 = RealMode() (MMU off, nothing to do on a host).",
+  "sentinel_status": "Playable: the whole game has been played on this PC (sessions 2-3). Memory cards and stereo sound work.",
+  "cheat_calls": [
+   {
+    "addr": "0x80078528",
+    "expect": "0x7fe3fb78",
+    "word": "0x80001FC0",
+    "fn": "0x80078620",
+    "regs": {
+     "3": "r31",
+     "5": "999"
+    },
+    "loop": {
+     "gpr": 4,
+     "from": 1,
+     "to": 70
+    },
+    "why": "v2.00a All weapons at the end of the mission-start loadout (8007841c: r31 = the player), the game's own give-weapon (80078620 r3 player, r4 weapon, r5 ammo) for weapons 1-69 - it refuses a weapon whose model this level did not load ('FYI: Weapon %d not loaded'), so no empty hands; 999 = a full clip + the most spare ammo the game allows"
+   }
+  ]
+ },
+ "GM4E01": {
+  "name": "mariokartdoubled",
+  "short_title": "Mario Kart: Double Dash!!",
+  "why": "Session 4: no manual decisions needed - the generic rules (main.dol, no modules, no HLE overrides) boot it. Runtime gaps found on it were fixed generically: DOL bss zeroed before the sections (02 #117), Nintendo's JSystem/Zelda sound program protocol (runtime/zelda.c; renderer still silent), z textures (02 #118), VI beam counter over two fields (02 #119). Names: files/debugInfoS.MAP is from another build (mapnames.py aligns it). Smoke test: config/mariokartdoubled.smoke.json.",
+  "sentinel_status": "Playable on this PC with stereo sound (Grand Prix races, session 4). Menus 60 fps; races ~30 fps and the race intro/countdown ~21 fps on an AMD GPU + 4-core CPU (v1.33) - speed work in progress. Every run writes a report for the developer.",
+  "cheat_switches": [
+   {
+    "addr": "0x8020CFD0",
+    "gpr": 30,
+    "word": "0x80001F00",
+    "expect": "0x3bc00003",
+    "why": "the item roll's fallback when no row of the odds table may be given (li r30, 3 = banana); 'Sold-out picks give mushrooms, not bananas' writes 4 (mushroom) into 80001F00 (free low RAM) - the player auto18: the second item of a double box and CPU rolls fell back to bananas"
+   }
+  ]
+ },
+ "GM8E01": {
+  "name": "metroidprime",
+  "short_title": "Metroid Prime",
+  "why": "v1.64: no manual decisions needed to build or boot (first build played, an old memory card loads). Widescreen: the game culls the world with its own camera aspect, so the hack's wider view showed holes at the edges Tallon Overworld). CCameraManager::Aspect(f_8000c328 = lfs f1,-0x7fe0(r13); metaforce CCameraManager.hpp: 1.42f) returns the .sdata float at 0x805a7c60, which the CCameraManager constructor sets to viewport width / height (8000c550 stfs f0,-0x7fe0(r13): 640/448 = 1.4286) and the 6 camera constructors read right after - so a memory write once per field came too late (tried first: no change). value_hooks scales the stored value by 4/3 with Widescreen on: the cameras then CULL at 16:9, while the projection (set per frame from the viewport, 640/448) is still widened by the hack - verified live with a memory card + recorded presses (rec2pad): more world at both edges, nothing widened twice.",
+  "value_hooks": {
+   "0x8000c550": {
+    "fpr": 0,
+    "fn": "rt_ws_aspect",
+    "why": "CCameraManager ctor: stfs f0,-0x7fe0(r13) = sAspect = viewport width / height (1.4286)"
+   }
+  }
+ },
+ "GSWE64": {
+  "name": "starwars",
+  "short_title": "Rogue Leader",
+  "why": "v1.66 work (notes 27): DOL text section 2 (2 MB, loaded at 0x80100000) is ANOTHER DOL file - the game itself (header at its start: text 0x7fc00000 + 0x7fd88000, data 0x7fd9f000, bss 0x7fde8000). The boot program turns on the MMU (SR7 = VSID 0, SDR1 = a 64 KB page table at 0x000c0000, cleared), loads that embedded DOL with its own DOL loader (f_800090d8) into segment 7 and calls its constructors there (first 7fc0f7a4). embedded_dol translates those sections at their own addresses (found: treating section 2 as one block at one base made ~16 % of its calls land mid-function - the second text section sits 0x720 further on). Every first touch of a page is a page fault: the game patches the DSI vector (f_800098ec copies its stub 800098a8 to 0x800003bc) whose fast path calls the handler pointer at 0x80095d00 (r13-0x50a0; f_80008554 = OSErrorHandler(2, ctx) reading DSISR/DAR: fills the PTE, loads the page from ARAM, PP=3 pages fault on stores = its dirty tracking). dsi_handler names that pointer for runtime/mmu.c.",
+  "dsi_handler": "0x80095d00",
+  "embedded_dol": [
+   2
+  ],
+  "known_fixes": [
+   {
+    "addr": "0x80026d28",
+    "size": 4,
+    "value": "0x38600000",
+    "expect": "0x7c0802a6",
+    "name": "MusyX clock (Rogue Leader freeze, 27 v1.75d)"
+   },
+   {
+    "addr": "0x80026d2c",
+    "size": 4,
+    "value": "0x4e800020",
+    "expect": "0x90010004",
+    "name": "MusyX clock (Rogue Leader freeze, 27 v1.75d)"
+   }
+  ],
+  "known_fixes_why": "v1.75d (the player's run4, freeze at mission start, 27 'v1.75d ROGUE'): MusyX's synth tick (FUN_8001d9ec) adds a cost for the time since the audio-DMA interrupt (FUN_80026d28: OSGetTick- start, in microseconds, over 200 = DSP overloaded). Our game clock follows real time, so when the PC stalls the audio thread looks late, MusyX steals voices - the stream's too - and its voice callback with handle -1 corrupts the voice lists past the table (endless loop = the freeze). FUN_80026d28 now returns 0 (li r3,0; blr): voice stealing for too many voices still works, PC slowness no longer triggers it.",
+  "value_hooks": {
+   "0x7fc14d30": {
+    "fpr": 1,
+    "fn": "rt_ws_halftan",
+    "why": "v2.00k camera setup 7fc14cec: bl atan(aspect * tan(fovY / 2)) -> hfov (+0x130), the hull the terrain tiles are laid out in (jagged level edges with Widescreen)"
+   },
+   "0x7fc92ba4": {
+    "fpr": 1,
+    "fn": "rt_ws_footangle",
+    "why": "v2.00k TerrainRows 7fc92b7c: tan(0.715585 rad = 41 deg) sizes the terrain span table - widened with the view so its head-room stays the same"
+   },
+   "0x7fc92bc4": {
+    "fpr": 1,
+    "fn": "rt_ws_footangle",
+    "why": "v2.00k TerrainRows: the second tan of the same angle"
+   }
+  }
+ },
+ "GHNE71": {
+  "name": "hunter",
+  "short_title": "Hunter",
+  "why": "v1.75d: only report_hooks so far (the game's own error routine).",
+  "report_hooks": {
+   "0x80067d4c": {
+    "kind": "gaveup",
+    "expect": "0x9421fff0"
+   }
+  },
+  "report_hooks_why": "FUN_80067d4c prints \"CRITICAL ERROR %s ABORTING\" and then polls the drive forever (the player's run2 freeze at the train, 33 v1.75d) - the log now says [game gave up] with the message, so the developer reads it instead of rebuilding with prints."
+ },
+ "GMPE01": {
+  "name": "marioparty4",
+  "short_title": "Mario Party 4",
+  "why": "v2.01t SOUND TEST Mario Party 4's music is MusyX songs played by its own music system (msm); the title screen uses a stream (msmStreamPlay 20), songs start on the boards / mini-games. A cheat call at VIWaitForRetrace (dolphin sig, 0x800c151c, mflr r0 = 7c0802a6) is the safe point that lets tools/soundtest.py call HuAudSeqPlay(n) (0x8003309c; the decomp project's name) for each song number and HuAudSeqAllStop (0x800331d8) between them.",
+  "sound_test": {
+   "play": "0x801185e4",
+   "stop": "0x80032a30",
+   "pad": "3000:START,3008:",
+   "ids": "0-127",
+   "secs": 26,
+   "per_run": 1,
+   "start_secs": 62,
+   "gap": 120,
+   "why": "play = msmMusPlay (HuAudSeqPlay's inner call; answers 0 = playing, -103 = a song whose group is not loaded on the title, -120 = past the last song); stop = HuAudAllStop (a 2 s gap after it); Start at field 3000 skips the opening movie to the title; after the stop at 62 s the title is silent until ~92 s, when its own sound comes back (not stopped by HuAudAllStop) - one 26 s song per run"
+  },
+  "cheat_calls": [
+   {
+    "addr": "0x800c151c",
+    "expect": "0x7c0802a6",
+    "word": "0x80001800",
+    "fn": "0x80001810",
+    "why": "v2.01t SOUND TEST safe point (runtime/sndtest.c): at VIWaitForRetrace's first instruction (mflr r0), when the word 0x80001800 is not 0 (only in a tools/soundtest.py run: the SDK leaves 0x80001800-0x80002FFF to debug monitors), call the small routine sndtest.c writes at 0x80001810 - it calls the game's own song function"
+   }
+  ]
+ },
+ "GH2E69": {
+  "name": "hp2",
+  "short_title": "HP2",
+  "why": "v2.01t MOVIE TEST (02 #536): the game's own movie player called by name in a hidden run, so its EA .mad movies reach the Movies card without being played (the game's own decoder is used)",
+  "movie_test": {
+   "play": "0x8011f7a4",
+   "a2": 1,
+   "a3": 1,
+   "path": "MOVIES\\{file}",
+   "start_secs": 0.05,
+   "why": "f_8011f7a4(path, 1, 1) = the front end's movie player (f_8011d2c8 builds \"%s%s%s\" root + hp2 / gp / logo + E.MAD and calls it; it returns when the movie ends). The flag is raised at once; the call is made at the player's entry when the game plays its logo",
+   "skip": "[FG]\\.mad$"
+  },
+  "cheat_calls": [
+   {
+    "addr": "0x8011f7a4",
+    "expect": "0x9421ffb0",
+    "word": "0x80001800",
+    "fn": "0x80001810",
+    "why": "v2.01t MOVIE TEST safe point (runtime/sndtest.c): the first instruction of the game's own movie player f_8011f7a4 - when the game starts its first movie (the EA logo, ~0.1 s in), a movie-test run plays the asked movie first, the same way the game calls it, before the game's own one begins (at VIWaitForRetrace the call landed INSIDE the intro movie: two movies at once, each at half speed). The word 0x80001800 is 0 in normal play"
+   }
+  ]
+ },
+ "GZ2E01": {
+  "name": "legendofzeldatwi",
+  "short_title": "Legend of Zelda Twilight",
+  "why": "v2.01u (02 #560; the Operator's Wii map, 02 #559): Widescreen culls and projects at 16:9 the way Nintendo's own Wii release does. On GameCube the game's aspect is the constant 1.3571428 (608 / 448) loaded where the camera is set up; on Wii (RZDP01) exactly those places read the variable aspect instead (mDoGph_gInf_c::m_aspect, 16:9 on a wide TV) - found by comparing the two programs' loads (names from zeldaret/tp config/GZ2E01 + RZDP01; the patch is our own value hooks, rule 14). Each hook sits on the instruction right after the load (none of them a branch target). Left alone, as on Wii: the screen fades (dOvlpFd2 / 3) and the name screen keep 4:3.",
+  "value_hooks": {
+   "0x801816c0": {
+    "fpr": 0,
+    "fn": "rt_ws_aspect",
+    "why": "preparation (the camera each frame): lfs f0 = 1.3571428 at 801816bc -> camera aspect (+0xd4)"
+   },
+   "0x801823d8": {
+    "fpr": 0,
+    "fn": "rt_ws_aspect",
+    "why": "init_phase2 (the camera created): lfs f0 = 1.3571428 at 801823d4 -> camera aspect (+0xd4)"
+   },
+   "0x80038bb8": {
+    "fpr": 1,
+    "fn": "rt_ws_aspect",
+    "why": "dDemo_camera_c::JSGGetProjectionAspect (cutscene cameras): lfs f1 at 80038bb4"
+   },
+   "0x8000acd4": {
+    "fpr": 2,
+    "fn": "rt_ws_aspect",
+    "why": "mDoGph_Painter: lfs f2 at 8000acd0 (a perspective it sets up)"
+   },
+   "0x8019107c": {
+    "fpr": 0,
+    "fn": "rt_ws_aspect",
+    "why": "dFile_select3D_c::toItem3Dpos (file select 3D item placed by the screen aspect): lfs f0 at 80191078"
+   },
+   "0x801b762c": {
+    "fpr": 2,
+    "fn": "rt_ws_aspect",
+    "why": "dMenu_Collect3D_c::setupItem3D (the collection screen 3D item projection): lfs f2 at 801b7628"
+   },
+   "0x801b76f4": {
+    "fpr": 0,
+    "fn": "rt_ws_aspect",
+    "why": "dMenu_Collect3D_c::toItem3Dpos (its placement): lfs f0 at 801b76f0"
+   }
+  }
+ }
+}

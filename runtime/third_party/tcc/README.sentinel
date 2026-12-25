@@ -1,0 +1,3 @@
+TinyCC (https://repo.or.cz/tinycc.git, mob branch, commit e23dabe), the files needed to compile C to memory on x86-64
+(Linux and Windows/PE). LGPL 2.1 (COPYING). Built into the engine by runtime/tcc_one.c; used by runtime/rjit.c.
+config.h is Sentinel's own (no configure run).

@@ -1,0 +1,26 @@
+diff --git a/Source/Core/Core/Boot/Boot.cpp b/Source/Core/Core/Boot/Boot.cpp
+index e6ce8ac..6a6c6ab 100644
+--- a/Source/Core/Core/Boot/Boot.cpp
++++ b/Source/Core/Core/Boot/Boot.cpp
+@@ -35,6 +35,8 @@
+ #include "Core/Config/SYSCONFSettings.h"
+ #include "Core/ConfigManager.h"
+ #include "Core/FifoPlayer/FifoPlayer.h"
++#include "VideoCommon/HiresTextures.h"
++#include <cstdlib>
+ #include "Core/HLE/HLE.h"
+ #include "Core/HW/DVD/AMMediaboard.h"
+ #include "Core/HW/DVD/DVDInterface.h"
+@@ -667,7 +669,11 @@ bool CBoot::BootUp(Core::System& system, const Core::CPUThreadGuard& guard,
+     {
+       NOTICE_LOG_FMT(BOOT, "Booting DFF: {}", dff.dff_path);
+       AchievementManager::GetInstance().LoadGame(nullptr);
+-      return system.GetFifoPlayer().Open(dff.dff_path);
++      const bool opened = system.GetFifoPlayer().Open(dff.dff_path);
++      // Sentinel measuring patch (tools/dolphinpack.py): load Load/Textures/<id> for a FIFO log as a disc boot does
++      if (opened && std::getenv("SENTINEL_FIFO_HIRES"))
++        HiresTexture::Update();
++      return opened;
+     }
+ 
+   private:

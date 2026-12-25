@@ -1,0 +1,10 @@
+{
+ "_doc": "",
+ "secs": 75,
+ "files_min": {
+  "ns_logos.nut": 400000,
+  "loop_demo.sfd": 500000
+ },
+ "prims_min": 3000,
+ "card": true
+}

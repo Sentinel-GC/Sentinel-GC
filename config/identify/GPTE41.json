@@ -1,0 +1,10 @@
+{
+ "main_exe": "sys/main.dol",
+ "modules": {
+  "pop1": "files/pop1.dol"
+ },
+ "rels": [],
+ "executables": [
+  "files/pop1.dol"
+ ]
+}

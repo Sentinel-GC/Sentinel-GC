@@ -1,0 +1,18 @@
+{
+ "_doc": "",
+ "rules": [
+  {
+   "kind": "mail<",
+   "value": "8071feed",
+   "side": "sentinel",
+   "within": 0,
+   "why": "the sound chip's 'ready' mail read while the game boots the DSP (__DSP_boot_task polls the mailbox): Sentinel's DSP answers before its init mail, Dolphin's after - the game waits for the init mail either way (Black Box first run, every game)"
+  },
+  {
+   "kind": "dsp?",
+   "until": "5004 8054",
+   "within": 400,
+   "why": "the sound chip's start-up handshake: Sentinel's chip shows its ready mail (8071 feed) before it is reset, Dolphin's not, so their register answers differ until the chip's init mail 8054 4348 - which every Nintendo sound program sends; from there both answer alike (Mario Kart, 2026-12-11)"
+  }
+ ]
+}

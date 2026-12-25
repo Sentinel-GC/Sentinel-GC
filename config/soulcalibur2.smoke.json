@@ -1,0 +1,10 @@
+{
+ "_doc": "",
+ "secs": 60,
+ "files_min": {
+  "root.olk": 600000,
+  "bgm.afs": 2048,
+  "movie.afs": 2048
+ },
+ "prims_min": 400000
+}

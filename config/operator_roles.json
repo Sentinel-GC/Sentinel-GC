@@ -1,0 +1,270 @@
+{
+ "about": "roles the Operator proposed itself (tools/oplearn.py grow): routine-name families tested held-out (nearest neighbours in the other named games); kept = the hidden games' members rank near the top",
+ "named_games": [
+  "legendofzeldatwi",
+  "mariokartdoubled",
+  "marioparty4",
+  "melee"
+ ],
+ "roles": {
+  "camera": {
+   "role": "camera",
+   "what": "the game camera: where the view is, what it looks at",
+   "regex": "camera|dcam|(^|_)cam(_|[A-Z0-9])",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 228,
+    "mariokartdoubled": 11,
+    "marioparty4": 46,
+    "melee": 107
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.6088,
+    "mariokartdoubled": 0.1926,
+    "marioparty4": 0.5159,
+    "melee": 0.6098
+   },
+   "kept": false,
+   "median": 0.5624,
+   "worst": 0.6098,
+   "why": "rejected: median 56.2 %, 1 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "cull_frustum": {
+   "role": "cull_frustum",
+   "what": "deciding what is in view (culling, the view frustum, clipping)",
+   "regex": "frustum|cull|(^|_)clip(_|[A-Z])|visib",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 33,
+    "mariokartdoubled": 8,
+    "marioparty4": 7,
+    "melee": 61
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.6226,
+    "mariokartdoubled": 0.2622,
+    "marioparty4": 0.1977,
+    "melee": 0.0297
+   },
+   "kept": false,
+   "median": 0.2299,
+   "worst": 0.6226,
+   "why": "rejected: median 23.0 %, 2 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "collision": {
+   "role": "collision",
+   "what": "collision: what touches what, the ground, walls, rays",
+   "regex": "collision|collide|(^|_)coll(_|[A-Z])|hitcheck|chkcol|(^|_)bgs|dbgw|raycast|linecheck",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 200,
+    "mariokartdoubled": 12,
+    "melee": 6
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.4108,
+    "mariokartdoubled": 0.8854,
+    "melee": 0.5167
+   },
+   "kept": false,
+   "median": 0.5167,
+   "worst": 0.8854,
+   "why": "rejected: median 51.7 %, 0 of 3 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "sound_engine": {
+   "role": "sound_engine",
+   "what": "the game's own sound code (effects, music sequences)",
+   "regex": "(^|_)snd|sound|audio|jaudio|(^|_)se_|(^|_)bgm|sfx|(^|_)seq(_|[A-Z])",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 284,
+    "mariokartdoubled": 23,
+    "marioparty4": 37,
+    "melee": 103
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.4648,
+    "mariokartdoubled": 0.2162,
+    "marioparty4": 0.1241,
+    "melee": 0.5511
+   },
+   "kept": false,
+   "median": 0.3405,
+   "worst": 0.5511,
+   "why": "rejected: median 34.1 %, 2 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "particle": {
+   "role": "particle",
+   "what": "particle effects and emitters",
+   "regex": "particle|emitter|(^|_)jpa|(^|_)ptcl",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 144,
+    "mariokartdoubled": 98,
+    "marioparty4": 17,
+    "melee": 7
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.5706,
+    "mariokartdoubled": 0.3293,
+    "marioparty4": 0.3541,
+    "melee": 0.5112
+   },
+   "kept": false,
+   "median": 0.4326,
+   "worst": 0.5706,
+   "why": "rejected: median 43.3 %, 0 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "shadow": {
+   "role": "shadow",
+   "what": "shadows",
+   "regex": "shadow",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 32,
+    "mariokartdoubled": 34,
+    "marioparty4": 11,
+    "melee": 31
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.6461,
+    "mariokartdoubled": 0.4039,
+    "marioparty4": 0.3466,
+    "melee": 0.4464
+   },
+   "kept": false,
+   "median": 0.4252,
+   "worst": 0.6461,
+   "why": "rejected: median 42.5 %, 0 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "lighting": {
+   "role": "lighting",
+   "what": "the game's lights",
+   "regex": "light",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 169,
+    "mariokartdoubled": 13,
+    "marioparty4": 35,
+    "melee": 12
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.512,
+    "mariokartdoubled": 0.2595,
+    "marioparty4": 0.3438,
+    "melee": 0.3663
+   },
+   "kept": false,
+   "median": 0.355,
+   "worst": 0.512,
+   "why": "rejected: median 35.5 %, 0 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "text_message": {
+   "role": "text_message",
+   "what": "fonts, on-screen text and message boxes",
+   "regex": "font|(^|_)msg|message|(^|_)text(_|[A-Z])",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 264,
+    "marioparty4": 9
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.4905,
+    "marioparty4": 0.067
+   },
+   "kept": false,
+   "median": 0.2787,
+   "worst": 0.4905,
+   "why": "rejected: median 27.9 %, 1 of 2 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "animation": {
+   "role": "animation",
+   "what": "skeletal animation (joints, motions)",
+   "regex": "anim|motion|(^|_)joint|skelet",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 315,
+    "mariokartdoubled": 76,
+    "marioparty4": 122,
+    "melee": 1414
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.3157,
+    "mariokartdoubled": 0.2071,
+    "marioparty4": 0.3674,
+    "melee": 0.359
+   },
+   "kept": false,
+   "median": 0.3373,
+   "worst": 0.3674,
+   "why": "rejected: median 33.7 %, 1 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "memory_card": {
+   "role": "memory_card",
+   "what": "saving / loading on the memory card",
+   "regex": "memcard|(^|_)card(_|[A-Z])|savedata|(^|_)save(_|[A-Z])",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 157,
+    "mariokartdoubled": 11,
+    "marioparty4": 11,
+    "melee": 9
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.4206,
+    "mariokartdoubled": 0.0006,
+    "marioparty4": 0.0037,
+    "melee": 0.0154
+   },
+   "kept": true,
+   "median": 0.0095,
+   "worst": 0.4206,
+   "why": "kept: the hidden games' memory_card routines rank in the top 0.9 % (median; chance 50 %)",
+   "found_in": 23
+  },
+  "controller": {
+   "role": "controller",
+   "what": "reading the controller, rumble",
+   "regex": "(^|_)pad(_|[A-Z])|controller|rumble",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 10,
+    "mariokartdoubled": 16,
+    "marioparty4": 7,
+    "melee": 34
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.1728,
+    "mariokartdoubled": 0.6738,
+    "marioparty4": 0.0112,
+    "melee": 0.8215
+   },
+   "kept": false,
+   "median": 0.4233,
+   "worst": 0.8215,
+   "why": "rejected: median 42.3 %, 2 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  },
+  "heap": {
+   "role": "heap",
+   "what": "the game's own memory heaps",
+   "regex": "heap|(^|_)alloc|(^|_)free(_|[A-Z])",
+   "when": "2026-12-15",
+   "games": {
+    "legendofzeldatwi": 242,
+    "mariokartdoubled": 78,
+    "marioparty4": 6,
+    "melee": 16
+   },
+   "heldout": {
+    "legendofzeldatwi": 0.5205,
+    "mariokartdoubled": 0.2568,
+    "marioparty4": 0.6087,
+    "melee": 0.4373
+   },
+   "kept": false,
+   "median": 0.4789,
+   "worst": 0.6087,
+   "why": "rejected: median 47.9 %, 0 of 4 games in the top 25 % (needs <= 10 % and 2 of 3)"
+  }
+ }
+}

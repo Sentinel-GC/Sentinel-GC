@@ -1,0 +1,54 @@
+{
+ "by": "fresh the developer session (blind)",
+ "when": "2026-12-22",
+ "predictions": [
+  {
+   "part": "container",
+   "guess": "Whole, uncompressed files, one model per file in files/a/ (656 models, flat names like a_mario, c_q_kage, MOBJ_*, EFF_*), each with its pictures in a sibling '<name>-' TPL file (598 of them; 77 models have none and probably borrow another's, e.g. b_mario -> a_mario-). Inside a model file: [model body of size u32@0] then appended animation clips. No archive, no Yaz0/Yay0, no draw lists (the probe's 3 'draw lists' in c_q_kage are false positives inside index/float arrays).",
+   "sure": "high",
+   "evidence": "656/656 model files: name at +4 equals the file name, u32@0 <= file length, first section always at 0x1b0; offsets in the header land exactly on following sections; data is plain floats/u32s. Exceptions: ag2tg.bin and vivian.bin are something else."
+  },
+  {
+   "part": "byte order",
+   "guess": "Big-endian throughout (u32 counts/offsets/indices, f32 data); TPL also big-endian.",
+   "sure": "high",
+   "evidence": "Header counts/offsets read big-endian chain exactly (e.g. MOBJ_Signboard sec2 at 0x260 holds 4 vec3 = (+-10,+-15,0) up to 0x290 = sec3 offset)."
+  },
+  {
+   "part": "geometry",
+   "guess": "NOT GX display lists. A Maya-exporter style indexed polygon mesh with 32-bit indices. Polygon record (sec1) = 8 bytes {u32 cornerStart, u32 cornerCount}: n-gons of 3 or 4 (or more) corners -> triangulate as fans. Each attribute has its own corner-index stream (u32 per corner): sec3 position idx, sec5 normal idx, sec7 colour idx, sec8..15 texcoord idx for 8 UV sets (usually only set 0). Data pools: sec2 positions vec3 f32 (12 B), sec4 normals vec3 f32, sec6 colours RGBA8 (4 B), sec16 texcoords vec2 f32 (8 B). Bases: a 'polygon group / mesh' record (sec20, 108 B) gives at +0x38 polygon base and +0x3c polygon count (into sec1), and at +0x40.. 11 u32 corner-index bases: +0x40 pos-idx base, +0x44 normal-idx, +0x48 colour-idx, +0x4c.. texcoord-idx sets 0..7; cornerStart in a polygon record is relative to those bases (restarts at 0 per group). Index VALUES are relative to the owning shape's pool bases: shape record (sec0, 168 B = name[64] + 26 u32): +0x40 position base, +0x44 position count, +0x48/+0x4c and +0x50/+0x54 (normal / colour base,count, seen 0 = per-corner / absolute), +0x58 texcoord-set0 base, +0x5c count, +0x60..+0x94 texcoord sets 1-7 (base,count), +0x98 first polygon-group index (into sec20), +0x9c polygon-group count, +0xa0/+0xa4 small flags (0/1/3: probably cull / draw mode). Normal and colour indices run per corner (normal count ~= corner count). No skinning weights seen: geometry is rigid per node.",
+   "sure": "medium",
+   "evidence": "c_q_kage: sum of all polygon corner counts = 2018 = count of each index stream; polygon starts restart at 0 exactly at 35 group boundaries = 35 sec20 records; sec20 rec1 has +0x38=6,+0x3c=6,+0x40..=0x18 (24 corners after group0's 6 quads); shape +0x40/+0x44 pairs sum to 1003 = position count and shape +0x58/+0x5c sum to 1604 = texcoord count; position index values max 11 for a 12-position shape. Exact meaning of shape +0x48..+0x54 and +0xa0/+0xa4 not proven."
+  },
+  {
+   "part": "placement",
+   "guess": "A node tree (sec23, 88-byte records = name[64] + 6 s32): +0x40 previous-sibling index, +0x44 last-child index (-1 = none; file order is post-order, children before parents, roots are the '|'-prefixed names chained by previous-sibling from the last node), +0x48 shape index (-1 = no mesh: locator/joint), +0x4c node index (also index into sec21 visibility bytes, 1 byte per node, 1 = visible), +0x50 offset into the sec22 float pool (node*24), +0x54 type flag (1 = joint). Each node has 24 floats in sec22 = Maya transform attributes, NOT matrices: [0-2] translate, [3-5] scale, [6-8] rotate in DEGREES (XYZ Euler, Maya order), [9-11] joint orient (joints) / rotate axis, [12-23] pivots: rotatePivot, rotatePivotTranslate, scalePivot, scalePivotTranslate (tiny ~1e-7 values on most nodes). World = parent chain of T * pivots * R(*jointOrient) * S, Maya-style.",
+   "sure": "medium",
+   "evidence": "c_q_kage: 53 nodes = 53 visibility bytes = 1272/24 floats; locator1 last-child 11 with 2..11 chained by previous-sibling; nodes named joint1..11 carry flag 1; node floats show scale (1.297,1.297,1.297), angles like 45/39.65/45 and -26.02 (degrees), root |S_haka1 scale 25.2, rot 45 Y. Pivot meaning of floats 12-23 is a guess."
+  },
+  {
+   "part": "pictures",
+   "guess": "In the sibling '<name>-' file: a standard Nintendo TPL (magic 00 20 AF 30, u32 image count @4, table offset @8 = 0x0c, table of {image header offset, palette header offset}; image header: u16 height, u16 width, u32 GX format, u32 data offset, wrap S/T, filters, LOD...). Pixel data in GX formats (I4/I8/IA4/IA8/RGB565/RGB5A3/RGBA8/CI/CMPR) - decode with gxtex. Model side: sec19 (64 B each) = {u32 ?, u32 TPL image index, u32 ?, char path[52] = tail of the Maya source path e.g. 'riost/lastqueen_f/sourceimages/kao.1.tga'}; sec18 (8 B) = sampler {u32 texture index (into sec19), u32 wrap/flags}; sec17 (24 B) = per-sampler UV transform floats (e.g. translate u,v, scale u,v, rotate ...: 0,0,? ,1,1,0); sec20 material part references sampler/texture slots (bytes at +0x18..+0x37, 0xff = unused, and +0x14 count).",
+   "sure": "high",
+   "evidence": "598 '-' files all start 0020AF30; EFF_Hana- image 0: 64x64 format 3 (IA8) at 0x80. c_q_kage sec19 TPL indices run 0..14 for 15 textures. TPL image count can exceed model textures (c_b_peach: 1 texture, 33 images; a_mario 150 textures) - extra images likely texture-swap/face frames driven by animation."
+  },
+  {
+   "part": "animations",
+   "guess": "Inside the model file, appended after the model body (from offset u32@0 to EOF). sec24 is the clip directory: 64-byte records {char name[60], u32 absolute file offset} e.g. 'KRT_Z_1','KRT_S_1','KRT_T_1' (kage 13 clips, a_mario 59). Each clip starts with u32 clip size (next clip = offset+size), small counts, at +0x20 a count, then 8 u32 offsets relative to the clip start (sub-tables: node TRS keyframes, texture/UV anims, visibility, etc.), then a 6-float bbox at +0x44, then keyframe data (times as floats, e.g. 120.0 frames). Several directory names may share one offset (aliases). No separate animation files on disc.",
+   "sure": "medium",
+   "evidence": "c_q_kage: dir offsets 0x1c538 (=u32@0), 0x1c600 = 0x1c538+0xc8 (clip size at clip+0); 0x1c600+0x8198 = 0x24798 = next dir entry. 656/656 models have data after the body. Inner keyframe layout not worked out."
+  },
+  {
+   "part": "sounds",
+   "guess": "MusyX sound project in files/sound/proj: pmario.proj (project/groups), .pool (macros/keymaps), .sdir (sample directory, 0x20-byte entries: u16 id, offset into .samp, rate e.g. 22050, sample count, ADPCM info offset), .samp (11 MB sample data, DSP ADPCM) and .slib (song library), .stbl/.etbl tables; SFX names/ids in pmario_sound_sfx_txt.db (text: name, PSND_ID_SFX|SFXSE.. id, volume, pan, ...). Music/long sounds as files/sound/stream/*.stm (32 kHz streams). Nothing sound-related in the model files.",
+   "sure": "medium",
+   "evidence": "File names / manifest (pmario.samp 11256080 bytes, *_32k.stm); sdir first entry rate 0x5622=22050; sfx_txt.db is plain text. Locally the .samp and stream files are not imported."
+  },
+  {
+   "part": "header",
+   "guess": "0x000 u32 model-body size (= offset of first animation clip); 0x004 char name[64]; 0x044 char name[64] (copy / source scene name); 0x084 char date[64] (ctime text 'Fri Apr 02 20:23:15 2004\\n'); 0x0c4 u32 (?, 1..9), 0x0c8 u32 and 0x0cc u32 (usually 5,5; also 2,2 / 3,3: version or exporter flags); 0x0d0 6 f32 bounding box (min xyz, max xyz); 0x0e8 25 u32 counts; 0x14c 25 u32 absolute section offsets; data starts at 0x1b0. Section i: 0 shapes(168 B) 1 polygons(8) 2 positions(12) 3 pos-idx(4) 4 normals(12) 5 nrm-idx(4) 6 colours(4) 7 col-idx(4) 8-15 texcoord-idx sets 0-7(4) 16 texcoords(8) 17 UV transforms(24) 18 samplers(8) 19 textures(64) 20 polygon groups/materials(108) 21 node visibility(1 B, padded to 4) 22 node transform floats(4; 24 per node) 23 nodes(88) 24 animation directory(64).",
+   "sure": "high",
+   "evidence": "Holds for all 656 models (first offset always 0x1b0, counts x record sizes = gaps between offsets in c_q_kage, a_mario, MOBJ_Signboard, c_b_peach)."
+  }
+ ]
+}

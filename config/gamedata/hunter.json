@@ -1,0 +1,7252 @@
+{
+ "game": "hunter",
+ "tables": [
+  {
+   "file": "Media/CATACOMB.JAM",
+   "values": 6383,
+   "cheat_values": 183
+  },
+  {
+   "file": "Media/CHURCH.JAM",
+   "values": 5107,
+   "cheat_values": 42
+  },
+  {
+   "file": "Media/GRAVEYRD.JAM",
+   "values": 7929,
+   "cheat_values": 442
+  },
+  {
+   "file": "Media/KERNEL.JAM",
+   "values": 12235,
+   "cheat_values": 901
+  },
+  {
+   "file": "Media/MENU.JAM",
+   "values": 230,
+   "cheat_values": 3
+  }
+ ],
+ "families": {
+  "range": [
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45608",
+    "value": "20.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E456E7",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E457D7",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E458C3",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45A8C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45C59",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45D46",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46146",
+    "value": "20.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46224",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E462EF",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E463D9",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E465A2",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4676C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46857",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46D08",
+    "value": "75.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46DDD",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46EE8",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46FF3",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E473F8",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E474D7",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E475C1",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E476AB",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47874",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47A3E",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47B29",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4804A",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4811B",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E482B7",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48453",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E486CE",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E488BB",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48D2D",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48E3C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48F49",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49056",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49242",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4942F",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49882",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49970",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49B14",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49CB8",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49F39",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A126",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A5AA",
+    "value": "20.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A69B",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A7A9",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A8B7",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4AAA4",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4ACAF",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B163",
+    "value": "30.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B253",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B361",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B46F",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B65C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B849",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BCF8",
+    "value": "40.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BD91",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BE9F",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BFAD",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C19A",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C387",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C881",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C976",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CA86",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CB94",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CFDB",
+    "value": "30.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D0AE",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D1C0",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D2D2",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D7AD",
+    "value": "200.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D899",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4DABC",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4DFB3",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E26F",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E533",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E7ED",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E93C",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EBB8",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EE46",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EFF7",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F2A4",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F533",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F674",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F808",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4FA09",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4FC49",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4FD17",
+    "value": "200.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5009A",
+    "value": "30.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5017B",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E502A2",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E503C9",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E505CF",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5079B",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50886",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50D6C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51026",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E512B4",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5155A",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E516A5",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51987",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51C13",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51DC2",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51F1C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E520AE",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E522AF",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E524EF",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E525DF",
+    "value": "200.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E529C1",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52C7C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52F0A",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E531B0",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E532FD",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E535E0",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5386D",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53A1E",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53B7B",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53D0E",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53EC0",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54100",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E541EF",
+    "value": "200.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5458D",
+    "value": "200.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54667",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54921",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54BAE",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54E54",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54F9F",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55281",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5550D",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E556BE",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5581A",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E559AC",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55B5C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55D9C",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E573C7",
+    "value": "0.92",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mhook"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5747A",
+    "value": "0.92",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mhook"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5890E",
+    "value": "14.5",
+    "key": "MaxRange",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E589F2",
+    "value": "10.5",
+    "key": "MaxRange",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59682",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5975A",
+    "value": "14.5",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59BC4",
+    "value": "4.5",
+    "key": "MaxRange",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59CC4",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5CA0E",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "invis"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6717D",
+    "value": "2.45",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6727C",
+    "value": "4.45",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6769D",
+    "value": "1.65",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67787",
+    "value": "15.65",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67B63",
+    "value": "1.25",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67BE6",
+    "value": "1.25",
+    "key": "MaxRange",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67F1F",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6802F",
+    "value": "4.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68877",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68941",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68D36",
+    "value": "9.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68DFB",
+    "value": "7.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6A683",
+    "value": "3.5",
+    "key": "MaxRange",
+    "section": "",
+    "record": "wwShiel"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6A710",
+    "value": "3.5",
+    "key": "MaxRange",
+    "section": "",
+    "record": "wwShiel"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AB6C",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AC6C",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B3C9",
+    "value": "1.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B496",
+    "value": "2.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B937",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6BA38",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C1CE",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fraver3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C2B5",
+    "value": "20.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fraver3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C637",
+    "value": "3.2",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fraver4"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C737",
+    "value": "9.2",
+    "key": "MaxRange",
+    "section": "",
+    "record": "fraver4"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CAB8",
+    "value": "4.5",
+    "key": "MaxRange",
+    "section": "",
+    "record": "lasom1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CBDB",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "lasom1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CF70",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "lasom1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D0A8",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "lasom1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D7EB",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ghost2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D8DB",
+    "value": "3.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ghost2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DC5F",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DD34",
+    "value": "11.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E11F",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E1F4",
+    "value": "12.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E5E1",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E6B6",
+    "value": "11.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EAA3",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EB78",
+    "value": "11.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EF65",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F03A",
+    "value": "11.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F427",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F4FC",
+    "value": "11.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F8E9",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F9BE",
+    "value": "11.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FDC1",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FE96",
+    "value": "11.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70263",
+    "value": "0.45",
+    "key": "MaxRange",
+    "section": "",
+    "record": "msweep"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70317",
+    "value": "0.7",
+    "key": "MaxRange",
+    "section": "",
+    "record": "msweep"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7068E",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70769",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70ACE",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ghost1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70BA9",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ghost1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E713FC",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E714FC",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E71892",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E719A1",
+    "value": "20.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72547",
+    "value": "4.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72630",
+    "value": "4.5",
+    "key": "MaxRange",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E729EC",
+    "value": "2.6",
+    "key": "MaxRange",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72A6C",
+    "value": "2.6",
+    "key": "MaxRange",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E735A5",
+    "value": "5.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "lasom2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E736A5",
+    "value": "15.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "lasom2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E73F78",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tztent"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E74039",
+    "value": "3.7",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tztent"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79B3F",
+    "value": "2.34",
+    "key": "MaxRange",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79C03",
+    "value": "11.2",
+    "key": "MaxRange",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7A92C",
+    "value": "1.25",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7AA29",
+    "value": "1.25",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F330",
+    "value": "2.45",
+    "key": "MaxRange",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F430",
+    "value": "4.45",
+    "key": "MaxRange",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7FC88",
+    "value": "30.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7FD79",
+    "value": "30.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E81967",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ghost1d"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E81A42",
+    "value": "10.0",
+    "key": "MaxRange",
+    "section": "",
+    "record": "ghost1d"
+   }
+  ],
+  "damage": [
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E455E9",
+    "value": "1.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E455F9",
+    "value": "4.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E456B3",
+    "value": "2.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E456C5",
+    "value": "4.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E457A3",
+    "value": "2.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E457B5",
+    "value": "4.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4588F",
+    "value": "2.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E458A1",
+    "value": "4.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45A58",
+    "value": "2.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45A6A",
+    "value": "4.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45C25",
+    "value": "2.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45C37",
+    "value": "4.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45D12",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45D24",
+    "value": "8.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46127",
+    "value": "3.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46137",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E461F0",
+    "value": "3.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46202",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E462BB",
+    "value": "3.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E462CD",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E463A5",
+    "value": "3.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E463B7",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4656E",
+    "value": "3.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46580",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46738",
+    "value": "3.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4674A",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46823",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46835",
+    "value": "8.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46CE7",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46CF7",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46DA8",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46DBA",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46EB3",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46EC5",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46FBE",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46FD0",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E473D9",
+    "value": "1.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E473E9",
+    "value": "1.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E474A3",
+    "value": "1.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E474B5",
+    "value": "1.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4758D",
+    "value": "1.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4759F",
+    "value": "1.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47677",
+    "value": "1.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47689",
+    "value": "1.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47840",
+    "value": "1.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47852",
+    "value": "1.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47A0A",
+    "value": "1.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47A1C",
+    "value": "1.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47AF5",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47B07",
+    "value": "8.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48029",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4803A",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E480F6",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48109",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48281",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48294",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4841D",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48430",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48698",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E486AB",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48885",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48898",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48D0C",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48D1D",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48E06",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48E19",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48F13",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48F26",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49020",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49033",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4920C",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4921F",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E493F9",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4940C",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49861",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49872",
+    "value": "35.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4993A",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4994D",
+    "value": "35.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49ADE",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49AF1",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49C82",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49C95",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49F03",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49F16",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A0F0",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A103",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A589",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A59A",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A665",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A678",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A773",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A786",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A881",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A894",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4AA6E",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4AA81",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4AC79",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4AC8C",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B142",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B153",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B21D",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B230",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B32B",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B33E",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B439",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B44C",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B626",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B639",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B813",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B826",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BCD7",
+    "value": "40.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BCE8",
+    "value": "50.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BD5B",
+    "value": "40.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BD6E",
+    "value": "50.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BE69",
+    "value": "40.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BE7C",
+    "value": "50.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BF77",
+    "value": "40.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BF8A",
+    "value": "50.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C164",
+    "value": "40.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C177",
+    "value": "50.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C351",
+    "value": "40.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C364",
+    "value": "50.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C860",
+    "value": "35.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C871",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C940",
+    "value": "50.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C953",
+    "value": "60.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CA50",
+    "value": "50.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CA63",
+    "value": "60.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CB5E",
+    "value": "50.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CB71",
+    "value": "60.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CFB8",
+    "value": "100.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CFCA",
+    "value": "125.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D087",
+    "value": "180.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D09B",
+    "value": "225.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D188",
+    "value": "180.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D19C",
+    "value": "225.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D29A",
+    "value": "180.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D2AE",
+    "value": "225.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D78C",
+    "value": "25.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D79D",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D864",
+    "value": "5.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D876",
+    "value": "10.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4DA86",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4DA99",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4DF7F",
+    "value": "5.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4DF91",
+    "value": "9.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E239",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E24C",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E4FD",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E510",
+    "value": "28.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E7B7",
+    "value": "25.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E7CA",
+    "value": "35.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E906",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E919",
+    "value": "28.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EB82",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EB95",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EE10",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EE23",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EFC1",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EFD4",
+    "value": "28.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F26E",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F281",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F4FD",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F510",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F63E",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F651",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F7D2",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F7E5",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F9D3",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F9E6",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4FC13",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4FC26",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50145",
+    "value": "12.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50158",
+    "value": "16.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5026C",
+    "value": "12.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5027F",
+    "value": "16.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50393",
+    "value": "12.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E503A6",
+    "value": "16.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50599",
+    "value": "12.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E505AC",
+    "value": "16.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50765",
+    "value": "12.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50778",
+    "value": "16.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50852",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50864",
+    "value": "8.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50D38",
+    "value": "3.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50D4A",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50FF2",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51004",
+    "value": "9.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5127E",
+    "value": "12.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51291",
+    "value": "18.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51524",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51537",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51670",
+    "value": "9.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51682",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51953",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51965",
+    "value": "9.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51BDF",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51BF1",
+    "value": "9.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51D8E",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51DA0",
+    "value": "9.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51EE8",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51EFA",
+    "value": "9.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5207A",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5208C",
+    "value": "9.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52279",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5228C",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E524B9",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E524CC",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E525BE",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E525CF",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5298D",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5299F",
+    "value": "7.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52C47",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52C59",
+    "value": "11.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52ED4",
+    "value": "16.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52EE7",
+    "value": "22.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5317A",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5318D",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E532C7",
+    "value": "11.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E532DA",
+    "value": "19.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E535AB",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E535BD",
+    "value": "11.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53838",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5384A",
+    "value": "11.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E539E8",
+    "value": "16.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E539FB",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53B46",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53B58",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53CD9",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53CEB",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53E8A",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53E9D",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E540CA",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E540DD",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E541CF",
+    "value": "1.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E541DF",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5456E",
+    "value": "2.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5457E",
+    "value": "4.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54633",
+    "value": "2.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54645",
+    "value": "4.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E548ED",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E548FF",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54B79",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54B8B",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54E1E",
+    "value": "12.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54E31",
+    "value": "16.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54F6A",
+    "value": "6.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54F7C",
+    "value": "10.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5524D",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5525F",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E554D9",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E554EB",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55688",
+    "value": "12.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5569B",
+    "value": "16.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E557E6",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E557F8",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55978",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5598A",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55B26",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55B39",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55D66",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55D79",
+    "value": "14.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E57455",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mhook"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E57468",
+    "value": "18.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mhook"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E588ED",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E588FE",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E589BD",
+    "value": "7.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E589CF",
+    "value": "10.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59662",
+    "value": "5.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59672",
+    "value": "10.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59725",
+    "value": "5.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59737",
+    "value": "10.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59BA3",
+    "value": "35.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59BB4",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59C8E",
+    "value": "35.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59CA1",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5C9ED",
+    "value": "13.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "invis"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5C9FE",
+    "value": "16.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "invis"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6715D",
+    "value": "5.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6716D",
+    "value": "10.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67247",
+    "value": "5.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67259",
+    "value": "10.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6767C",
+    "value": "35.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6768D",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67751",
+    "value": "35.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67764",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67B3E",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67B51",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67BC5",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67BD6",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67EFE",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67F0F",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67FF9",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6800C",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68856",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68867",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6891C",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6892F",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68D15",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68D26",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68DC5",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68DD8",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6A662",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "wwShiel"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6A673",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "wwShiel"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6A6EB",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "wwShiel"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6A6FE",
+    "value": "40.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "wwShiel"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AB4B",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AB5C",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AC36",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AC49",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B3A9",
+    "value": "5.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B3B9",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B461",
+    "value": "5.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B473",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B916",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B927",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6BA02",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6BA15",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C27F",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "fraver3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C292",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "fraver3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C701",
+    "value": "16.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "fraver4"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C714",
+    "value": "22.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "fraver4"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CBA5",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "lasom1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CBB8",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "lasom1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D072",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "lasom1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D085",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "lasom1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D8B6",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "ghost2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D8C9",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "ghost2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DC3F",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DC4F",
+    "value": "10.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DD00",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DD12",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E0FF",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E10F",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E1C0",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E1D2",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E5C1",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E5D1",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E682",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E694",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EA83",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EA93",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EB44",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EB56",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EF45",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EF55",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F006",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F018",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F407",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F417",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F4C8",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F4DA",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F8C9",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F8D9",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F98A",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F99C",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FDA1",
+    "value": "8.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FDB1",
+    "value": "12.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FE62",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FE74",
+    "value": "6.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E702F2",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "msweep"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70305",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "msweep"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7066D",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7067E",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70733",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70746",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70B73",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "ghost1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70B86",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "ghost1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E713DB",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E713EC",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E714C6",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E714D9",
+    "value": "20.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E71871",
+    "value": "20.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E71882",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7196B",
+    "value": "30.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7197E",
+    "value": "45.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72526",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72537",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E725FA",
+    "value": "15.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7260D",
+    "value": "25.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E729B8",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E729CA",
+    "value": "8.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72A4D",
+    "value": "4.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72A5D",
+    "value": "8.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7366F",
+    "value": "25.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "lasom2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E73682",
+    "value": "35.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "lasom2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E74005",
+    "value": "0.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tztent"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E74017",
+    "value": "0.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tztent"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79B1E",
+    "value": "25.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79B2F",
+    "value": "30.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79BCD",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79BE0",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7A907",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7A91A",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7AA08",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7AA19",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F30F",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F320",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F3FA",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F40D",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7FC67",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7FC78",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7FD43",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7FD56",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E81A0C",
+    "value": "10.0",
+    "key": "MinDamage",
+    "section": "",
+    "record": "ghost1d"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E81A1F",
+    "value": "15.0",
+    "key": "MaxDamage",
+    "section": "",
+    "record": "ghost1d"
+   }
+  ],
+  "fire_rate": [
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4561C",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4615A",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46D1C",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4740C",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4805E",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48D41",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E49896",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A5BE",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B177",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C40B",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C895",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4CFEF",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D7C2",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4FD2C",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E500AE",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E525F4",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54204",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E545A2",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E573DB",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mhook"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E58922",
+    "value": "1.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59696",
+    "value": "0.10",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59BD7",
+    "value": "10.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5CA21",
+    "value": "1.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "invis"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67191",
+    "value": "3.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E676B1",
+    "value": "5.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67BFA",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67F32",
+    "value": "1.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6888A",
+    "value": "10.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68D49",
+    "value": "8.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6A696",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "wwShiel"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AB7F",
+    "value": "5.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B3DC",
+    "value": "1.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B94B",
+    "value": "1.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C1E1",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "fraver3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C64A",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "fraver4"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CACB",
+    "value": "1.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "lasom1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CF83",
+    "value": "7.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "lasom1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D7FF",
+    "value": "5.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "ghost2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DC72",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E132",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E5F4",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EAB6",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EF78",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F43A",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F8FC",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FDD4",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70277",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "msweep"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E706A2",
+    "value": "5.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70AE2",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "ghost1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7140F",
+    "value": "1.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E718A5",
+    "value": "1.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7255A",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72A7F",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E735B8",
+    "value": "5.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "lasom2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E73F8C",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "tztent"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79B53",
+    "value": "3.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7AA3D",
+    "value": ".0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F344",
+    "value": "3.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7FC9C",
+    "value": "0.1",
+    "key": "FireInterval",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E8197B",
+    "value": "0.0",
+    "key": "FireInterval",
+    "section": "",
+    "record": "ghost1d"
+   }
+  ],
+  "clip": [
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4562D",
+    "value": "12.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4616B",
+    "value": "6.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46D2D",
+    "value": "10.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4741D",
+    "value": "20.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48070",
+    "value": "8.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48D53",
+    "value": "2.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E498A8",
+    "value": "8.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A5D0",
+    "value": "32.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B189",
+    "value": "30.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C41D",
+    "value": "30.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C8A7",
+    "value": "15000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D001",
+    "value": "1.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D7D4",
+    "value": "20000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E500C0",
+    "value": "8.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52605",
+    "value": "10.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54215",
+    "value": "10.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E545B3",
+    "value": "10.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E58934",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E596A9",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59BEA",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5CA33",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "invis"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E671A3",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E676C3",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67C0B",
+    "value": "10.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67F44",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6889D",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AB91",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B3EE",
+    "value": "100.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B95D",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C1F3",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "fraver3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C65C",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "fraver4"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CADD",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "lasom1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CF95",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "lasom1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D811",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "ghost2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DC84",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E144",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E606",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EAC8",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EF8A",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F44C",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F90E",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FDE6",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E706B4",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70AF4",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "ghost1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E71421",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E718B7",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7256C",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72A90",
+    "value": "10.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E735CA",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "lasom2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7AA4E",
+    "value": "10.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F356",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E8198D",
+    "value": "10000.0",
+    "key": "ReloadCount",
+    "section": "",
+    "record": "ghost1d"
+   }
+  ],
+  "no_ammo": [
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4563E",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4617B",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46D3E",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4742E",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48080",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48D63",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E498B8",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A5E1",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B19A",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C42E",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C8BB",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "flmthro"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D011",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D7E8",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E500D0",
+    "value": "1",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52616",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54226",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E545C4",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E573EA",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mhook"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E58948",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E596BD",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59BFE",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5CA47",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "invis"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E671B7",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E676D7",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67C1C",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67F58",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E688B1",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68D59",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6ABA5",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B400",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B971",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C207",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "fraver3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C670",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "fraver4"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CAF1",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "lasom1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CFA9",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "lasom1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D825",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "ghost2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DC98",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E158",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E61A",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EADC",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EF9E",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F460",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F922",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FDFA",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70286",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "msweep"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E706C8",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70B08",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "ghost1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E71435",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E718CB",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72580",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72AA1",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E735DE",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "lasom2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E73F9B",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "tztent"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79B63",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7AA5F",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F36A",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7FCAC",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E819A1",
+    "value": "0",
+    "key": "NeedsAmmo",
+    "section": "",
+    "record": "ghost1d"
+   }
+  ],
+  "knockback": [
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E45D58",
+    "value": "15.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46093",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "cosbow"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46869",
+    "value": "15.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E46C51",
+    "value": "10.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "hevypst"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47345",
+    "value": "15.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "huntrif1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47B3B",
+    "value": "15.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E47FCC",
+    "value": "8.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "reagle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E48C62",
+    "value": "15.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mossl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E497B4",
+    "value": "15.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "dubl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4A4DD",
+    "value": "15.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "riotsht"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4B09A",
+    "value": "8.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mp5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4BC2E",
+    "value": "10.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "m16"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4C7AF",
+    "value": "10.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "fams"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4D6DD",
+    "value": "20.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "rokt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4DB47",
+    "value": "7.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4DDFA",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "saw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E0A3",
+    "value": "5.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E338",
+    "value": "7.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E5FC",
+    "value": "9.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E879",
+    "value": "15.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4E9B1",
+    "value": "9.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EC4F",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4EEDE",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F0AD",
+    "value": "5.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F33B",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F5CB",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F6EB",
+    "value": "5.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4F87F",
+    "value": "5.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4FABF",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E4FCFF",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "axe"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50898",
+    "value": "15.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50C5D",
+    "value": "15.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rifle"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E50E5C",
+    "value": "4.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E510DA",
+    "value": "6.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51368",
+    "value": "8.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E515E6",
+    "value": "9.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51793",
+    "value": "8.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51A1E",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51CAB",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51E78",
+    "value": "5.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E51F93",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52125",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52365",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E525A5",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "psword"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52AB1",
+    "value": "4.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52D30",
+    "value": "6.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E52FBE",
+    "value": "8.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5323C",
+    "value": "10.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E533EB",
+    "value": "8.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53677",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53905",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53AD4",
+    "value": "5.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53BF2",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53D85",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E53F76",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E541B6",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "katana"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54757",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E549D5",
+    "value": "5.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54C62",
+    "value": "7.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E54EE0",
+    "value": "9.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5508D",
+    "value": "7.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55318",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E555A5",
+    "value": "11.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55774",
+    "value": "5.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55891",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55A23",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55C12",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E55E52",
+    "value": "3.0",
+    "key": "Knockback",
+    "section": "",
+    "record": "rknife"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E57752",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mhook"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E58DA1",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "zshtgun"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E59B19",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mpistol"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E5A082",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "zflame"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67602",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "ratgas"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67A83",
+    "value": "1.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mchspc2"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E67E78",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "cain"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68354",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "tbspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E68C9C",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "wwSpirt"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6915B",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "wwHowl"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AA90",
+    "value": "1.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "wwShiel"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6AF87",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "metspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6B88C",
+    "value": "1.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mskitt1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6BD93",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "metBone"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6C5BD",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "fraver3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CA3E",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "fraver4"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6CEF5",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "lasom1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6D399",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "lasom1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6DBC4",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "ghost2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E086",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mvamp1e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6E546",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mvamp2e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EA08",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mvamp3e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6EECA",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mvamp4e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F38C",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mvamp5e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6F84E",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mvamp6e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E6FD26",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mvamp7e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E701E8",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mvamp8e"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E705F0",
+    "value": "7.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "msweep"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70A46",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "ghost1b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E70E86",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "ghost1c"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E717E6",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "tzspec5"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E71CC8",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "tzspec6"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E728F9",
+    "value": "1.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "mchspc1"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E72D4A",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "toybear"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E73A73",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "lasom2b"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E74311",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "tztent"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E79F44",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "pwolf3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7ACD0",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "tzclaw"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E7F7B9",
+    "value": "0.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "lasporx"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E80020",
+    "value": "1.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "tordev3"
+   },
+   {
+    "file": "Media/KERNEL.JAM",
+    "offset": "E81D34",
+    "value": "5.0",
+    "key": "KnockBack",
+    "section": "",
+    "record": "ghost1d"
+   }
+  ]
+ }
+}

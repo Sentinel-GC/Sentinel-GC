@@ -1,0 +1,60 @@
+{
+ "_about": "",
+ "melee": {
+  "disc_id": "GALE01",
+  "light": {"lights": [{"dir": [0.4464, 0.7151, 0.538], "col": [0.702, 0.702, 0.702]}, {"dir": [-0.1626, -0.9733, 0.1619], "col": [0.149, 0.149, 0.149]}, {"dir": [-0.6186, 0.2478, -0.7456], "col": [0.298, 0.298, 0.298]}], "ambient": [0.3765, 0.3765, 0.3765]},
+  "stand": {
+   "_why": "",
+   "table_file": "TyDataf.dat",
+   "table_start": 32,
+   "row_size": 84,
+   "file_field": [4, 32],
+   "root_field": [36, 48],
+   "codes": [
+    "$Trophy Gallery next",
+    "AR 00479D31 0000000B",
+    "AR 00479D3C 00000001",
+    "$Only one trophy owned (in the gallery only)",
+    "AR 08479D30 0000000B",
+    "AR 0245C394 01240000",
+    "AR 08479D30 0000000B",
+    "AR 02{owned:06X} 0000C001"
+   ],
+   "owned_base": "0x45C394",
+   "owned_step": 2,
+   "trophies": 293,
+   "pad": "900-1300/90+8:START",
+   "field": 1700
+  },
+  "trophies": {"prefer": "Trophy:", "skip_names": ["FigurePanel", "FigureBack"], "_why": ""},
+  "costumes": {"files": "Pl????.dat", "root_suffix": "_Share_joint", "skip_names": ["Trophy:"]},
+  "items": {"file": "ItCo.dat", "root": "itPublicData", "_why": ""},
+  "stages": {"files": "Gr*.dat", "root": "map_head", "_why": ""},
+  "match": {
+   "_why": "",
+   "codes": [
+    "$VS next (only until VS runs)",
+    "AR 10479D30 00000002",
+    "AR 00479D31 00000002",
+    "AR 10479D30 00000002",
+    "AR 00479D3C 00000001"
+   ],
+   "extra_codes": {
+    "endless": ["$Endless match (VS rules = save + 0x1850 = 0x8045BF10, +3 minutes = 0: 'An endless KO fest!')", "AR 0045BF13 00000000"],
+    "all_characters": ["$All characters (gmMainLib_GetUnlockedCharactersBitmaskPtr = save + 0x1868, u16)", "AR 0245BF28 0000FFFF"]
+   },
+   "dolphin_ar": ["10479D30 00000002", "00479D31 00000002", "10479D30 00000002", "00479D3C 00000001"],
+   "pads": {
+    "P1": "900-1300/90+8:START,1450:SU,1484:SR,1493:,1520:A,1530:,1620:START,1630:,1700:SU,1737:SL,1741:SD,1747:,1775:A,1785:",
+    "P2": "1450:SU,1484:SL,1491:,1540:A,1550:",
+    "P3": "1450:SU,1480:,1560:A,1570:",
+    "P4": "1450:SU,1480:,1580:A,1590:"
+   },
+   "fighters": {"P1": ["Pikachu", "PlPk.dat"], "P2": ["Mario", "PlMr.dat"], "P3": ["Peach", "PlPe.dat"], "P4": ["Donkey Kong", "PlDk.dat"]},
+   "stage": "Hyrule Temple",
+   "press": {"field": 2460, "button": "B", "hold": 8, "move": "SpecialN", "_why": ""},
+   "sound_fields": [2460, 2564],
+   "music_fields": [1950, 2450]
+  }
+ }
+}

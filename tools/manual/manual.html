@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel GC manual</title>
+
+
+
+
+
+
+<style>
+:root { --bg: #14161d; --panel: #1c1f29; --line: #2c3040; --text: #e8e9ee; --muted: #a3a8b8; --accent: #6b8cff; --key: #2a2f3f; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f6f6f8; --panel: #ffffff; --line: #dcdde3; --text: #1c1e25; --muted: #5a5f6e; --accent: #3557d6; --key: #eceef3; } }
+:root[data-theme="light"] { --bg: #f6f6f8; --panel: #ffffff; --line: #dcdde3; --text: #1c1e25; --muted: #5a5f6e; --accent: #3557d6; --key: #eceef3; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: 28px 16px 28px 20px; border-right: 1px solid var(--line); font-size: 14px; }
+nav.toc b { display: block; font-size: 13px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+nav.toc a { display: block; padding: 4px 8px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--panel); }
+main { padding: 28px 40px 80px; min-width: 0; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+.lead { color: var(--muted); margin: 0 0 28px; max-width: 70ch; }
+section { padding-top: 12px; margin-bottom: 36px; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; }
+h2 { font-size: 22px; margin: 18px 0 8px; }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 3px 0; }
+kbd { display: inline-block; min-width: 1.6em; padding: 0 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--key); font: 600 13px/1.6 "Segoe UI", system-ui, sans-serif; text-align: center; }
+figure { margin: 14px 0 18px; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.note { border-left: 3px solid var(--accent); background: var(--panel); padding: 10px 14px; border-radius: 0 8px 8px 0; max-width: 72ch; }
+table { border-collapse: collapse; margin: 10px 0 18px; max-width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); }
+th { font-size: 14px; color: var(--muted); font-weight: 600; }
+.settings h3 { margin-top: 26px; }
+.settings dl { margin: 0; }
+.settings dt { font-weight: 600; margin-top: 12px; }
+.settings dd { margin: 2px 0 0; color: var(--muted); max-width: 72ch; }
+a { color: var(--accent); }
+@media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 16px; }
+  main { padding: 20px 16px 60px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Chapters">
+  <b>Chapters</b>
+  <a href="#start">Getting started</a>
+  <a href="#install">Installing and updating</a>
+  <a href="#library">The Library</a>
+  <a href="#game">A game's panel</a>
+  <a href="#play">Playing</a>
+  <a href="#menu">The in-game menu</a>
+  <a href="#saves">Saves</a>
+  <a href="#replays">Replays, clips and pictures</a>
+  <a href="#theatre">The Theatre</a>
+  <a href="#music">Music</a>
+  <a href="#textures">Textures and HD packs</a>
+  <a href="#models">The model viewer</a>
+  <a href="#music">Music, songs and movies</a>
+  <a href="#controls">Controls</a>
+  <a href="#audio">Audio</a>
+  <a href="#settings">Settings</a>
+  <a href="#themes">Themes</a>
+  <a href="#doctor">Doctor and help</a>
+  <a href="#knowledge">Knowledge</a>
+  <a href="#allsettings">Every setting</a>
+</nav>
+<main>
+<h1>Sentinel GC manual</h1>
+<p class="lead">Sentinel GC turns your own GameCube discs into PC games. This guide explains everything you can do with it, page by page, in plain words.</p>
+
+<section id="start">
+<h2>Getting started</h2>
+<p>Sentinel works with copies of discs you own: disc images in the <b>.iso</b> or <b>.gcm</b> format, made from your own discs. It does not come with any games, and it cannot read a GameCube disc in a PC drive.</p>
+<p><b>Which games work:</b> the <b>Tables</b> view of the Library (see <a href="#library">The Library</a>) rates every game Sentinel knows - Great, Playable, Starts, Has problems or Not tested - with its known problems. A disc Sentinel has not met before is still tried; if it cannot be built, its card says so and <a href="#doctor">Doctor and help</a> explains how to report it.</p>
+<ol>
+  <li><b>Install Sentinel</b> with SentinelSetup.exe (see <a href="#install">Installing and updating</a>).</li>
+  <li><b>Tell Sentinel where your games are.</b> On the <a href="#settings">Settings</a> page, under <b>Games folder</b>, pick the folder that holds your disc images. Folders inside it are read too. (This is where your disc images <i>are</i>. When a game is built, Sentinel copies the files it needs from the image into its own <b>Library folder</b> - that copy is what "imported disc" means below. You only need more Library folders to keep games on another drive.)</li>
+  <li><b>Pick a game in the Library</b> and press <b>Play</b>. The first time, Sentinel reads the disc and builds the PC version of the game; this takes a few minutes per game (longer for big games or a slow PC), and only happens once. Its progress shows in the <b>Activity</b> bar at the bottom of the window. After that the game starts straight away. If the build fails, the game's card says what went wrong; see <a href="#doctor">Doctor and help</a>.</li>
+</ol>
+<figure><img src="pics/library.jpg" alt="The Library: game covers in rows, the side menu on the left"><figcaption>The Library, where every game in your games folder appears.</figcaption></figure>
+<div class="note"><b>If something goes wrong</b>
+<ul>
+  <li><b>A game is not in the Library:</b> check the <b>Games folder</b> on the Settings page, and that the file is an .iso or .gcm disc image.</li>
+  <li><b>A game will not build or start:</b> open the <b>Doctor</b> page; then follow <a href="#doctor">Doctor and help</a>.</li>
+  <li><b>No sound:</b> the <b>Speaker test</b> on the <a href="#audio">Audio</a> page plays a sound from each speaker.</li>
+  <li><b>A game stutters the first time it shows something new:</b> <b>Prepare shaders for all games</b> on the <a href="#settings">Settings</a> page.</li>
+  <li><b>The controller does nothing:</b> plug it in before starting the game, and check which controller is which player on the <a href="#controls">Controls</a> page.</li>
+</ul></div>
+<p class="note">Sentinel builds every game on your own PC. When Sentinel itself is updated, your games are brought up to date the next time you play them, and your saves stay as they are.</p>
+</section>
+
+<section id="install">
+<h2>Installing and updating</h2>
+<p>Run <b>SentinelSetup.exe</b>. It suggests a folder (or the folder of the copy you already have), and puts in everything Sentinel needs: the program, a private copy of Python, and the compiler it builds games with. The first install downloads Python and the compiler (about 150 MB) and takes a few minutes. When it is done, press <b>Open Sentinel GC</b>.</p>
+<ul>
+  <li><b>Updating:</b> run a newer SentinelSetup.exe on the same folder and press <b>Update</b>. Your games, imported discs, saves and settings stay as they are. (Some updates come as a file called <b>engine.zip</b> instead: put it in the Sentinel folder - the folder you installed into - and it is unpacked by itself the next time you open Sentinel.)</li>
+  <li><b>A separate copy (side by side):</b> tick <b>Separate copy</b> in the setup window to install a second Sentinel in another folder, for example to try a test version without touching your main one. It gets its own Start menu entry and its own entry in Windows' installed apps list, named after its folder, such as "Sentinel GC (copy 2)". Each copy keeps its own games, saves and settings in its own folder, so the two never mix. Updating a separate copy keeps it separate.</li>
+  <li><b>Uninstalling:</b> use Windows' installed apps list (Settings &gt; Apps). It removes the program but keeps your games, imported discs, saves and pictures, unless you tick the box to delete those too. Uninstalling a separate copy only removes that copy.</li>
+</ul>
+</section>
+
+<section id="library">
+<h2>The Library</h2>
+<p>The Library shows a cover for each game in your games folder. Point at a cover to see it turn and hear its menu music; click it to open the game's panel on the right.</p>
+<p>The buttons at the top switch between four views: <b>Home</b> (rows such as <b>Continue playing</b> and the games grouped by kind), <b>Grid</b> (every cover), <b>List</b> (names and details in a list) and <b>Tables</b> (how well each game works, its known problems, and what Sentinel finds on each disc). The <b>Activity</b> bar at the bottom shows what Sentinel is doing in the background, such as building a game.</p>
+<ul>
+  <li><b>Search:</b> press <kbd>Ctrl</kbd> + <kbd>F</kbd> and type part of a game's name. The search also finds settings by name.</li>
+  <li><b>Favourite</b> on a game's panel marks the games you come back to most.</li>
+  <li><b>Add to desktop</b> on a game's panel puts a shortcut that starts that game straight away.</li>
+  <li><b>The side menu</b> on the left leads to every page. It can stay open, fold to icons, or hide until you move the mouse to the left edge (<a href="#settings">Settings</a>).</li>
+  <li><b>Manual</b> in the side menu opens this guide.</li>
+  <li><b>The music player</b> at the bottom of the side menu shows the menu music that is playing: pause, skip, volume, and the song list that slides out to the right.</li>
+</ul>
+<p>A keyboard or a controller works everywhere in the Library: the arrows or the stick move between covers, Enter or A opens a game.</p>
+</section>
+
+<section id="game">
+<h2>A game's panel</h2>
+<p>Clicking a cover opens the game's panel: its cover and disc, how long you have played, the <b>Play</b> button, and four tabs.</p>
+<figure><img src="pics/gamepanel.jpg" alt="A game's panel: cover, Play button, Found on the disc, the four tabs"><figcaption>A game's panel. "Found on the disc" lists what Sentinel can show you from this game.</figcaption></figure>
+<ul>
+  <li><b>Play</b> starts the game. <b>Update ready</b> under it means a newer Sentinel can bring this game up to date; it happens by itself when you press Play.</li>
+  <li><b>Play with recommended settings</b> uses the settings that suit this game best, with the reason shown. Change a setting yourself and this switches off for that game.</li>
+  <li><b>Found on the disc</b> lists what Sentinel found inside the game: textures, songs, movies, 3D models, moves, sound effects and more. Click one to open it (see <a href="#textures">Textures</a>, <a href="#models">the model viewer</a> and <a href="#music">Music, songs and movies</a>).</li>
+  <li><b>Settings</b> tab: the settings for this game only, in five small tabs - <b>Look</b> (the game's resolution: Automatic, 1x to 4x; widescreen; HD textures), <b>How it plays</b> (recommended settings, surround, clearer sound, menu music), <b>Disc &amp; files</b> (where it is stored, moving it, a desktop shortcut), <b>For the developer</b> (test sessions) and <b>Advanced</b> (update, speed test, prepare shaders, every engine setting). A setting changed here applies to this game; the <a href="#settings">Settings</a> page sets the defaults for all games.</li>
+  <li><b>Saves</b> tab: this game's memory card saves and save states (see <a href="#saves">Saves</a>).</li>
+  <li><b>For the developer</b> tab: recordings and reports that help fix a problem with this game. reports help the developer fix problems; see <a href="#doctor">Doctor and help</a> for what a report holds and where it goes.</li>
+  <li><b>Home</b> tab (first when a game opens): the game's box turning slowly - <b>Front cover</b> and <b>Back cover</b> beside it spin it round to that side at full size (click outside to put it back). Under it <b>Play</b> starts the game fresh (it loads your memory card saves itself), <b>Continue</b> starts from your newest save state, and the small yellow <b>Test for the developer</b> switch turns Play into Test (everything goes yellow; the session is recorded for the developer). Then your newest save states on a film strip, your latest memory and favourite model side by side, and the jukebox. <b>Back to library</b> at the top closes the game's page.</li>
+  <li><b>Details</b> tab: the game's description, artwork, your pictures and the jukebox.</li>
+</ul>
+</section>
+
+<section id="play">
+<h2>Playing</h2>
+<p>An Xbox-style controller works like a GameCube pad, with the buttons matched by where they sit rather than by their letters: the big bottom button (A) is GameCube A, the left one (X) is GameCube B, the right one (B) is GameCube X, and Y is Y; Start is Start, RB is Z, the triggers are L and R, the left stick is the main stick and the right stick is the C-stick. Up to four controllers can play at once. The keyboard works too:</p>
+<table>
+  <tr><th>GameCube</th><th>Keyboard (default)</th></tr>
+  <tr><td>Main stick</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+  <tr><td>C-stick</td><td>arrow keys</td></tr>
+  <tr><td>A / B / X / Y</td><td><kbd>Space</kbd> / <kbd>Left Shift</kbd> / <kbd>R</kbd> / <kbd>F</kbd></td></tr>
+  <tr><td>Z, L, R</td><td><kbd>Q</kbd>, <kbd>Left Ctrl</kbd>, <kbd>E</kbd></td></tr>
+  <tr><td>Start</td><td><kbd>Enter</kbd></td></tr>
+  <tr><td>D-pad</td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> (up, down, left, right)</td></tr>
+</table>
+<p>Change any of these on the <a href="#controls">Controls</a> page. While a game runs, these keys do Sentinel's own jobs:</p>
+<table>
+  <tr><th>Key</th><th>What it does</th></tr>
+  <tr><td><kbd>Esc</kbd> or <kbd>F1</kbd> (or hold Start 4 seconds)</td><td>Opens the in-game menu</td></tr>
+  <tr><td><kbd>F5</kbd> / <kbd>F7</kbd></td><td>Save state / load state in the chosen slot</td></tr>
+  <tr><td><kbd>F6</kbd> / <kbd>Shift</kbd> + <kbd>F6</kbd></td><td>Next / previous save state slot</td></tr>
+  <tr><td><kbd>F4</kbd></td><td>Saves the last few minutes as a clip</td></tr>
+  <tr><td><kbd>F12</kbd></td><td>Takes a picture at full size</td></tr>
+  <tr><td><kbd>F11</kbd></td><td>Full screen on and off</td></tr>
+  <tr><td><kbd>F8</kbd> / <kbd>F9</kbd> / <kbd>F10</kbd></td><td>Marks for the developer: something looks wrong / sounds wrong / this texture needs fixing. On a controller: hold <kbd>L</kbd>, press D-pad up, then <kbd>Z</kbd> (or press Back) = "what happened here?"</td></tr>
+  <tr><td>Hold L, R and Z, press Start</td><td>Rewind: go back 1 to 5 minutes (Rewind is on unless you turn it off under <b>Save states</b> on the Settings page)</td></tr>
+</table>
+</section>
+
+<section id="menu">
+<h2>The in-game menu</h2>
+<p>Press <kbd>Esc</kbd> (or <kbd>F1</kbd>, or hold Start for 4 seconds) while playing. The game pauses and the menu opens with these tabs:</p>
+<ul>
+  <li><b>Game:</b> back to the game, jump back in to a moment of an instant replay, save a clip, rewind, quit.</li>
+  <li><b>Sound:</b> volumes and the sound options for this game.</li>
+  <li><b>Picture:</b> brightness, colour and sharpness while you watch the game beside the menu. Hold Y on the controller to see the game's own picture for comparison.</li>
+  <li><b>Saves:</b> save and load states, with a small picture of each slot.</li>
+  <li><b>Cheats:</b> codes for this game, switched on and off here. Codes you imported yourself show their author.</li>
+  <li><b>Controls:</b> every button of this game - the keyboard and the controllers - changed right there.</li>
+  <li><b>Sound:</b> this game's volume and every sound setting just for this game.</li>
+  <li><b>Memories:</b> your pictures, instant replays, clips and the disc's movies, each on its own tab (Snapshots, Instant replays, Clips, Movies).</li>
+  <li><b>Guide:</b> walkthroughs - search links, your own links, and copies of guide pages you saved to read in Sentinel.</li>
+  <li><b>Music:</b> your songs from the Music page, while you play. <b>Play my music</b> turns the game's own music off and plays yours instead; pick All songs, one of your playlists or a game's album on the right, then a song. <b>Match loudness</b> makes your song quieter where the game's music would go quiet. Your songs keep playing after the menu closes.</li>
+</ul>
+</section>
+
+<section id="saves">
+<h2>Saves</h2>
+<p>A game's own saves go on its memory card, exactly as on a GameCube. Sentinel adds three more ways to keep your place, and none of them touches the memory card:</p>
+<ul>
+  <li><b>Save states</b> keep the exact moment, anywhere in the game. There are 10 slots; <kbd>F5</kbd> saves into the chosen slot and <kbd>F7</kbd> loads it. A slot can be locked so it is never saved over.</li>
+  <li><b>Autosave</b> keeps two slots of its own, one every few minutes and one less often, so there is always a recent place and an older one.</li>
+  <li><b>Rewind</b> keeps a point every minute for the last 5 minutes.</li>
+</ul>
+<p>A game's <b>Saves</b> tab (in its Details) has a big <b>Play</b> button and four small tabs:</p>
+<ul>
+  <li><b>Save states</b>: your newest state shown big, with <b>Play from here</b> under it and one line of actions (Lock, Keep a copy, Export, Delete). Below it a film strip holds every state, oldest on the left: slots with their number, auto saves, the quick save and kept states, each with a lock. Click a frame to show it big; the mouse wheel or the arrow keys move along the strip. The filters show only Slots (with the free ones), Auto, Quick or Kept.</li>
+  <li><b>Memory card</b>: the game's own saves and the room left. <b>Import a save</b> opens the drop folder: put a .gci file there and it shows here with Import. Each save's <b>&#8943;</b> has Export, Copy to Dolphin and Delete.</li>
+  <li><b>Dolphin</b>: <b>Bring it in</b> takes Dolphin's save of this game, <b>Send it</b> gives Dolphin yours. Whatever is replaced is backed up first.</li>
+  <li><b>Backups</b>: taken by themselves before you play and before every change, listed by when and why, each with Restore.</li>
+</ul>
+<p>The small arrow on Play holds the other ways to start: <b>Play from memory card</b> (the game starts normally and you load your save in its own menu). The yellow <b>Test for the developer</b> switch under Play turns Play into <b>Test from here</b> (and the arrow's words into Test) - the session is recorded for the developer. While the Saves tab is open, the banner's own Play is hidden, so there is one Play.</p>
+<figure><img src="pics/saves.jpg" alt="Memory card saves and save state slots with pictures"><figcaption>A game's saves.</figcaption></figure>
+</section>
+
+<section id="replays">
+<h2>Replays, clips and pictures</h2>
+<ul>
+  <li><b>Instant replay:</b> with <b>Dash cam</b> turned on (Settings page), Sentinel keeps your last minutes of play after every session, each one a place to jump back in to. A game's <b>Memories</b> tab, <b>Instant replays</b>: <b>Watch</b>, <b>Jump back in</b>, <b>Edit length</b> and <b>Make a highlight reel</b>. Press <kbd>F4</kbd> (or <b>Save a clip</b> in the in-game menu) to keep them as a clip (the <b>Clips</b> tab).</li>
+  <li><b>Pictures:</b> <kbd>F12</kbd> takes a picture at full size. Your pictures appear on the game's Details tab and can be the game's banner.</li>
+  <li><b>Clips</b> are made into small videos after the game closes. If you choose to make them later (so they do not slow your PC down straight after playing), <b>Make waiting clips</b> on the Settings page makes the ones still to do.</li>
+</ul>
+</section>
+
+<section id="theatre">
+<h2>The Theatre</h2>
+<p>The <b>Theatre</b> (in the side menu) plays your instant replays, clips and pictures from every game on one big screen. Choose what to show (everything, replays, clips or the disc's own movies) and which game. The controls fade away while you watch and come back when you move the mouse or press a key.</p>
+</section>
+
+<section id="music">
+<h2>Music</h2>
+<p><b>Music</b> (in the side menu, under the Theatre) is a music player for every song Sentinel has read off your discs. Each game is an album, with its box art as the cover, and every song of every game is in one list.</p>
+<ul>
+  <li><b>Play:</b> click a song. The songs after it play next, from any game. The song keeps playing when you open another page, and the small player in the corner shows it.</li>
+  <li><b>Find a song:</b> type in <b>Search music</b>, click a column (Name, Time, Game, Plays, Rating) to sort by it, or click an album to see only that game's songs.</li>
+  <li><b>Playlists:</b> <b>+ New playlist</b> makes one; the <b>+</b> beside a song adds it to a playlist; <b>Remove</b> takes it out again. <b>Never played</b> and <b>4 stars and up</b> fill themselves.</li>
+  <li><b>Rate and rename:</b> click the stars to rate a song. Songs on a disc often have names like "demo35": <b>Rename</b> gives one a proper name.</li>
+  <li><b>Shuffle and repeat:</b> the two buttons beside the display. <b>Next</b> beside a song puts it straight after the one playing.</li>
+  <li><b>Game Library / Your Library:</b> the two buttons at the top left choose which songs the page shows - the songs read off your games, or the songs you imported yourself - so the two are not mixed. Your playlists can hold songs of both.</li>
+  <li><b>Your own music:</b> <b>Import music</b> (top right), <b>+ Add songs</b> or <b>+ Add a folder</b> (under Sources) copies MP3, OGG, FLAC, M4A, AAC or WAV files into the Music folder next to your games. A folder becomes an album of its name. Right-click one of your songs and choose <b>Remove from your music</b> to delete Sentinel's copy. <b>+ Bring in game music</b> (under Sources, while a game has none yet) reads the songs of those games.</li>
+  <li><b>Albums and going back:</b> <b>Albums (games)</b> shows every album as a grid; click one for its songs. <b>Back</b> (beside the display) returns to where you were.</li>
+  <li><b>Export:</b> right-click a song for <b>Export song</b> or <b>Export album</b>, or right-click an album's cover. The songs go into the <b>Music exports</b> folder next to your games (your own files as they are, songs from a disc as WAV).</li>
+  <li><b>In the game:</b> the in-game menu's <b>Music</b> tab has the same songs and playlists, so you can play your own music instead of the game's (WAV, MP3, FLAC, OGG and AAC / M4A songs - read by Sentinel itself, no copies). <b>Remember for</b> the game starts it the same way next time.</li>
+  <li><b>Change the song without the menu:</b> hold <kbd>L</kbd> + <kbd>R</kbd> + <kbd>Z</kbd> and press the D-pad: right / left = next / previous song, up / down = next / previous playlist or album.</li>
+  <li><b>Import music:</b> brings in the songs of the games you have built but whose music is not in yet (for example if you chose Later when Sentinel asked after a build). Sentinel runs each game hidden for a few minutes to find its songs.</li>
+</ul>
+</section>
+
+<section id="textures">
+<h2>Textures and HD packs</h2>
+<p>Textures are the pictures painted onto a game's 3D world: walls, grass, faces, signs. Sentinel can draw sharper versions of them while you play.</p>
+<ul>
+  <li><b>HD texture packs</b> made for the Dolphin emulator work in Sentinel. Put a pack in the <b>Dolphin HD Textures drop here</b> folder (inside the folder you installed Sentinel into) and pick <b>Pack</b> in the <b>Use</b> list of that game's HD textures.</li>
+  <li><b>AI textures:</b> <b>Make HD textures (AI)</b> enlarges a game's textures on your PC. Choose <b>Pack + AI</b> to use a pack where it has a texture and the AI for the rest.</li>
+  <li><b>The texture gallery</b> (click <b>textures</b> under Found on the disc) shows every texture on the disc. For any texture: <b>Original</b>, the pack's or the AI's version, <b>Compare</b> (drag the line between two versions), <b>Retry</b> with the AI, <b>Use this one</b>, <b>Export</b> to edit it in your own paint program, and <b>Import</b> to put your edited picture back. <b>See on model</b> shows where a texture is used on a 3D model.</li>
+  <li><kbd>F10</kbd> while playing marks the texture on screen that you want improved.</li>
+</ul>
+</section>
+
+<section id="models">
+<h2 id="studio">The Studio</h2>
+<p><b>Studio</b> in the left menu (or the <b>Studio</b> tab of a game's Details) opens a game's 3D models, textures, moves and sounds, read from your own disc: characters, cars, items, whole tracks and levels. It fills the window, like the Theatre; <b>Exit</b> brings you back.</p>
+<ul>
+  <li>Drag to turn the model, scroll to zoom. The <b>View</b>, <b>Show</b> and <b>Textures</b> buttons change what is drawn: edges, textures, the original pictures or HD ones.</li>
+  <li><b>Full screen</b> fills the window with the model and hides everything else.</li>
+  <li><b>Split view</b> shows the model with its textures beside it, with zoom and camera angles. <b>Compare</b> shows two versions side by side.</li>
+  <li><b>Street view</b> (on whole tracks and levels) puts you on the ground: the up and down arrows (or <kbd>W</kbd> and <kbd>S</kbd>) walk forward and back, left and right turn.</li>
+  <li><b>Textures on this model</b> lists every texture the model uses, so you can open and change them in the gallery.</li>
+  <li>Some games let you switch between a model's colours or versions, such as the colours of a car.</li>
+</ul>
+</section>
+
+<section id="music">
+<h2>Music, songs and movies</h2>
+<ul>
+  <li><b>Menu music:</b> the Library plays music from your games. Pointing at a cover plays that game's music; the player in the side menu shows what is playing.</li>
+  <li><b>The jukebox</b> (a game's Details tab, or <b>songs</b> under Found on the disc) plays every song found on the disc. You can pick the song that starts the menu music for that game.</li>
+  <li><b>Movies:</b> <b>movies</b> under Found on the disc lists the game's movies (intros, cut scenes) and plays the ones Sentinel can read, including ones you never reached in the game.</li>
+</ul>
+</section>
+
+<section id="controls">
+<h2>Controls</h2>
+<p>A game's <b>Controls</b> tab (in its Details) sets its buttons for each controller and for the keyboard: pick a GameCube button, then press the key or controller button you want for it. It also sets the controller shortcuts (such as the marks for the developer on the Back button) and which controller is which player. The buttons every game starts with are on the Settings page (<b>Buttons for all games</b>).</p>
+</section>
+
+<section id="audio">
+<h2>Sound</h2>
+<p>The Settings page has the sound for all games (<b>Sound for all games</b>): volume, <b>Surround</b> sound, <b>Clearer sound</b>, sound profiles, and a <b>Speaker test</b> that plays a sound from each speaker so you can check they are connected the right way. A game's <b>Sound</b> tab (in its Details) changes any of these for that game.</p>
+</section>
+
+<section id="settings">
+<h2>Settings</h2>
+<p>The <b>Settings</b> page holds the settings for all games and for Sentinel itself:</p>
+<ul>
+  <li><b>Games folder</b>: where your disc images are. <b>Library folders</b>: where Sentinel keeps the games it has built - add one only to keep games on another drive.</li>
+  <li><b>Engine settings for all games</b>: picture, speed, sound, recording and saves. Each one explains itself when you point at it, and all of them are listed under <a href="#allsettings">Every setting</a> below.</li>
+  <li><b>Update all games</b>: brings every built game up to date with this Sentinel at once, instead of when you next play each one.</li>
+  <li><b>Prepare shaders for all games</b>: prepares the graphics effects (shaders) in advance, so games do not stutter the first time they show something new.</li>
+  <li><b>Speed test all games (overnight)</b>: plays each game for a while and records how fast it runs on your PC.</li>
+  <li><b>Make waiting clips</b>: finishes clips that are still waiting to be made.</li>
+  <li>How the side menu shows: open, folded to icons, or hidden until you point at the left edge.</li>
+</ul>
+</section>
+
+<section id="themes">
+<h2>Themes</h2>
+<p>The <b>Themes</b> page changes how Sentinel looks: colours, the glow, the moving background, spinning covers, the title animation, and what the home page shows (such as your recent games and snapshots). Each page can have its own glow level.</p>
+</section>
+
+<section id="doctor">
+<h2>Doctor and help</h2>
+<p>The <b>Doctor</b> page checks that Sentinel is set up properly, shows the logs and has the <b>Fix-it tools</b> (repairs for common set-up problems, each with a note on what it does).</p>
+<p><b>About reports:</b> reports help the developer fix problems. <b>Send to the developer</b> packs your newest recording of a game, its pictures and logs, and the game files it used into the <b>support\outbox</b> folder inside your Sentinel folder; <b>Report for the developer</b> (below) packs the logs and game information into the <b>reports</b> folder. Nothing is sent over the internet by itself: if you work with the developer on Sentinel, tell the developer the file is there; otherwise the file stays on your PC for whoever helps you.</p>
+<p><b>When a game misbehaves:</b></p>
+<ol>
+  <li>Open the game's <b>For the developer</b> tab and press <b>Test session for the developer</b>. The game starts and everything is recorded.</li>
+  <li>While playing, press <kbd>F8</kbd> (on a controller: hold <kbd>L</kbd>, press D-pad up, then <kbd>Z</kbd>) the moment something looks wrong, <kbd>F9</kbd> when something sounds wrong, or <kbd>F10</kbd> on a texture that needs fixing.</li>
+  <li>Quit the game, then press <b>Send to the developer</b> on the same tab, with a few words about what went wrong.</li>
+</ol>
+<p><b>When the problem is not about one game</b> (adding games, building them, or the Sentinel window itself): <b>Report for the developer</b> on the Doctor page packs the logs and game information into one file in the reports folder.</p>
+</section>
+
+<section id="knowledge">
+<h2>Knowledge</h2>
+<p>The <b>Knowledge</b> page holds the notes that come with Sentinel: how it works and what has been fixed. You do not need it to play; it is there if you are curious.</p>
+</section>
+
+<section id="allsettings" class="settings">
+<h2>Every setting</h2>
+<p>Every setting, grouped as on the Settings page, with the explanation Sentinel shows when you point at it. (The list is added when you open this manual from Sentinel's <b>Manual</b> button. Opened as a file on its own, point at any setting in Sentinel to read the same explanation.)</p>
+
+</section>
+</main>
+</div>
+</body>
+</html>

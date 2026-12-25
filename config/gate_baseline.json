@@ -1,0 +1,40 @@
+{
+ "_why": "",
+ "baseline": [
+  "automodellista",
+  "legendofzeldatwi",
+  "mariokartdoubled",
+  "marioparty4",
+  "metroidprime",
+  "nf_sentinel",
+  "sonicriders",
+  "soulcalibur2",
+  "starfoxassault",
+  "starwars",
+  "supermonkeyball"
+ ],
+ "genres": {
+  "nf_sentinel": "shooter",
+  "legendofzeldatwi": "adventure",
+  "mariokartdoubled": "racing",
+  "supermonkeyball": "puzzle",
+  "metroidprime": "fps-adventure",
+  "melee": "fighting",
+  "hp2": "racing",
+  "soulcalibur2": "fighting",
+  "starwars": "flight",
+  "starfoxassault": "flight",
+  "marioparty4": "party",
+  "celdamage": "racing",
+  "thps3": "sports",
+  "hunter": "action",
+  "namcomuseum": "arcade",
+  "legendofzelda": "adventure",
+  "zeldaocarinamult": "adventure",
+  "megamanxcollecti": "platformer",
+  "automodellista": "racing",
+  "sonicmegacollect": "platformer",
+  "sonicriders": "racing"
+ },
+ "full_sweep_days": 7
+}

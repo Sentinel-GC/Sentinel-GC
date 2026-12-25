@@ -1,0 +1,416 @@
+[
+ {
+  "unit": "bp",
+  "reg": "0x00",
+  "bits": "0x13",
+  "status": "accepted",
+  "note": "genmode texgen/colour-channel counts: the renderer takes them from XF 0x103F/0x1009 (same values)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x01",
+  "status": "accepted",
+  "note": "BP 0x01-0x04 anti-aliasing sample pattern: no multisampling emulated"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x02",
+  "status": "accepted",
+  "note": "AA sample pattern (see 0x01)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x03",
+  "status": "accepted",
+  "note": "AA sample pattern (see 0x01)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x04",
+  "status": "accepted",
+  "note": "AA sample pattern (see 0x01)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x0f",
+  "status": "accepted",
+  "note": "indirect texture mask (IND_IMASK): no indirect stage seen enabled"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x22",
+  "status": "accepted",
+  "note": "line/point width: the game draws no lines/points (hwcov prim; unimpl() reports if it ever does)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x43",
+  "bits": "0x40",
+  "status": "todo",
+  "note": "PE control bit 6 ZCompLoc (Z test BEFORE texturing): alpha-tested pixels must still test/write Z when set; renderer always tests late. Fences/foliage may differ"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x44",
+  "status": "accepted",
+  "note": "interlace field mask: progressive output"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x46",
+  "status": "accepted",
+  "note": "PE refresh/bus clock setup (2 writes at boot)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x4e",
+  "bits": "0x100",
+  "status": "accepted",
+  "note": "XFB copy vertical scale: only 0x100 (1.0) seen; REVIEW if another value appears"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x53",
+  "status": "accepted",
+  "note": "copy filter coefficients (vertical deflicker blur on copies): minor softening only"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x54",
+  "status": "accepted",
+  "note": "copy filter coefficients (see 0x53)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x55",
+  "status": "accepted",
+  "note": "bounding box clear (2 writes): no bbox readback used"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x56",
+  "status": "accepted",
+  "note": "bounding box clear (see 0x55)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x58",
+  "status": "accepted",
+  "note": "BP 0x58 misc/perf (2 writes at init)"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x66",
+  "status": "accepted",
+  "note": "texture cache invalidate: our cache is keyed by a fingerprint of the RAM data, so invalidation is automatic"
+ },
+ {
+  "unit": "bp",
+  "reg": "0x69",
+  "status": "accepted",
+  "note": "field mode (interlace): progressive output"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xac",
+  "status": "accepted",
+  "note": "TMEM layout for texture maps 4-7 (SETIMAGE1/2): textures are decoded from RAM, TMEM placement irrelevant"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xad",
+  "status": "accepted",
+  "note": "TMEM layout for texture maps 4-7 (SETIMAGE1/2): textures are decoded from RAM, TMEM placement irrelevant"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xae",
+  "status": "accepted",
+  "note": "TMEM layout for texture maps 4-7 (SETIMAGE1/2): textures are decoded from RAM, TMEM placement irrelevant"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xaf",
+  "status": "accepted",
+  "note": "TMEM layout for texture maps 4-7 (SETIMAGE1/2): textures are decoded from RAM, TMEM placement irrelevant"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xb0",
+  "status": "accepted",
+  "note": "TMEM layout for texture maps 4-7 (SETIMAGE1/2): textures are decoded from RAM, TMEM placement irrelevant"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xb1",
+  "status": "accepted",
+  "note": "TMEM layout for texture maps 4-7 (SETIMAGE1/2): textures are decoded from RAM, TMEM placement irrelevant"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xb2",
+  "status": "accepted",
+  "note": "TMEM layout for texture maps 4-7 (SETIMAGE1/2): textures are decoded from RAM, TMEM placement irrelevant"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xb3",
+  "status": "accepted",
+  "note": "TMEM layout for texture maps 4-7 (SETIMAGE1/2): textures are decoded from RAM, TMEM placement irrelevant"
+ },
+ {
+  "unit": "bp",
+  "reg": "0xe8",
+  "status": "todo",
+  "note": "fog range adjustment (FOGRANGE): fog is not widened toward the screen edges; small visual difference"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1000",
+  "status": "accepted",
+  "note": "XF error register (init)"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1008",
+  "status": "accepted",
+  "note": "XF vertex spec counts: derived from VCD"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1050",
+  "bits": "0x3d",
+  "status": "accepted",
+  "note": "dual-texture post-transform: only index 61 = identity, normalize off seen; REVIEW if other values appear"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1051",
+  "bits": "0x3d",
+  "status": "accepted",
+  "note": "dual-texture post-transform: only index 61 = identity, normalize off seen; REVIEW if other values appear"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1052",
+  "bits": "0x3d",
+  "status": "accepted",
+  "note": "dual-texture post-transform: only index 61 = identity, normalize off seen; REVIEW if other values appear"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1053",
+  "bits": "0x3d",
+  "status": "accepted",
+  "note": "dual-texture post-transform: only index 61 = identity, normalize off seen; REVIEW if other values appear"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1054",
+  "bits": "0x3d",
+  "status": "accepted",
+  "note": "dual-texture post-transform: only index 61 = identity, normalize off seen; REVIEW if other values appear"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1055",
+  "bits": "0x3d",
+  "status": "accepted",
+  "note": "dual-texture post-transform: only index 61 = identity, normalize off seen; REVIEW if other values appear"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1056",
+  "bits": "0x3d",
+  "status": "accepted",
+  "note": "dual-texture post-transform: only index 61 = identity, normalize off seen; REVIEW if other values appear"
+ },
+ {
+  "unit": "xf",
+  "reg": "0x1057",
+  "bits": "0x3d",
+  "status": "accepted",
+  "note": "dual-texture post-transform: only index 61 = identity, normalize off seen; REVIEW if other values appear"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x0004",
+  "status": "accepted",
+  "note": "CP clear register"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x20",
+  "status": "accepted",
+  "note": "CP GP-FIFO base/end/watermarks/pointers: commands are taken from the write pipe directly"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x24",
+  "status": "accepted",
+  "note": "CP GP-FIFO base/end/watermarks/pointers: commands are taken from the write pipe directly"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x28",
+  "status": "accepted",
+  "note": "CP GP-FIFO base/end/watermarks/pointers: commands are taken from the write pipe directly"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2c",
+  "status": "accepted",
+  "note": "CP GP-FIFO base/end/watermarks/pointers: commands are taken from the write pipe directly"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x34",
+  "status": "accepted",
+  "note": "CP GP-FIFO base/end/watermarks/pointers: commands are taken from the write pipe directly"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x38",
+  "status": "accepted",
+  "note": "CP GP-FIFO base/end/watermarks/pointers: commands are taken from the write pipe directly"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x1000",
+  "status": "accepted",
+  "note": "PE Z/alpha config registers via MMIO (mirrors of BP state)"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x1004",
+  "status": "accepted",
+  "note": "PE config via MMIO"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2000",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2004",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2008",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x200c",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2010",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2014",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2018",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x201c",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2024",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x2070",
+  "status": "accepted",
+  "note": "VI timing/framebuffer configuration: output is produced from XFB copies, timing from the VI field clock"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x300c",
+  "bits": "0x1f",
+  "status": "accepted",
+  "note": "PI FIFO base low bits: 32-byte alignment, ignored by the hardware too"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x3010",
+  "bits": "0x1f",
+  "status": "accepted",
+  "note": "PI FIFO end low bits: alignment (bit 26 IS used since 02 #102)"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x4010",
+  "status": "accepted",
+  "note": "memory interface protection setup"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x401c",
+  "status": "accepted",
+  "note": "memory interface setup"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x5010",
+  "status": "accepted",
+  "note": "ARAM size/mode configuration: 16 MB ARAM always"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x5020",
+  "bits": "0x80000000",
+  "status": "accepted",
+  "note": "ARAM DMA main-memory address: virtual-address bit 31, ignored by the hardware"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x5024",
+  "bits": "0x03000000",
+  "status": "accepted",
+  "note": "ARAM address bits above 16 MB: wrap like the hardware"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x5030",
+  "bits": "0x80000000",
+  "status": "accepted",
+  "note": "AI DMA address: virtual-address bit 31, ignored by the hardware"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x6400",
+  "bits": "0x3",
+  "status": "todo",
+  "note": "SI channel 0 output bits 0-1 = RUMBLE motor command: controller rumble not emulated (Xbox pad could vibrate via SDL_GameControllerRumble)"
+ },
+ {
+  "unit": "mmio",
+  "reg": "0x6400",
+  "bits": "0x400300",
+  "status": "accepted",
+  "note": "SI channel 0 output: poll command bytes"
+ }
+]

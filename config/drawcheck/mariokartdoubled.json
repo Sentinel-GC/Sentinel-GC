@@ -1,0 +1,129 @@
+{
+ "frames": {
+  "mkdd_race": {
+   "at": "2026-12-10",
+   "models": 42,
+   "verdicts": {
+    "partly": 5,
+    "same": 37
+   },
+   "tex_on_disc": 52,
+   "tex_same": 51,
+   "tex_differ": [],
+   "not_same": [
+    {
+     "model": "donkey_course",
+     "verdict": "partly drawn",
+     "found": 0.61,
+     "foreign": 0.001
+    },
+    {
+     "model": "donkey_course (DonkeyL)",
+     "verdict": "partly drawn",
+     "found": 0.139,
+     "foreign": 0.0
+    },
+    {
+     "model": "Koopa King",
+     "verdict": "partly drawn",
+     "found": 0.174,
+     "foreign": 0.0
+    },
+    {
+     "model": "dk_k_tire_l",
+     "verdict": "partly drawn",
+     "found": 0.856,
+     "foreign": 0.0
+    },
+    {
+     "model": "nokonoko driver",
+     "verdict": "partly drawn",
+     "found": 0.894,
+     "foreign": 0.0
+    }
+   ]
+  },
+  "mkdd_cup_tlut": {
+   "at": "2026-12-10",
+   "models": 57,
+   "verdicts": {
+    "animated": 4,
+    "moved": 4,
+    "partly": 1,
+    "same": 48
+   },
+   "tex_on_disc": 62,
+   "tex_same": 60,
+   "tex_differ": [
+    "58d97bc35d3aebc1-0000000000000000"
+   ],
+   "not_same": [
+    {
+     "model": "yoshi_sky",
+     "verdict": "animated by the game (btk)",
+     "found": 0.0,
+     "foreign": 0.94
+    },
+    {
+     "model": "luigi_sky (LuigiL)",
+     "verdict": "animated by the game (btk)",
+     "found": 0.0,
+     "foreign": 0.94
+    },
+    {
+     "model": "daisy_sky (DaisyL)",
+     "verdict": "animated by the game (btk)",
+     "found": 0.0,
+     "foreign": 0.94
+    },
+    {
+     "model": "mario_sky",
+     "verdict": "animated by the game (btk)",
+     "found": 0.0,
+     "foreign": 0.94
+    },
+    {
+     "model": "luigi_course (LuigiL)",
+     "verdict": "moved by a texture matrix",
+     "found": 0.288,
+     "foreign": 0.013
+    },
+    {
+     "model": "luigi_course",
+     "verdict": "moved by a texture matrix",
+     "found": 0.289,
+     "foreign": 0.013
+    },
+    {
+     "model": "luigi_course (Luigi2L)",
+     "verdict": "moved by a texture matrix",
+     "found": 0.356,
+     "foreign": 0.011
+    },
+    {
+     "model": "luigi_course (Luigi2)",
+     "verdict": "moved by a texture matrix",
+     "found": 0.357,
+     "foreign": 0.011
+    },
+    {
+     "model": "wanwan",
+     "verdict": "partly drawn",
+     "found": 0.043,
+     "foreign": 0.0
+    }
+   ]
+  },
+  "mkdd_lakitu_ztex": {
+   "at": "2026-12-10",
+   "models": 4,
+   "verdicts": {
+    "same": 4
+   },
+   "tex_on_disc": 5,
+   "tex_same": 5,
+   "tex_differ": [],
+   "not_same": []
+  }
+ }
+}

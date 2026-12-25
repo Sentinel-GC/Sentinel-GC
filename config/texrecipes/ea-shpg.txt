@@ -1,0 +1,15 @@
+# learned by tools/texlearn.py from GH2E69 (73 textures the game used)
+name ea-shpg
+kind direct
+dh 2
+ptr 0 0 12
+fmt -4 8
+fmt_map 22=6 24=8 25=9 30=14
+pal ptrW -3 24 12
+tlut 18 8
+tlut_map 0=0 1=0 2=2 3=0 4=2 6=2 9=0 10=2 11=2 17=2 29=2 77=2 97=2 101=2 170=2 210=2 249=2
+inv 6:0 8:32 9:0 11:0
+scope_magic 42494746 53485047
+scope_ext .viv .gsh
+walign 32 20
+talign 32 0

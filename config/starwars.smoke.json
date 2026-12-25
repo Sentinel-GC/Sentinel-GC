@@ -1,0 +1,13 @@
+{
+ "_doc": "",
+ "secs": 75,
+ "env": {
+  "GPU": "1"
+ },
+ "files_min": {
+  "data.dat": 10000000,
+  "lvlPack04.dat": 2900000
+ },
+ "prims_min": 300000,
+ "card": true
+}

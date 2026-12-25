@@ -1,0 +1,6 @@
+{
+ "keep_movies": true,
+ "after": 18,
+ "secs": 110,
+ "note": "v1.73 (report: only movie sound): Metroid Prime's title screen IS a movie (01_startloop.thp, its music in the movie, ~30 s loop after the 00_first_start intro) - movie sound kept, the first 18 s skipped"
+}

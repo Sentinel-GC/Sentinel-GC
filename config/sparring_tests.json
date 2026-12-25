@@ -1,0 +1,119 @@
+{
+ "_doc": "",
+ "tests": {
+  "sound-mix": {
+   "test": "SP-01 tones",
+   "what": "AX voices playing known sine tones (440 / 880 Hz, 12 dB apart, panned left / right, one looped ADPCM sample) for 4 s each",
+   "right_answer": "each stretch at its frequency and loudness (blackbox sound_stretches: no stretch), left / right where panned, no clicks",
+   "status": "planned"
+  },
+  "gfx-indirect-textures": {
+   "test": "SP-02 ripple",
+   "what": "a 64 x 64 I8 checkerboard drawn plain and through constant indirect textures (IA8, A = I): +4 texels in s (bias, matrix 0 = 0.5, scale 2^-2), -4 texels in t (matrix 1)",
+   "right_answer": "the checkerboard read 4 texels further right / up, two points a square each way (tools/sparring/answers.py sp02_ripple); Dolphin agrees",
+   "status": "passing",
+   "program": "tools/sparring/sp02_ripple.c",
+   "last": "2026-12-21"
+  },
+  "memcard": {
+   "test": "SP-03 card",
+   "what": "create, write, read back, rename and delete a file on memory card slot A (one block, a known byte pattern)",
+   "right_answer": "the bytes read back equal the bytes written; the directory lists it, then no longer",
+   "status": "planned"
+  },
+  "gfx-screen-copies-to-textures-efb-copy": {
+   "test": "SP-04 copy",
+   "what": "draw coloured bars, copy the screen to a texture at full / half size and in RGB565 / I8, draw that texture back",
+   "right_answer": "the bars come back at their places in the format's colours (565 rounding, I8 luminance), the half copy box-filtered",
+   "status": "passing",
+   "program": "tools/sparring/sp04_copy.c",
+   "last": "2026-12-21"
+  },
+  "gfx-lighting": {
+   "test": "SP-05 lights",
+   "what": "flat quads, one normal each, lit by the ambient colour and one light: diffuse (clamp) at N.L = 1 / 0.5 / facing away, specular attenuation (A = 0,0,1) at N.H = 1 / 0.5 / facing away",
+   "right_answer": "each quad one colour: clamp(ambient + attenuation x light) from the GameCube lighting formula worked out on paper (tools/sparring/answers.py sp05_lights; the HP2 car shine lead, 02 #750)",
+   "status": "passing",
+   "program": "tools/sparring/sp05_lights.c",
+   "last": "2026-12-21"
+  },
+  "xfb-cpu-drawn": {
+   "test": "sp00_hello",
+   "what": "",
+   "right_answer": "tools/sparring/answers.py",
+   "program": "tools/sparring/sp00_hello.c",
+   "status": "passing",
+   "last": "2026-12-21"
+  },
+  "gfx-basic": {
+   "test": "sp01_quads",
+   "what": "",
+   "right_answer": "tools/sparring/answers.py",
+   "program": "tools/sparring/sp01_quads.c",
+   "status": "passing",
+   "last": "2026-12-21"
+  },
+  "timing-clock": {
+   "test": "SP-06 clock",
+   "status": "passing",
+   "what": "the time base (mftb) and the decrementer read across 60 VI frames (the line counter wraps once a frame), drawn as bars",
+   "right_answer": "40 500 000 / 29.97 ticks a frame (time base = 162 MHz bus / 4; the decrementer at the same rate), within 1.25 % (tools/sparring/answers.py sp06_clock); Dolphin agrees",
+   "from_breaks": {
+    "games": [
+     "agentunderfire",
+     "automodellista",
+     "bloodyroar",
+     "celdamage",
+     "crashnitrokart",
+     "everythingornoth",
+     "fireemblemgcus",
+     "goldeneyerogueag",
+     "hunter",
+     "legendofzelda",
+     "legendofzelda_g4se01",
+     "legendofzeldatwi",
+     "mariokartdoubled",
+     "marioparty4",
+     "namcomuseum",
+     "needforspeed",
+     "princeofpersia",
+     "quadpowerracing2",
+     "simpsonshitrun",
+     "sonicriders",
+     "starfoxassault",
+     "twotowers",
+     "waveracebluestor",
+     "xmenlegends2",
+     "zeldaocarinamult"
+    ],
+    "n": 32,
+    "first": "agentunderfire (the replay check): earlier auto1.rec: 5 clock reads since the last time jump, the recording jumps after 4"
+   },
+   "program": "tools/sparring/sp06_clock.c",
+   "last": "2026-12-21"
+  },
+  "timing-interrupts": {
+   "test": "SP-07 irq",
+   "status": "passing",
+   "what": "the VI display interrupts DI0 (line 1), DI1 (line 264) and DI2 (line 263 at pixel HLW+1, the SDK retrace point) polled for 2 s of time base, counted and drawn as bars, plus how often DI0 and DI2 were raised together",
+   "right_answer": "once a frame each (320 px = 60 in 2 s, +-6 px), DI0 and DI2 never together (half a frame apart) (tools/sparring/answers.py sp07_irq); Dolphin agrees. DSP / PE interrupt rates: still to test",
+   "from_breaks": {
+    "games": [
+     "crashnitrokart",
+     "kirbyairride",
+     "legendofzelda_g4se01",
+     "mariokartdoubled",
+     "nightfire",
+     "pokemoncolosseum",
+     "sonicmegacollect",
+     "supermariosunshi",
+     "tomclancyssplint",
+     "tonyhawksproskat",
+     "twotowers"
+    ],
+    "n": 12,
+    "first": "crashnitrokart (the replay check): earlier auto2.rec: interrupt check at poll 2654128922, recorded at poll 2654120520"
+   }
+  }
+ }
+}

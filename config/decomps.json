@@ -1,0 +1,10 @@
+{
+  "_doc": "",
+  "games": {
+    "melee": {"repo": "https://github.com/doldecomp/melee", "dir": "/home/user/ext/melee", "versions": ["GALE01"]},
+    "legendofzeldatwi": {"repo": "https://github.com/zeldaret/tp", "dir": "/home/user/ext/tp", "versions": ["GZ2E01"]},
+    "marioparty4": {"repo": "https://github.com/mariopartyrd/marioparty4", "dir": "/home/user/ext/marioparty4", "versions": ["GMPE01_01", "GMPE01_00"]},
+    "metroidprime": {"repo": "https://github.com/PrimeDecomp/prime", "dir": "/home/user/ext/prime", "versions": ["GM8E01_00", "GM8E01_01", "GM8E01_48"],
+                     "note": "not fetched automatically (the repository asks for credentials): download config/<version>/symbols.txt and attach it; --dir metroidprime=<folder holding config/>"}
+  }
+}

@@ -1,0 +1,316 @@
+{
+ "automodellista": {
+  "verdict": "unsure",
+  "mode": "1",
+  "why": [
+   "drew less with the saver: 130520 vs 155882 GX primitives"
+  ],
+  "cpu_saved": 0.173,
+  "cpu_off_s": 62.5,
+  "cpu_on_s": 51.7,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "unsure",
+    "why": [
+     "drew less with the saver: 140284 vs 155882 GX primitives"
+    ],
+    "cpu_saved": 0.198
+   },
+   {
+    "mode": "1",
+    "verdict": "unsure",
+    "why": [
+     "drew less with the saver: 130520 vs 155882 GX primitives"
+    ],
+    "cpu_saved": 0.173
+   }
+  ]
+ },
+ "celdamage": {
+  "verdict": "proven",
+  "mode": "2",
+  "why": [],
+  "cpu_saved": 0.239,
+  "cpu_off_s": 42.0,
+  "cpu_on_s": 32.0,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.239
+   }
+  ]
+ },
+ "hp2": {
+  "verdict": "proven",
+  "mode": "1",
+  "why": [],
+  "cpu_saved": 0.594,
+  "cpu_off_s": 42.0,
+  "cpu_on_s": 17.1,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "unsure",
+    "why": [
+     "slower with the saver: fps 57.75 -> 1.85",
+     "drew less with the saver: 1120 vs 820462 GX primitives"
+    ],
+    "cpu_saved": 0.76
+   },
+   {
+    "mode": "1",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.594
+   }
+  ]
+ },
+ "legendofzeldatwi": {
+  "verdict": "proven",
+  "mode": "2",
+  "why": [],
+  "cpu_saved": 0.723,
+  "cpu_off_s": 41.8,
+  "cpu_on_s": 11.6,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.723
+   }
+  ]
+ },
+ "mariokartdoubled": {
+  "verdict": "proven",
+  "mode": "1",
+  "why": [],
+  "cpu_saved": 0.586,
+  "cpu_off_s": 41.9,
+  "cpu_on_s": 17.4,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "unsure",
+    "why": [
+     "slower with the saver: fps 60.0 -> 50.5"
+    ],
+    "cpu_saved": 0.736
+   },
+   {
+    "mode": "1",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.586
+   }
+  ]
+ },
+ "marioparty4": {
+  "verdict": "proven",
+  "mode": "2",
+  "why": [],
+  "cpu_saved": 0.717,
+  "cpu_off_s": 41.9,
+  "cpu_on_s": 11.9,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.717
+   }
+  ]
+ },
+ "melee": {
+  "verdict": "proven",
+  "mode": "2",
+  "why": [],
+  "cpu_saved": 0.308,
+  "cpu_off_s": 41.6,
+  "cpu_on_s": 28.8,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.308
+   }
+  ]
+ },
+ "metroidprime": {
+  "verdict": "no gain",
+  "mode": "1",
+  "why": [
+   "only 0 % less CPU (under 10 %)"
+  ],
+  "cpu_saved": 0.005,
+  "cpu_off_s": 42.0,
+  "cpu_on_s": 41.8,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "unsure",
+    "why": [
+     "slower with the saver: fps 59.95 -> 18.3",
+     "drew less with the saver: 866 vs 395160 GX primitives"
+    ],
+    "cpu_saved": 0.718
+   },
+   {
+    "mode": "1",
+    "verdict": "no gain",
+    "why": [
+     "only 0 % less CPU (under 10 %)"
+    ],
+    "cpu_saved": 0.005
+   }
+  ]
+ },
+ "nf_sentinel": {
+  "verdict": "proven",
+  "mode": "2",
+  "why": [],
+  "cpu_saved": 0.188,
+  "cpu_off_s": 42.0,
+  "cpu_on_s": 34.1,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.188
+   }
+  ]
+ },
+ "sonicriders": {
+  "verdict": "proven",
+  "mode": "2",
+  "why": [],
+  "cpu_saved": 0.369,
+  "cpu_off_s": 62.0,
+  "cpu_on_s": 39.1,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.369
+   }
+  ]
+ },
+ "soulcalibur2": {
+  "verdict": "no gain",
+  "mode": "1",
+  "why": [
+   "only 0 % less CPU (under 10 %)"
+  ],
+  "cpu_saved": 0.002,
+  "cpu_off_s": 42.0,
+  "cpu_on_s": 41.9,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "no gain",
+    "why": [
+     "only 1 % less CPU (under 10 %)"
+    ],
+    "cpu_saved": 0.014
+   },
+   {
+    "mode": "1",
+    "verdict": "no gain",
+    "why": [
+     "only 0 % less CPU (under 10 %)"
+    ],
+    "cpu_saved": 0.002
+   }
+  ]
+ },
+ "starfoxassault": {
+  "verdict": "proven",
+  "mode": "2",
+  "why": [],
+  "cpu_saved": 0.802,
+  "cpu_off_s": 42.0,
+  "cpu_on_s": 8.3,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.802
+   }
+  ]
+ },
+ "starwars": {
+  "verdict": "proven",
+  "mode": "1",
+  "why": [],
+  "cpu_saved": 0.346,
+  "cpu_off_s": 41.6,
+  "cpu_on_s": 27.2,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "unsure",
+    "why": [
+     "slower with the saver: fps 175.25 -> 168.7"
+    ],
+    "cpu_saved": 0.419
+   },
+   {
+    "mode": "1",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.346
+   }
+  ]
+ },
+ "supermonkeyball": {
+  "verdict": "proven",
+  "mode": "2",
+  "why": [],
+  "cpu_saved": 0.661,
+  "cpu_off_s": 41.9,
+  "cpu_on_s": 14.2,
+  "secs": 40,
+  "when": "2026-12-17",
+  "tried": [
+   {
+    "mode": "2",
+    "verdict": "proven",
+    "why": [],
+    "cpu_saved": 0.661
+   }
+  ]
+ }
+}

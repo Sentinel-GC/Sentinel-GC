@@ -1,0 +1,6 @@
+# SDK routines identified by hand (their hardware writes traced in a session) - tools/sdksigs.py turns them into
+# signatures found in every game. "<game> <module> <address> <name>  # how it was identified"
+nf_sentinel driving 801bfb28 GXRedirectWriteGatherPipe  # 02 #240: WPAR, CP link off, PI FIFO base 0 / end 0x04000000 / wptr = buffer
+nf_sentinel driving 801bfc2c GXRestoreWriteGatherPipe   # 02 #240: WPAR, PI FIFO base/end/wptr restored, CP link on
+nf_sentinel driving 801bf710 GXEnableBreakPt            # 02 #240: CP breakpoint 0x3C/0x3E + control bits 1 (and 5)
+nf_sentinel driving 801bf7a8 GXDisableBreakPt           # 02 #240: CP control without bit 1 (0x15) from the VI callback

@@ -1,0 +1,18 @@
+{
+ "frames": {
+  "melee_trophy_mario": {
+   "at": "2026-12-17",
+   "cases": [],
+   "steps": {
+    "readers": {
+     "cases": 0,
+     "ok": true
+    },
+    "renderer": {
+     "cases": 0,
+     "ok": true
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "main_exe": "sys/main.dol",
+ "modules": {},
+ "rels": [
+  [
+   "rmain",
+   "files/_Main.rel"
+  ]
+ ],
+ "executables": [
+  "files/_Main.rel"
+ ]
+}
