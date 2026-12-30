@@ -4,8 +4,11 @@
 
 **Your GameCube discs, as real PC games.**
 
-Sentinel GC is not an emulator. It reads the program on a GameCube disc you own, translates every PowerPC
-instruction into C, and compiles the result into a native Windows program. A runtime takes the place of the
+A static recompiler for Nintendo GameCube games on Windows: an alternative to emulation that turns a game into its
+own PC program.
+
+Sentinel GC is not an emulator. It reads the program on a GameCube disc you own, translates its PowerPC
+code into C ahead of time, and compiles the result into a native Windows program. A runtime takes the place of the
 console's hardware: graphics, sound, disc, controllers and memory card. You get HD resolutions, widescreen, AI
 texture upscaling, controller support and save states, and the game runs as a normal PC program.
 
@@ -27,12 +30,34 @@ plus room for your games, and an internet connection during installation.
 **AI upscaling:** the two AI upscalers (First AI and Second AI, from Real-ESRGAN) are downloaded the first time you
 use one (about 45 MB, from the official Real-ESRGAN release).
 
+**Updates:** once a day Sentinel GC asks GitHub which release of this project is the newest. Nothing about you, your
+PC or your games is sent. When a newer release is out, an **Update** button appears at the top of the main page; nothing
+is downloaded until you click it, and the download is installed only if its checksum matches the release. You can
+switch the daily check off in Settings (Sentinel GC updates). Version 1.0 has no button: install
+1.0.1 with `SentinelSetup.exe` from the latest release.
+
 Sentinel GC contains no game files, BIOS or keys. You need your own discs.
+
+## Features
+
+- **Picture:** resolution up to 4x, widescreen, Vulkan and OpenGL, shaders prepared in advance
+- **HD textures:** AI upscaling made on your PC, Dolphin HD texture packs, a gallery to compare, export and import every texture
+- **Saves:** memory card saves, 10 save state slots, autosave, rewind, .gci import and export, save exchange with Dolphin, automatic backups
+- **Controls:** controllers by cable or Bluetooth, up to four players, keyboard, every button remapped per game
+- **Sound:** surround sound, clearer sound, sound profiles, a speaker test
+- **Replays:** instant replay, clips, full-size pictures, and a Theatre to watch them
+- **Music:** a player for every song on your discs, playlists, your own music library, your own music in a game
+- **The Studio:** the 3D models, moves and sounds on your discs, with a street view of whole levels
+- **Library:** spinning box art, four views, play time, themes, cheats, guides and a built-in manual
+- **Help:** a Doctor page that checks and repairs the set-up, test sessions that record a problem, a speed test
 
 ## Compatibility
 
-See [COMPATIBILITY.md](COMPATIBILITY.md). Ten games are rated Great, six Playable, and many more are still to be
-tested. Reports are welcome: open an issue with the game, what happened and the log file
+See [COMPATIBILITY.md](COMPATIBILITY.md). Ten games are rated Great: 007: NightFire, Auto Modellista, Cel Damage,
+Mario Kart: Double Dash!!, Mario Party 4, Sonic Riders, Soul Calibur II, Star Fox Assault, Super Monkey Ball and
+Super Smash Bros. Melee. Six more are Playable, and many more are still to be tested. The ratings are the project's
+own; independent reports, good or bad, are the most useful thing you can send: open an issue with the game, what
+happened and the log file
 (`sentinel_log.txt` in the folder Sentinel GC is installed in).
 
 ## What's inside
@@ -44,6 +69,9 @@ tested. Reports are welcome: open an issue with the game, what happened and the 
 | `config/` | per-game settings for known games |
 
 To build from source on Linux: `python3 tools/build.py --help`.
+
+A few games build small pieces of code while they run. Those pieces cannot be translated ahead of time; the runtime
+runs them itself, more slowly than the translated code.
 
 **About this first source release:** the source is complete and builds, but it is published without its code comments,
 with short built-in help texts, and without the test suite. They will follow in a later release.
