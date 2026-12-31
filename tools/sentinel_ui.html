@@ -150,6 +150,7 @@ button.gtgame:hover, button.gtgame:focus-visible { text-decoration: underline; }
 .brand small { display: block; font-family: var(--body); font-size: 12px; color: var(--dim); letter-spacing: 0; margin-top: 6px; }
 .nav { background: none; border: 0; text-align: left; padding: 9px 12px; border-radius: 99px; color: var(--muted); font-size: 15px; cursor: pointer; transition: color .15s ease, background .15s ease, box-shadow .15s ease; }
 .nav:hover { color: var(--text); background: var(--hover); }
+.nav[hidden] { display: none !important; }
 .nav:focus-visible { outline: 2px solid var(--work); outline-offset: 1px; }
 .nav[aria-current="page"] { color: var(--text); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 6px 16px -8px rgba(0,0,0,.6); font-weight: 600; }
 .nav[aria-current="page"] .ni { stroke: var(--work); }
@@ -405,6 +406,9 @@ kbd { min-width: 34px; height: 24px; padding: 0 6px; box-sizing: border-box; bor
 .note { font-size: 13px; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 10px; }
 .note.go { border-color: var(--go); } .note.stop { border-color: var(--stop); } .note.work { border-color: var(--work); }
 
+.updchip { background: var(--acc, #2e9d57); color: #fff; border: 0; cursor: pointer; font-weight: 600; }
+.updchip.busy { cursor: default; opacity: .85; }
+.upderr { margin-left: 8px; font-size: 12px; color: #ffb4a8; }
 #engbanner { position: fixed; z-index: 60; top: 10px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 14px; max-width: min(900px, 94vw);
   padding: 10px 14px 10px 18px; border-radius: 12px; background: var(--panel); border: 1px solid var(--work); box-shadow: 0 8px 28px rgba(0,0,0,.45); color: var(--text); }
 
@@ -881,7 +885,7 @@ canvas.jbspec { display: block; width: 100%; height: 70px; }
 .ghcard img, .ghcard .clnothumb { width: 190px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; } .ghcard small { display: block; color: var(--dim); font-size: 12px; } .ghcard b { display: block; }
 .ghcards .stcard, .ghcards .hfbox { margin: 0; }
 
-.btn.backlib { font-weight: 700; padding-left: 14px; padding-right: 16px; border-color: var(--accent, #6a5ad0); background: color-mix(in srgb, var(--accent, #6a5ad0) 30%, var(--panel2, #2a2350)); } .ghcards .stcard:has(.stfind) { display: none; }
+.btn.backlib { font-weight: 700; padding-left: 14px; padding-right: 16px; border-color: var(--accent, #6a5ad0); background: color-mix(in srgb, var(--accent, #6a5ad0) 30%, var(--panel2, #2a2350)); } .ghcards .stcard:not(:has(.jb)) { display: none; }
 .ssstrip { margin-top: 4px; } .ssstrip .topplay { width: min(580px, 100%); } .ssstrip .tpsplit { max-width: none; margin: 14px 0 0; }
 .ssstage { position: relative; isolation: isolate; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 22px 0 8px; }
 .ssstage::before { content: ''; position: absolute; inset: -40px -10%; z-index: -1; background: var(--ssbd, none) center / cover; filter: blur(60px) saturate(1.3); opacity: .42;
@@ -1191,10 +1195,12 @@ html.gexit .gappbar > *, .gapp.gexit .dmfoot, html.gexit .dmfoot, .gapp.gexit .d
 .dgmkth img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; } .dgmkth.dgflip img { transform: scaleY(-1); }
 .dgmkvt { flex: 1; min-width: 0; display: flex; flex-direction: column; } .dgmkvt b { font-size: 13px; } .dgmkvt span { font-size: 11px; color: var(--muted); }
 .dgmktag { font-size: 11px; font-weight: 600; color: var(--go); white-space: nowrap; }
+.dgmktag.dgwait { color: var(--muted); font-weight: 500; white-space: normal; }
 .dgmkwrong { margin-top: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
 .dgmkwrow { display: flex; flex-wrap: wrap; gap: 6px; } .dgmkplain { margin-top: 8px; }    .dgmkwrow .dgrmenu { left: auto; right: 0; }
 .dgmkfoot { padding: 12px 16px; border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .dgmkpanel .dgmsg { padding: 0 16px 8px; }
+.dghdnote { margin: 0; padding: 8px 16px; color: var(--text); background: color-mix(in srgb, var(--go) 12%, transparent); border-top: 1px solid var(--line); } .dghdnote .chip { margin-left: 6px; }
 .dgmock .dgmkpick { grid-column: 1 / -1; grid-row: 3; height: var(--pkh, min(330px, 38vh)); border-top: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 12px; background: var(--base); border-top: 1px solid var(--line); }
 .dgmkpbar { display: flex; align-items: center; gap: 10px; } .dgmkcat { display: inline-flex; align-items: center; gap: 8px; } .dgmkq { flex: 0 1 300px; height: 30px; }
 .dgmkpg { width: 34px; height: 28px; border-radius: 8px; background: var(--panel2); color: var(--text); border: 0; cursor: pointer; } .dgmkpg:disabled { opacity: .35; cursor: default; }
@@ -2509,7 +2515,8 @@ body.spinturn .heroflip .flip, body.spinturn #hoverpv.flipv .flip { animation: c
 .cncaution { width: 100%; display: flex; align-items: center; gap: 10px; border: 1px solid transparent; border-radius: 10px; padding: 8px 10px;
              cursor: pointer; font: inherit; color: var(--text); text-align: left; margin: 10px 0 0; background: rgba(255,255,255,.05); }
 .cncaution.act { background: rgba(255,179,71,.13); border-color: rgba(255,179,71,.35); } .cncaution.act .cntri { color: var(--work); }
-.cncaution.info { border-color: var(--line); } .cncaution.info .cntri { color: var(--muted); }
+.cncaution.info { border-color: var(--line); width: fit-content; min-width: 200px; max-width: 100%; margin-left: auto; margin-right: auto; }
+.cncaution.info[aria-expanded="true"] { width: 100%; } .cncaution.info .cntri { color: var(--muted); }
 .cntri { flex: none; width: 18px; height: 18px; } .cnwhat { flex: 1; font-size: 13px; } .cnwhat b { font-weight: 650; }
 .cnchev { flex: none; color: var(--muted); transition: transform .18s ease; } .cncaution[aria-expanded="true"] .cnchev { transform: rotate(180deg); }
 .cnnotes { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; } .cnnotes.open { grid-template-rows: 1fr; }
@@ -2790,6 +2797,7 @@ body.animbg #bgcanvas { display: block; }
 .settab[aria-selected="true"] { background: var(--go, #3ccf6e); color: var(--ongo, #04120a); border-color: transparent; font-weight: 600; } .settab.all { margin-left: auto; } .settab:focus-visible { outline: 2px solid var(--go); outline-offset: 2px; }
 .panelbox.settabhide, .dtcol.settabhide { display: none !important; } .dtcols:has(> .dtcol.settabhide) > .dtcol:not(.settabhide) { grid-column: 1 / -1; }
 
+@media (min-height: 640px) { main:has(> .mu) { overflow-y: hidden; } }
 .mu { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 480px; margin: -8px -4px 0; font-size: 13px;
   background: var(--deep); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .mubar { display: flex; align-items: center; gap: 22px; padding: 0 22px; height: 84px; flex: none; background: linear-gradient(var(--panel2), var(--panel)); border-bottom: 1px solid var(--line); }
@@ -2799,7 +2807,7 @@ body.animbg #bgcanvas { display: block; }
 .muctl button.muplay { width: 46px; height: 46px; background: var(--text); color: var(--base); }
 .muctl button:hover, .muctl button:focus-visible { background: var(--hover); }
 .muctl button.muplay:hover, .muctl button.muplay:focus-visible { background: #fff; }
-.mulcd { flex: 1; max-width: 520px; margin: 0 auto; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 10px;
+.mulcd { flex: 1 1 360px; min-width: 340px ; max-width: 520px; margin: 0 auto; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 10px;
   background: #0e1a12; border: 1px solid #23402d; color: #bff5cf; overflow: hidden; }
 .mulcd img { width: 40px; height: 40px; border-radius: 5px; object-fit: cover; object-position: top; flex: none; }
 .mulcd img.mudisc { border-radius: 50%; object-fit: contain; }
@@ -2809,8 +2817,11 @@ body.animbg #bgcanvas { display: block; }
 .mulcdt { flex: 1; text-align: center; min-width: 0; }
 .mulcdt b { display: block; font-size: 13.5px; color: #e9fff0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mulcdt span { font-size: 11.5px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-.muprog { display: flex; align-items: center; gap: 8px; font-size: 10.5px; margin-top: 4px; font-variant-numeric: tabular-nums; }
-.muprog i { flex: 1; height: 4px; border-radius: 2px; background: #24402e; position: relative; overflow: hidden; }
+.murestart { background: none; border: 0; padding: 0; font: inherit; color: #bff5cf; text-decoration: underline; cursor: pointer; }
+.muprog { display: flex; align-items: center; gap: 8px; font-size: 10.5px; margin-top: 0; padding: 3px 0 4px; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: none; }
+.muprog:hover i, .muprog:focus-visible i { height: 6px; }
+.muprog:focus-visible { outline: 2px solid #bff5cf; outline-offset: 2px; border-radius: 4px; }
+.muprog i { flex: 1; min-width: 60px; height: 4px; border-radius: 2px; background: #24402e; position: relative; overflow: hidden; }
 .muprog i b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #bff5cf; border-radius: 2px; }
 .muvol { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
 .muvol input { width: 96px; accent-color: var(--text); }
@@ -2827,7 +2838,7 @@ body.animbg #bgcanvas { display: block; }
 .muback:disabled { opacity: .35; cursor: default; }
 .mucrumb { border: 0; background: transparent; color: var(--go); cursor: pointer; font: inherit; font-size: 13px; padding: 0 4px 0 0; align-self: center; }
 .mucrumb:hover, .mucrumb:focus-visible { text-decoration: underline; }
-.musearch { width: 200px; padding: 7px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--deep); color: var(--text); font: inherit; }
+.musearch { width: 200px; flex: 0 1 200px; min-width: 110px; padding: 7px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--deep); color: var(--text); font: inherit; }
 .mubar .btn { font-size: 12px; padding: 6px 10px; }
 .mubody { flex: 1; display: flex; min-height: 0; }
 .muside { width: 200px; flex: none; overflow: auto; padding: 16px 10px; border-right: 1px solid var(--line); background: rgba(0,0,0,.12); }
@@ -4777,6 +4788,24 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   const g = b.dataset.dgdelgo, c = DM[g]; document.querySelectorAll('.gmhelp').forEach(x => x.remove()); if (!c) return;
   const n = c.dg[c.view === 'art' ? 'pa' : 'pt']; c.dg.ver = 'orig';
   dgAct(g, {action: 'delver', n, v: b.dataset.v}, () => setTimeout(() => dgMsg(g, 'Deleted - it is in the Recycle Bin (Clean up\u2026 > Restore brings it back)'), 0)); });
+
+
+
+
+
+function dgModeShows(mode, t) { if (!t) return 'orig';
+  return mode === 'orig' ? 'orig' : mode === 'mine' ? t.pick || 'orig' : mode === 'gpack' ? t.pick || (t.pack ? 'pack' : 'orig') : mode === 'gai' ? t.pick || (t.ai ? 'ai' : 'orig')
+    : mode === 'gtry' ? (t.try ? 'try' : t.ai ? 'ai' : 'orig') : t.pick || (t.pack ? 'pack' : t.ai ? 'ai' : 'orig'); }
+function dgGameShows(game, t) { return dgModeShows(dmGameG(game) ? dmGameMode(game) : 'gfill', t); }
+function dgHdOff(game) { return !!dmGameG(game) && dmGameMode(game) === 'orig'; }
+
+
+function dgHdNote(game) { const c = DM[game]; if (!c || !c.dg || !c.dg.hdNote || c.dg.hdNote !== c.dg[c.view === 'art' ? 'pa' : 'pt']) return '';
+  return `<p class="sub dghdnote" role="status">HD textures were off for this game, so the game and its models still showed the originals. They are on now: <b>Your choices</b>. <button class="chip" data-dghdundo="${esc(game)}" title="HD textures off again for this game - your choices are kept">Undo</button></p>`; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dghdundo]'); if (!b) return;
+  const game = b.dataset.dghdundo, g = dmGameG(game), c = DM[game]; if (!g || !c) return; b.disabled = true;
+  api('/api/gameenv', {game: g.game, set: {HDTEX: c.dg.hdWas || ''}}).then(env => { g.env = env; g.eff = effClient(S.all_env, env, g.rec); c.dg.hdNote = false; dmDraw(game); })
+    .catch(er => { b.disabled = false; dgMsg(game, String(er.message || er)); }); });
 function dgTryOn(game) {
   const c = DM[game];
   if (c && c.full && c.view === 'models' && c.msplit) {
@@ -4784,7 +4813,7 @@ function dgTryOn(game) {
     const use = t && c.tu && ((c.tu.tex[t.n] || []).find(([x]) => x === c.pick + dmCannon(c) || x === c.pick));
 
 
-    const d = c.dg, tr = d.tryOn, inGame = t && (t.pick || (t.pack ? 'pack' : t.ai ? 'ai' : 'orig')), ver = d.cmp ? d.cr : d.ver;
+    const d = c.dg, tr = d.tryOn, inGame = t && dgModeShows(dmHdm(game), t), ver = d.cmp ? d.cr : d.ver;
     if (c.cmpm || !tr || !t || tr.n !== t.n || tr.pick !== c.pick || !ver || ver === inGame) {
       if (v && v.tryTex) v.tryTex(null); return; }
     const ims = document.querySelectorAll(`.dmcard[data-dmgame="${CSS.escape(game)}"] .dmtexpic img.dgimg`), im2 = ims[ims.length - 1] || im;
@@ -4794,7 +4823,7 @@ function dgTryOn(game) {
   const cv = om && om.querySelector('.dgmcv'), v = cv && cv._dm; if (!v || !v.tryTex) return;
   const ims = box.querySelectorAll('.dgviewer img.dgimg'), im = ims[ims.length - 1]; const t = (c.gal.textures || []).find(x => x.n === c.dg.pt);
   const u = dgOnModelUse(game, t), lab = om.querySelector('.dgtry'); if (!u || !im || !im.complete || !im.naturalWidth) return;
-  const ver = c.dg.cmp ? c.dg.cr || c.dg.crNow || 'orig' : c.dg.ver || 'orig', inGame = t && (t.pick || (t.pack ? 'pack' : t.ai ? 'ai' : 'orig'));
+  const ver = c.dg.cmp ? c.dg.cr || c.dg.crNow || 'orig' : c.dg.ver || 'orig', inGame = t && dgModeShows(u.mode || 'gfill', t);
   v.tryTex(u.tids, im.src);
   if (lab) { const same = ver === inGame && !c.dg.cmp; lab.hidden = same; lab.textContent = same ? '' : `trying: ${({orig: 'the original', ai: 'the first AI', try: t ? 'the ' + dgTryLabel(t).toLowerCase() : 'the second AI', pack: 'the HD pack', smooth: 'smooth 4x', mine: 'yours'})[ver] || ver} - not in the game until Use this one`; }
 }
@@ -4819,7 +4848,7 @@ function dgOnModelUse(game, pick) {
   if (!uses.length) return null;
   const from = split && c.dg.only ? uses.find(([x]) => x === c.dg.only.id) : null;
   const [id, tids] = from || uses[Math.min(uses.length - 1, c.dg.seew || 0)] || uses[0];
-  const mine = !!(c.gal && c.gal.textures.some(x => x.pick)), mode = split ? dmHdm(game) : mine ? 'mine' : '';
+  const mine = !!(c.gal && c.gal.textures.some(x => x.pick)), gm = dmGameMode(game), mode = split ? dmHdm(game) : gm === 'orig' ? 'mine' : gm;
   return {id, tids, mine, mode, k: `${id}|${mode || 'best'}|${c.dg.pstamp || 0}`};
 }
 function dgOnModelHtml(game, pick) {
@@ -4872,8 +4901,9 @@ function dgOnModelStart(game) {
 
 
 const DG_BGS = ['Checker', 'Dark', 'Grey', 'Light'];
-function dgInGameTag(v, cur, t) {
-  return v === cur ? `<span class="dgmktag">✓ In the game${t && t.pick === v ? ' (your choice)' : ''}</span>` : ''; }
+function dgInGameTag(v, cur, t, off) {
+  return v === cur ? `<span class="dgmktag">✓ In the game${t && t.pick === v ? ' (your choice)' : ''}</span>`
+    : off && t && t.pick === v ? '<span class="dgmktag dgwait" title="HD textures are off for this game. Use in the game switches them on.">Your choice (HD textures are off)</span>' : ''; }
 
 
 
@@ -4899,7 +4929,7 @@ function dgMockHtml(game, o) {
     : v === 'pack' ? `<img alt="" data-dghd="${G}" data-n="${esc(pick.n)}" src="${DGHD[game + '|' + pick.n] || ''}">`
     : `<img alt="" loading="lazy" src="${dgUrl(game, 'img/' + encodeURIComponent(pick.n))}&v=${v}${pick.bust ? '&b=' + pick.bust : ''}">`;
   const vers = avail.map(v => `<button class="dgmkver" data-dgver="${G}" data-v="${v}" aria-pressed="${!cmp && ver === v}"><span class="dgmkth${fl}">${thumb(v)}</span>
-      <span class="dgmkvt"><b>${DGLAB[v]}</b><span>${vsize(v)}</span></span>${dgInGameTag(v, P.cur, pick)}</button>`).join('');
+      <span class="dgmkvt"><b>${DGLAB[v]}</b><span>${vsize(v)}</span></span>${dgInGameTag(v, P.cur, pick, P.off)}</button>`).join('');
   const side = (k, t, cur) => `<label class="dgmkside-${k}"><span class="dmvk">${t}</span><select class="dmsel" data-dgside="${G}" data-s="${k}" aria-label="${t} side">${avail.map(v =>
       `<option value="${v}"${v === cur ? ' selected' : ''}>${DGLAB[v]}</option>`).join('')}</select></label>`;
   const cats = art ? [] : [['big', 'Largest first', true], ['seen', `Seen while playing (${nseen})`, nseen > 0], ['tiny', `Tiny ones (${ntiny})`, ntiny > 0]].concat(only ? [['only', `Only ${d.only.title} (${d.only.names.length})`, true]] : []);
@@ -4923,7 +4953,7 @@ function dgMockHtml(game, o) {
       <div class="dgmkwrow dgmkplain">${P.retry}<button class="chip dgtool" data-dgflip="${G}" aria-pressed="${!!d.flip}" title="Turn every picture of this game the other way up (remembered)">Flip image</button></div>
       ${P.edits}</div>
     <div class="dgmkfoot">${P.imp}${P.clr}${P.del}<span class="dgmkgap"></span>${P.use.replace(">Use this one</button>", ">Use in the game</button>")}</div>
-    <span class="sub dgmsg" aria-live="polite"></span>
+    ${dgHdNote(game)}<span class="sub dgmsg" aria-live="polite"></span>
   </aside>
   <div class="dmsplit dgmksplit" role="separator" aria-orientation="horizontal" tabindex="0" data-dgmksplit="${G}" aria-label="Picture size: drag down for a bigger picture, up for more textures" title="Drag down for a bigger picture, up for more textures"><i></i></div>
   <section class="dgmkpick" aria-label="Pick a ${art ? 'picture' : 'texture'}"${DGPK.h ? ` style="--pkh: ${DGPK.h}px"` : ''}>
@@ -4962,11 +4992,11 @@ function dgVersions(game, pick, ver, cmp, art, avail, nav) {
       <button class="chip dgtool" data-dgflip="${esc(game)}" aria-pressed="${!!d.flip}">${ic('<path d="M12 3v18"/><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/>')}Flip</button>${DM[game].full ? '' : `<button class="chip dgtool" data-dgfull="${esc(game)}" title="This picture over the whole window - Esc comes back">Full screen</button>`}${art ? nav : ''}</span></div>`;
 }
 function dgChooseParts(game, t, ver, cmp) {
-  const c = DM[game], cur = t.pick || (t.pack ? 'pack' : t.ai ? 'ai' : 'orig'), shown = cmp ? null : ver;
+  const c = DM[game], cur = dgGameShows(game, t), shown = cmp ? null : ver, off = dgHdOff(game) && t.pick && t.pick !== 'orig';
   const name = {orig: 'the original', ai: 'the first AI', pack: 'your HD pack\'s version', mine: 'your own picture', try: 'the ' + dgTryLabel(t).toLowerCase(), smooth: 'smooth (no AI)'}[cur];
   const ed = (c.gal && c.gal.edits) || 0;
   const SHOWN = {orig: 'the original', ai: dgAiOk(t) ? 'the first AI' : 'the first AI (didn\'t pass QA)', pack: 'the HD pack', try: 'the ' + dgTryLabel(t).replace(/^(First|Second) AI/, m => m.toLowerCase().replace(' ai', ' AI')) + {orig: '', pack: ' from the HD pack', ai: ' from the first AI'}[t.trysrc || 'orig'], mine: 'your picture', smooth: 'smooth (no AI)'};
-  const inGame = !!shown && (shown === t.pick || (!t.pick && shown === cur));
+  const inGame = !!shown && shown === cur;
 
 
   const rs = 'orig', rm = c.dg.rai || (t.try && t.trymodel === 'second' ? 'first' : 'second');
@@ -4974,7 +5004,7 @@ function dgChooseParts(game, t, ver, cmp) {
     : !!(t.try && (t.trysrc || 'orig') === rs && (t.trymodel || 'second') === rm && (!t.tryscale || t.tryscale === rz));
   const W = t.w, H = t.h, sz = (s) => s === 'orig' ? `${W} × ${H}` : '';
   return {
-    hint: `<span class="dgin">Showing <b>${shown ? SHOWN[shown] || shown : 'two versions'}</b> · In the game: <b>${name}</b>${t.pick ? ' (your choice)' : ''}</span>`,
+    hint: `<span class="dgin">Showing <b>${shown ? SHOWN[shown] || shown : 'two versions'}</b> · In the game: <b>${name}</b>${t.pick && t.pick === cur ? ' (your choice)' : ''}${off ? ' - HD textures are off for this game, your choice waits' : ''}</span>`,
     retry: `<span class="dgretry"><button class="chip dgtool" data-dgretrymenu="${esc(game)}" aria-expanded="${!!c.dg.rmenu}" aria-controls="dgrm-${esc(game)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Retry with AI</button>
       <div class="dgrmenu" id="dgrm-${esc(game)}" role="dialog" aria-label="Retry with an AI"${c.dg.rmenu ? '' : ' hidden'}>
         <label class="dmgsel"><span class="dmvk">Which AI</span><select class="dmsel" data-dgretryai="${esc(game)}" aria-label="Which AI"><option value="first"${rm === 'first' ? ' selected' : ''}>First AI (standard)</option><option value="second"${rm === 'second' ? ' selected' : ''}>Second AI (anime model)</option></select></label>
@@ -4992,7 +5022,7 @@ function dgChooseParts(game, t, ver, cmp) {
         title="${shown ? (inGame ? 'This version is what the game shows' : 'The game shows this version from now on (HD textures on)') : 'Pick one version first (Compare shows two)'}">${inGame ? '✓ In the game' : 'Use this one'}</button>`,
     son: `${c.tu && (c.tu.tex[t.n] || []).length ? `<span class="dgson"><button class="chip" data-dgseemodel="${esc(game)}" title="Open the model that uses this texture, its parts lit up">See on model</button><button class="chip" data-dgonm="${esc(game)}" aria-pressed="${!!c.dg.onm}" title="A small turning model in the corner, showing this texture as the game will - it changes as soon as you pick or import a picture">Model preview</button>${c.tu.tex[t.n].length > 1 ? `<select class="dmsel" data-dgseewhich="${esc(game)}" aria-label="Which model">${c.tu.tex[t.n].map(([id], i) => {
           const m = (c.list || []).find(x => x.id === id || x.name === id); return `<option value="${i}"${i === (c.dg.seew || 0) ? ' selected' : ''}>${esc(m ? m.title || m.name : id)}</option>`; }).join('')}</select>` : ''}</span>` : ''}`,
-    edits: `${ed ? `<button class="chip" data-dgedits="${esc(game)}" title="Pictures in Texture edits changed since you exported them">Use my ${ed} edited picture${ed === 1 ? '' : 's'}</button>` : ''}`, cur, inGame, shown};
+    edits: `${ed ? `<button class="chip" data-dgedits="${esc(game)}" title="Pictures in Texture edits changed since you exported them">Use my ${ed} edited picture${ed === 1 ? '' : 's'}</button>` : ''}`, cur, inGame, shown, off: !!off};
 }
 function dgChoose(game, t, ver, cmp) {
   const P = dgChooseParts(game, t, ver, cmp);
@@ -5005,7 +5035,7 @@ function dgChoose(game, t, ver, cmp) {
       ${P.son}
       ${dgUsedOn(game, t)}
       ${P.edits}
-      <span class="sub dgmsg" aria-live="polite"></span></div>`;
+      ${dgHdNote(game)}<span class="sub dgmsg" aria-live="polite"></span></div>`;
 }
 
 
@@ -5119,6 +5149,7 @@ async function dgAct(game, body, done) {
     if (['pick', 'import', 'clear', 'retry'].includes(body.action)) try { localStorage.setItem('dglast:' + game, String(Date.now())); } catch (er) {   }
     if (r && r.picks && c && c.gal) c.gal.textures.forEach(t => { const p = r.picks[t.n]; if (p) t.pick = p.use; else delete t.pick; });
     if (c && c.dg) c.dg.pstamp = (c.dg.pstamp || 0) + 1;
+    if (r && r.hd_on && c) { const g = dmGameG(game); if (g && r.env) { g.env = r.env; g.eff = r.eff || effClient(S.all_env, r.env, g.rec); } c.dg.hdNote = c.dg[c.view === 'art' ? 'pa' : 'pt'] || ''; c.dg.hdWas = r.hd_was || ''; }
     if (done) done(r); dmDraw(game); }
   catch (er) { dgMsg(game, String(er.message || er)); }
 }
@@ -5863,7 +5894,7 @@ function dmSplitHtml(game, c, cur) {
     area = `<div class="dmtexarea"><div class="dmtexpic dgbg-checker${d.flip ? ' dgflipped' : ''}">${pic}<span class="dmtexlab">${pick.w} × ${pick.h} · ${cmp ? esc(LAB[cl]) + ' | ' + esc(LAB[cr]) : esc(LAB[ver])}</span>${sides}
         <button class="chip dmtexopen" data-dmlay="${G}" data-v="tex" title="Open it in the Texture layout - compare, flip, every tool">Open in Texture ↗</button></div>
       <div class="dmsplit dmtsplit" role="separator" aria-orientation="horizontal" tabindex="0" data-dmtsplit="${G}" aria-label="Picture size: drag down for a bigger picture" title="Drag down for a bigger texture - the versions and the picker move down with it"><i></i></div>
-      <div class="dmvers" role="group" aria-label="Versions of this picture">${avail.map(v => `<button class="dmverc" data-dgver="${G}" data-v="${v}" aria-pressed="${v === ver}"><span class="dmverth">${im(v, '')}</span><span><b>${LAB[v]}</b>${dgInGameTag(v, P.cur, pick)}</span></button>`).join('')}</div>
+      <div class="dmvers" role="group" aria-label="Versions of this picture">${avail.map(v => `<button class="dmverc" data-dgver="${G}" data-v="${v}" aria-pressed="${v === ver}"><span class="dmverth">${im(v, '')}</span><span><b>${LAB[v]}</b>${dgInGameTag(v, P.cur, pick, P.off)}</span></button>`).join('')}</div>
       <div class="dmtexact">${P.hint}<span class="dgmkgap"></span><button class="chip dgtool dmtexcmp" data-dgcmpbtn="${G}" aria-pressed="${cmp}" ${avail.length > 1 ? '' : 'disabled title="Compare needs a second version of this picture"'}>Compare</button>${P.use.replace('>Use this one</button>', '>Use in the game</button>')}${P.exp}${P.imp}${P.clr}${P.del}${P.retry}<span class="sub dgmsg" aria-live="polite"></span></div></div>`; }
   return `<section class="dmsec" aria-label="On this model" style="--th: ${dmTh()}px"><div class="dmtabs"><div role="tablist" aria-label="On this model" class="dmtablist">${tabs}</div><div class="dmtabbody">${body}</div></div>${area}</section>`;
 }
@@ -6572,6 +6603,13 @@ function dmGameStand(game, c) { if (!dmTrophy() || c.street) return '';
 function dmKeep(c) { return !!(c && c.keepView && c.keepView.pick === c.pick + dmCannon(c)); }
 
 
+
+function dmRoamAt(v) { const a = v && v.streetAt && v.streetAt(), l = a && a.free && v.look ? v.look() : null;
+  return a && a.free && [a.x, a.y, a.z, a.yaw].every(isFinite) ? {x: a.x, y: a.y, z: a.z, yaw: a.yaw, pitch: l ? l.pitch : undefined, fov: l ? l.fov : undefined} : null; }
+function dmRoamPut(v, at) { if (!v || !at || !v.place || !v.place(at.x, at.y, at.z, at.yaw)) return false;
+  if (v.look) v.look({pitch: isFinite(at.pitch) ? at.pitch : undefined, fov: at.fov}); return true; }
+
+
 function dmEnter(game, cv) { const c = DM[game], vw = cv.closest('.dmviewer'); if (!c || !vw) return;
   vw.classList.add('ready'); c.readyPick = c.pick + dmCannon(c);
   vw.querySelectorAll('.dmposter').forEach(p => p.remove());
@@ -6597,10 +6635,12 @@ function dmStart(game) {
          if (v && v.fine) v.fine(dmFine());
          stAmbience(game, v);
          if (DM[game] && DM[game].roam && DM[game].full) dmRoamSet(game, true);
-         if (v && c.roam && c.full && v.roam && !v.roam(true)) c.roam = false;
+
+
          if (v && c.street && c.full) { if (!v.street()) { c.street = false; dmDraw(game); return; } else dmStreetMap(game, v.streetAt(), true); }
          const kv = dmKeep(c) ? c.keepView : null; c.keepView = null;
          if (v && kv && v.view) { v.view({yaw: kv.yaw, tilt: kv.tilt, dist: kv.dist, ped: kv.ped, side: kv.side}); if (kv.auto) v.setAuto(true); dmZoomShow(cv, kv.dist); }
+         if (v && kv && kv.roamAt && c.roam) dmRoamPut(v, kv.roamAt);
          dmEnter(game, cv); dmExactShow(game, v);
          if (v && !c.auto) v.setAuto(false); dmHeightShow(game); dmAngleFollow(game); if (v && v.skinned && v.skinned()) dmMoves(game, v); if (v) dmTexOfAfterRead(game, cv); dmSwapReady(game, v); if (v) { dmApplyHide(game, v); dmPartsFill(game, v); dmHidShow(game, v); }
          if (v && v.highlight && c.hl && c.hl.id === c.pick) { v.highlight(c.hl.tids, 3500); c.hl = null; }
@@ -6618,7 +6658,7 @@ function dmStart(game) {
         const s2 = w.querySelector('.seg2'); if (s2) s2.innerHTML = c.cmpm ? '<span class="dmvk">Right:</span>' + ms.map(([v, t]) => `<button class="chip" data-dmhd2="${esc(game)}" data-v="${v}" aria-pressed="${v === c.cmpm}">${t}</button>`).join('') : '';
         const cur = dmHdm(game), n = cur === 'orig' ? i.any : i.hd;
         w.hidden = ms.length < 2;
-        w.querySelector('.seg').innerHTML = dmWearsSeg(game, ms, cur);
+        w.querySelector('.seg').innerHTML = dmWearsSeg(game, ms, ms.some(([v]) => v === cur || (v === 'gpack' && cur === 'gfill')) ? cur : 'orig');
         w.querySelector('.dmhdn').textContent = cur !== 'orig' && i.shown < i.hd ? `${i.shown} of ${i.hd} shown - this browser cannot draw the rest`
           : `${n} texture${n === 1 ? '' : 's'} with ${cur === 'orig' ? 'an HD version' : 'this kind of picture'}`;
         const ug = w.querySelector('[data-dmhdgame]'); if (ug) ug.remove();
@@ -6736,7 +6776,7 @@ function dmDraw(game) {
   document.querySelectorAll(`.dmcard[data-dmgame="${CSS.escape(game)}"]`).forEach(el => {
 
     const c0 = DM[game], cv0 = el.querySelector('.dmcv');
-    if (c0 && cv0 && cv0._dm && cv0._dm.view && cv0.closest('.dmviewer.ready') && !(c0.keepView && c0.keepView.carry)) c0.keepView = Object.assign({pick: cv0._dmPick, auto: !!c0.auto}, cv0._dm.view());
+    if (c0 && cv0 && cv0._dm && cv0._dm.view && cv0.closest('.dmviewer.ready') && !(c0.keepView && c0.keepView.carry)) c0.keepView = Object.assign({pick: cv0._dmPick, auto: !!c0.auto, roamAt: dmRoamAt(cv0._dm)}, cv0._dm.view());
     el.querySelectorAll('.dmcv, .dmcv2').forEach(cv => { if (cv._dm && cv._dm.stop) cv._dm.stop(); });
     const sc = el.querySelector('.dmgroups'), top = sc ? sc.scrollTop : 0, ga = el.querySelector('.gapp'), gtop = ga ? ga.scrollTop : 0;
     const was = el.querySelector('.dgviewer'), om = el.querySelector('.dgonm');
@@ -10208,6 +10248,7 @@ function renderLibrary() {
       <button class="chip librefresh" data-librefresh="1" title="Read your games again now (their state after a build or Update, new discs)" aria-label="Refresh the library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></svg></button>
       <a class="chip libyt" href="https://www.youtube.com/@Dr.TraskGC" target="_blank" rel="noopener" title="Sentinel GC on YouTube - videos and news from Dr.TraskGC" aria-label="Sentinel GC on YouTube (Dr.TraskGC's channel)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" class="ytplay"/></svg><span>Sentinel GC on YouTube</span></a>
       ${PATREON_URL ? `<a class="chip libyt libpat" href="${esc(PATREON_URL)}" target="_blank" rel="noopener" title="Support Sentinel GC on Patreon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.5" cy="9.5" r="6"/><rect x="3.5" y="3.5" width="3.5" height="17" rx="1"/></svg><span>Patreon</span></a>` : ''}
+      <span id="updslot">${updHtml()}</span>
       <input class="search" id="search" type="search" placeholder="Search titles" value="${esc(query)}" aria-label="Search titles">
       <select id="libsort" class="libsel" aria-label="Sort"${libView() === 'home' ? ' hidden' : ''}>${[['rec', 'Sort: recommended'], ['name', 'Sort: name'], ['last', 'Sort: last played'], ['most', 'Sort: most played']].map(([v, t]) =>
         `<option value="${v}"${((S.settings && S.settings.lib_sort) || 'rec') === v ? ' selected' : ''}>${t}</option>`).join('')}</select>
@@ -10820,7 +10861,7 @@ function renderSide() {
 
 
   if (g.state === 'built' && g.import_dir && !g.legacy) actions += `<button class="btn" data-act="build" title="Brings this game up to the installed engine. Only what changed is converted and compiled again, then the usual 60-second test run">Update</button><button class="btn" data-act="buildfresh" title="Converts this game again from its disc files, ignoring everything kept from the last build - for when the game seems wrong after an update. Takes as long as the first build">Rebuild from scratch</button>`;
-  if (g.state === 'built' && g.game) actions += `<button class="btn" data-act="send" title="Packs your newest recording of this game with its pictures, logs and the disc files it used into the support\\outbox folder - then just tell the developer &quot;I sent it&quot;">Send to the developer</button>`;
+  if (g.state === 'built' && g.game) actions += `<button class="btn" data-act="send" title="Packs your newest recording of this game with its pictures, logs and settings into the support\\outbox folder - no game files - then just tell the developer &quot;I sent it&quot;">Send to the developer</button>`;
   if (g.state === 'built' && g.game) actions += `<button class="btn" data-act="speedtest" title="Replays your newest recording as fast as this PC can - once with your settings and once with each comparison the developer ships (a few minutes) - and writes the result for the developer (support folder, bench.txt)">Speed test</button>`;
 
   if (g.state === 'built' && g.game && !g.legacy) actions += `<button class="btn" data-act="prepare" title="Runs the game hidden with the sound off for a few minutes - replaying your newest recordings, or walking through the menus by itself - so its graphics effects are built before you play and do not stutter the first time they appear. With HD textures on, it also notes which HD textures to pre-load. Your saves are not touched.">Prepare shaders</button>`;
@@ -10884,7 +10925,7 @@ function cardPressFx(side) {
 async function renderDoctor() {
   $('#main').innerHTML = `<h1>Doctor</h1><p class="sub">Checks, fix-it tools and logs for when something goes wrong. The developer reads the same files.</p>
     <div class="panelbox"><h3>At a glance</h3><div id="glance">Checking...</div></div>
-    <div class="panelbox"><h3>For the developer</h3><p>Something looked or sounded wrong in a game? Press <b>Send to the developer</b> on that game's card - it packs your newest recording with its pictures and logs - and tell the developer "I sent it". After every session Sentinel also writes a run report (speed, slowest moments, sound dropouts, crashes) into the <b>support</b> folder.</p>
+    <div class="panelbox"><h3>For the developer</h3><p>Something looked or sounded wrong in a game? Press <b>Send to the developer</b> on that game's card - it packs your newest recording with its pictures and logs, and no game files - and tell the developer "I sent it". After every session Sentinel also writes a run report (speed, slowest moments, sound dropouts, crashes) into the <b>support</b> folder.</p>
       <button class="btn" data-show="lastrun">Last run report</button> <button class="btn" data-show="status">Status</button> <button class="btn" data-show="bench">Speed test results</button> <button class="btn" data-open="support">Open support folder</button>
       <pre class="logview" id="supportview" hidden></pre></div>
     <div class="panelbox"><h3>Fix-it tools</h3>
@@ -11032,9 +11073,18 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 function renderManual() {
   $('#main').innerHTML = `<div class="manualwrap"><iframe class="manualframe" src="/manual/" title="Sentinel GC manual"></iframe></div>`;
 }
+
+
+
+function knowledgeNav() {
+  return api('/api/knowledge').catch(() => []).then(list => {
+    const b = document.querySelector('.nav[data-view="knowledge"]');
+    if (b) b.hidden = !(Array.isArray(list) && list.length);
+  });
+}
 async function renderKnowledge() {
   const list = await api('/api/knowledge').catch(() => []);
-  if (!list.length) { $('#main').innerHTML = `<h1>Knowledge</h1><p class="empty">The notes ship with the engine. Run Setup.bat to install them.</p>`; return; }
+  if (!list.length) { $('#main').innerHTML = `<h1>Knowledge</h1><p class="empty">No notes came with this copy of Sentinel.</p>`; return; }
   noteSel = noteSel || list[0].file;
   $('#main').innerHTML = `<h1>Knowledge</h1><p class="sub">The developer's notes: how the porting works, every bug found so far and the lessons from it.</p>
     <div class="kn"><nav aria-label="Notes">${list.map(n => `<button data-note="${esc(n.file)}" aria-current="${n.file === noteSel}">${esc(n.title)}</button>`).join('')}</nav>
@@ -11234,7 +11284,7 @@ const SET_TABS = [['folders', 'Games and folders'], ['play', 'Picture and play']
   ['look', 'Look and feel'], ['jobs', 'Updates and tests'], ['all', 'Show all']];
 const SET_TAB_OF = [[/^(Games folder|Library folders|Program folder|Memory card|N64 games)/, 'folders'], [/^Engine settings/, 'play'],
   [/^(Sound for all games|Sound profiles|Menu music)/, 'sound'], [/^Buttons for all games/, 'controls'], [/^Artwork and descriptions/, 'look'],
-  [/^(Make waiting clips|Update all games|Speed test all games|Prepare shaders)/, 'jobs']];
+  [/^(Make waiting clips|Update all games|Speed test all games|Prepare shaders|Sentinel GC updates)/, 'jobs']];
 function setTab() { try { const t = localStorage.getItem('settab'); return SET_TABS.some(([k]) => k === t) ? t : 'all'; } catch (e) { return 'all'; } }
 function setTabOf(pb) { const h = ((pb.querySelector('h3') || {}).textContent || '').trim(); const m = SET_TAB_OF.find(([re]) => re.test(h)); return m ? m[1] : 'look'; }
 function setTabsHtml() { const cur = setTab();
@@ -11340,6 +11390,8 @@ function renderSettings() {
     <div class="panelbox"><h3>Make waiting clips</h3><p>With Settings &rarr; "Make clips" set to <i>later</i>, your clips (F4 / Save a clip, Dash cam, Auto replay) wait here instead of being made when a game closes. This makes every waiting clip of every game now, one after another, each from a hidden replay of its session (nothing to watch; you can browse meanwhile). Their recordings are kept until they are made.</p>
       <button class="btn" id="clipsall">Make waiting clips</button></div>
     ${setGamesJobs()}
+    <div class="panelbox"><h3>Sentinel GC updates</h3><label><input type="checkbox" id="updcheck"${!S.settings || S.settings.update_check !== false ? ' checked' : ''}> Look for a new version of Sentinel GC once a day</label>
+      <p class="hint" style="margin-top:6px">Sentinel asks GitHub which release is the newest. Nothing about you, your PC or your games is sent. A newer release shows an Update button at the top of the main page; nothing is downloaded until you click it.</p></div>
     <div class="panelbox"><h3>Program folder</h3><p>${esc(S.program)}</p><button class="btn" data-open="program">Open in Explorer</button>
       ${S.windows ? '<button class="btn danger" id="uninstallsent" title="Removes Sentinel GC from this PC (asks first). Your games, imported discs, saves and screenshots are kept unless you tick the box in the uninstaller.">Uninstall Sentinel GC…</button>' : ''}<div class="err" id="uninsterr"></div></div>`;
   if ($('#uninstallsent')) $('#uninstallsent').onclick = async () => {
@@ -12842,6 +12894,60 @@ function mySecs() {
 function myAlbum(name) { const k = '_mymusic:' + name; return MYG[k] || (MYG[k] = {game: k, title: name, art: {}, path: k, mymusic: true}); }
 function myLoad(force) { if (!force && MY.t && Date.now() - MY.t < 30000) return; MY.t = Date.now();
   api('/api/mymusic').then(r => { MY.songs = r.songs || []; MY.formats = r.ingame_formats || MY.formats; mySecs(); if (view === 'music') renderMusic(); }).catch(() => {}); }
+
+
+
+
+
+
+let MU_LONG = 600, MU_HEAD = 15, MU_TAIL = 20, MU_EVERY = 5000;
+const MU_RES = {a: null, sent: 0, note: null, mine: null};
+function muResumeMap() { return (S && S.settings && S.settings.music_resume) || {}; }
+function muResumeSave(key, t) { const m = Object.assign({}, muResumeMap()); if ((m[key] || 0) === t) return; if (t) m[key] = t; else delete m[key];
+  if (S && S.settings) S.settings.music_resume = m; api('/api/musicpos', {key, t}).catch(() => {}); }
+function muResumeTick() { const c = MM.cur, a = c && c.a; if (!a) { MU_RES.a = null; return; }
+  const key = muNowKey(); if (!key) return;
+  if (a !== MU_RES.a) { MU_RES.a = a; MU_RES.sent = Date.now(); MU_RES.mine = {key, t: muResumeMap()[key] || 0};
+    const jump = () => { const at = muResumeMap()[key] || 0; if (MU_RES.a !== a || !(a.duration > MU_LONG) || at < MU_HEAD || at > a.duration - MU_TAIL || (a.currentTime || 0) > Math.min(5, MU_HEAD)) return;
+      try { a.currentTime = at; } catch (e) { return; } MU_RES.mine = {key, t: at}; MU_RES.note = {key, at, until: Date.now() + 9000}; if (view === 'music') renderMusic(); };
+    if (a.readyState >= 1) jump(); else a.addEventListener('loadedmetadata', jump, {once: true}); return; }
+  if (MU_RES.note && Date.now() > MU_RES.note.until) { MU_RES.note = null; if (view === 'music') renderMusic(); }
+  if (!(a.duration > MU_LONG)) return;
+  const t = a.currentTime || 0, end = a.duration - t < MU_TAIL, mine = MU_RES.mine && MU_RES.mine.key === key ? MU_RES.mine : (MU_RES.mine = {key, t: 0});
+
+
+
+  const ext = muResumeMap()[key] || 0;
+  if (a.paused && ext !== mine.t && ext >= MU_HEAD && ext < a.duration - MU_TAIL && Math.abs(ext - t) > MU_EVERY / 1000 + 1) {
+    try { a.currentTime = ext; } catch (e) { return; } MU_RES.mine = {key, t: ext}; MU_RES.note = {key, at: ext, until: Date.now() + 9000}; MU_RES.sent = Date.now();
+    if (view === 'music') renderMusic(); return; }
+  if (Date.now() - MU_RES.sent < MU_EVERY && !end) return; MU_RES.sent = Date.now();
+  const v = end || t < MU_HEAD ? 0 : Math.floor(t); if (a.paused && v === mine.t) return;
+  MU_RES.mine = {key, t: v}; muResumeSave(key, v); }
+setInterval(muResumeTick, 300);
+document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('[data-murestart]'))) return; const a = MM.cur && MM.cur.a, n = MU_RES.note;
+  if (a) { try { a.currentTime = 0; } catch (err) {   } } if (n) { muResumeSave(n.key, 0); MU_RES.mine = {key: n.key, t: 0}; } MU_RES.note = null; MU_RES.sent = Date.now(); if (view === 'music') renderMusic(); });
+function myCoverPick(what) { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif';
+  i.onchange = () => { const f = i.files && i.files[0]; if (f) myCoverSet(what, f); }; i.click(); }
+
+
+
+async function myCoverPng(file) {
+  const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  if (head[0] === 137 && head[1] === 80 && head[2] === 78 && head[3] === 71) return file;
+  let bm; try { bm = await createImageBitmap(file); } catch (e) { return null; }
+  const k = Math.min(1, 1024 / Math.max(bm.width, bm.height, 1)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(bm.width * k)); c.height = Math.max(1, Math.round(bm.height * k));
+  c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(b => res(b), 'image/png')); }
+async function myCoverSet(what, file) {
+  if (file && file.size > 40 * 1048576) return uiDialog('That picture is too large - 40 MB at most.', {kind: 'alert'});
+  if (file) { file = await myCoverPng(file); if (!file) return uiDialog('That file could not be opened as a picture.', {kind: 'alert'}); }
+  const q = what.song ? 'song=' + encodeURIComponent(what.song) : 'album=' + encodeURIComponent(what.album);
+  try { const r = await fetch('/api/mymusic/cover?' + q, {method: 'POST', headers: {'X-Token': TOKEN}, body: file ? await file.arrayBuffer() : new ArrayBuffer(0)});
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || 'the cover could not be saved');
+    MY.songs = j.songs || []; MY.t = Date.now(); Object.keys(MYG).forEach(k => { MYG[k].mycov = ''; }); if (view === 'music') renderMusic(); }
+  catch (e) { uiDialog(e.message, {kind: 'alert'}); } }
 function myPick(folder) { const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.accept = '.mp3,.ogg,.oga,.opus,.flac,.m4a,.aac,.wav,audio/*';
   if (folder) i.webkitdirectory = true; i.onchange = () => myAdd([...i.files]); i.click(); }
 async function myAdd(files) {
@@ -12867,7 +12973,9 @@ function muSongs() {
       out.push({key, game, g, i, title: names[key] || t.label || gTitle(g), secs: t.secs || 0, src: t.src, mine: st.state === 'mine'}); });
   }
   MY.songs.forEach((m, i) => { const g = myAlbum(m.album);
-    out.push({key: m.key, game: g.game, g, i, id: m.id, title: names[m.key] || m.title, secs: MY.secs[m.key] || 0, src: `/mymusic/${m.id}?t=${TOKEN}`, mine: true, own: true, ingame: m.ingame}); });
+    if (m.cover === 'album') g.mycov = `/mymusic/cover?album=${encodeURIComponent(m.album)}&t=${TOKEN}&v=${m.cover_v}`; else if (!m.cover && !MY.songs.some(x => x.album === m.album && x.cover === 'album')) g.mycov = '';
+    out.push({key: m.key, game: g.game, g, i, id: m.id, album: m.album, title: names[m.key] || m.title, secs: MY.secs[m.key] || 0, src: `/mymusic/${m.id}?t=${TOKEN}`, mine: true, own: true, ingame: m.ingame,
+      cover: m.cover || '', cov: m.cover === 'song' ? `/mymusic/cover?song=${m.id}&t=${TOKEN}&v=${m.cover_v}` : ''}); });
   return out; }
 function muSecs(s) { s = Math.round(s || 0); return s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : ''; }
 function muStars(key) { const r = (muP().ratings || {})[key] || 0;
@@ -12913,8 +13021,8 @@ function renderMusic() {
         <button type="button" class="muplay" data-muplay aria-label="${playing ? 'Pause' : 'Play'}">${ic(playing ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z')}</button>
         <button type="button" data-mustep="1" aria-label="Next song">${ic('M16 5h2v14h-2zM4 5v14l11-7z')}</button></div>
       <button type="button" class="muback" data-muback ${MU.hist.length ? '' : 'disabled'} title="${MU.hist.length ? 'Back to ' + esc(muWhere(MU.hist[MU.hist.length - 1])) : 'Nothing to go back to yet'}" aria-label="Back">${ic('M15 5l-7 7 7 7')}<span>Back</span></button>
-      <div class="mulcd${playing ? ' playing' : ''}" aria-live="polite">${cur ? `${muArt(cur.g)}<div class="mulcdt"><b>${esc(cur.title)}</b><span>${esc(gTitle(cur.g))}${MU.sel === 'pl' && MU.pl ? ' \u00b7 ' + esc(MU.pl) : ''}</span>
-          <div class="muprog"><span data-muel>0:00</span><i><b></b></i><span data-muleft></span></div></div>${(cur.g.art || {}).disc ? `<img class="mudisc" alt="" src="${artUrl(cur.g, 'disc')}">` : ''}` : '<div class="mulcdt"><b>Sentinel GC Music</b><span>Pick a song to play</span></div>'}</div>
+      <div class="mulcd${playing ? ' playing' : ''}" aria-live="polite">${cur ? `${muArt(cur.g, '', cur)}<div class="mulcdt"><b>${esc(cur.title)}</b><span>${MU_RES.note && MU_RES.note.key === cur.key ? `Resumed at ${muSecs(MU_RES.note.at)} \u00b7 <button type="button" class="murestart" data-murestart>Start over</button>` : esc(gTitle(cur.g)) + (MU.sel === 'pl' && MU.pl ? ' \u00b7 ' + esc(MU.pl) : '')}</span>
+          <div class="muprog" role="slider" tabindex="0" aria-label="Where in the song (click or drag to move, arrow keys step 5 seconds)" title="Click or drag to move in the song"><span data-muel>0:00</span><i><b></b></i><span data-muleft></span></div></div>${(cur.g.art || {}).disc ? `<img class="mudisc" alt="" src="${artUrl(cur.g, 'disc')}">` : ''}` : '<div class="mulcdt"><b>Sentinel GC Music</b><span>Pick a song to play</span></div>'}</div>
       <label class="muvol" title="Music volume">${ic('M4 9v6h4l5 4V5L8 9z')}<input type="range" min="0" max="100" data-muvol aria-label="Music volume" value="${Math.round(mmLevel('detail') * 100)}"></label>
       <div class="mumodes"><button type="button" data-mushuf aria-pressed="${MU.shuffle}" title="Shuffle ${MU.shuffle ? 'on' : 'off'}" aria-label="Shuffle">${ic('M16 4h4v4M20 4l-6.5 6.5M4 20l6-6M16 20h4v-4M20 20L4 4')}</button>
         <button type="button" data-murep aria-pressed="${MU.repeat !== 'off'}" aria-label="Repeat: ${MU.repeat}" title="Repeat: ${MU.repeat === 'all' ? 'all' : MU.repeat === 'one' ? 'this song' : 'off'}">${ic('M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4')}${MU.repeat === 'one' ? '<b>1</b>' : ''}</button></div>
@@ -12943,7 +13051,7 @@ function renderMusic() {
         ${MU.sel === 'album' && !MU.album ? '' : `<table class="mutable"><thead><tr><th></th>${[['name', 'Name'], ['time', 'Time'], ['game', 'Game'], ['kind', 'Kind'], ['plays', 'Plays'], ['rating', 'Rating']].map(([k, l]) => k === 'kind' ? `<th><span>${l}</span></th>` :
             `<th><button type="button" data-musort="${k}" aria-sort="${MU.sort === k ? (MU.dir > 0 ? 'ascending' : 'descending') : 'none'}">${l}</button></th>`).join('')}<th></th></tr></thead>
           <tbody>${L.map((s, n) => `<tr class="${s.key === now ? 'now' : ''}" data-murow="${n}" draggable="true" title="Drag onto a playlist on the left to add it; right-click for more"><td class="mun">${s.key === now ? '\u25b6' : n + 1}</td>
-            <td><button type="button" class="musong" data-muplayrow="${n}" title="Play ${esc(s.title)}">${muArt(s.g, 'lazy')}${esc(s.title)}</button></td>
+            <td><button type="button" class="musong" data-muplayrow="${n}" title="Play ${esc(s.title)}">${muArt(s.g, 'lazy', s)}${esc(s.title)}</button></td>
             <td>${muSecs(s.secs)}</td><td class="mug">${esc(gTitle(s.g))}</td><td><span class="mutag${s.mine ? ' mine' : ''}">${s.mine ? 'my file' : 'from disc'}</span></td><td>${(p.plays || {})[s.key] || 0}</td><td>${muStars(s.key)}</td>
             <td class="muact"><button type="button" data-munext="${n}" title="Play next">Next</button><button type="button" class="muaddpl" data-muadd="${n}" title="Add this song to a playlist (or drag the song onto a playlist on the left, or right-click it)">+ Playlist</button><button type="button" data-muren="${esc(s.key)}" title="Rename this song">Rename</button>${MU.sel === 'pl' ? `<button type="button" data-murm="${n}" title="Take it out of this playlist">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table>`}
       </section>
@@ -12952,8 +13060,8 @@ function renderMusic() {
   </div>`;
   MU.rows = L; MU.shownNow = now; MU.shownPaused = !!MM.paused; muProg(); muFit();
   const nm = document.querySelector('.mumain'); if (nm && keepScroll) nm.scrollTop = keepScroll; }
-function muArt(g, lazy) {
-  const u = artUrl(g, 'cover'); return u ? `<img alt=""${lazy ? ' loading="lazy"' : ''} src="${u}">` : '<i class="munoart" aria-hidden="true">\u266a</i>'; }
+function muArt(g, lazy, s) {
+  const u = (s && s.cov) || (g && g.mymusic ? g.mycov || '' : artUrl(g, 'cover')); return u ? `<img alt=""${lazy ? ' loading="lazy"' : ''} src="${u}">` : '<i class="munoart" aria-hidden="true">\u266a</i>'; }
 function muWhere(h) { return h.sel === 'album' ? (h.album ? gTitle(muGame(h.album) || {title: h.album}) : 'All albums') : h.sel === 'pl' ? h.pl
   : {songs: 'Songs', recent: 'Recently played', most: 'Most played', never: 'Never played', top: '4 stars and up', disc: 'From my discs', mine: 'My music files'}[h.sel] || 'Songs'; }
 function muProg() {
@@ -12961,6 +13069,18 @@ function muProg() {
   const t = a ? a.currentTime || 0 : 0, bar = document.querySelector('.muprog i b'), left = $('[data-muleft]');
   el.textContent = muSecs(t) || '0:00'; if (left) left.textContent = d ? '-' + (muSecs(d - t) || '0:00') : '';
   if (bar) bar.style.width = d ? (100 * Math.min(1, t / d)).toFixed(1) + '%' : '0'; }
+
+
+function muSeekAt(e) { const row = e.target.closest && e.target.closest('.muprog'), ln = row && row.querySelector('i'); if (!ln) return false;
+  const r = ln.getBoundingClientRect(); if (r.width < 4) return false;
+  mmSeekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); muProg(); return true; }
+document.addEventListener('pointerdown', e => { if (e.button !== 0 || !(e.target.closest && e.target.closest('.muprog'))) return;
+  if (!muSeekAt(e)) return; e.preventDefault(); const row = e.target.closest('.muprog');
+  const mv = ev => muSeekAt({target: row, clientX: ev.clientX}), up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); };
+  document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); });
+document.addEventListener('keydown', e => { const row = e.target.closest && e.target.closest('.muprog'); if (!row || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  const a = MM.cur && MM.cur.a; if (!a || !(a.duration > 0)) return; e.preventDefault();
+  mmSeekTo(Math.max(0, Math.min(1, ((a.currentTime || 0) + (e.key === 'ArrowLeft' ? -5 : 5)) / a.duration))); muProg(); });
 setInterval(() => { if (document.hidden || !document.querySelector('.mu')) return;
   if (muNowKey() !== MU.shownNow || !!MM.paused !== MU.shownPaused) renderMusic(); else muProg(); }, 500);
 document.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-muvol]')) { MM.vol.hover = +e.target.value; MM.mute.hover = false; mmApplyLevel(); } });
@@ -13044,9 +13164,9 @@ document.addEventListener('contextmenu', e => { const r = e.target.closest && e.
   e.preventDefault(); muMenuClose(); const n = +r.dataset.murow, s = (MU.rows || [])[n]; if (!s) return;
   const pls = (muP().playlists || []).map(x => x.name), m = document.createElement('div');
   m.className = 'mumenu'; m.setAttribute('role', 'menu');
-  m.innerHTML = `<b>${esc(s.title)}</b><button role="menuitem" data-mumi="play">Play now</button><button role="menuitem" data-mumi="next">Play next</button>
+  m.innerHTML = `<b>${esc(s.title)}</b><button role="menuitem" data-mumi="play">Play now</button>${muResumeMap()[s.key] ? `<button role="menuitem" data-mumi="fromstart">Play from the beginning (you left it at ${muSecs(muResumeMap()[s.key])})</button>` : ''}<button role="menuitem" data-mumi="next">Play next</button>
     <span>Add to playlist</span>${pls.map(x => `<button role="menuitem" data-mumi="pl" data-mumipl="${esc(x)}">\u2003${esc(x)}</button>`).join('')}<button role="menuitem" data-mumi="new">\u2003+ New playlist\u2026</button>
-    <button role="menuitem" data-mumi="ren">Rename\u2026</button>${MU.sel === 'pl' ? '<button role="menuitem" data-mumi="rm">Remove from this playlist</button>' : ''}${s.own ? '<button role="menuitem" data-mumi="myrm">Remove from your music\u2026</button>' : ''}
+    <button role="menuitem" data-mumi="ren">Rename\u2026</button>${MU.sel === 'pl' ? '<button role="menuitem" data-mumi="rm">Remove from this playlist</button>' : ''}${s.own ? `<span>Cover</span><button role="menuitem" data-mumi="covsong">\u2003Choose a cover for this song\u2026</button><button role="menuitem" data-mumi="covalbum">\u2003Choose a cover for the album (${esc(s.album)})\u2026</button>${s.cover === 'song' ? '<button role="menuitem" data-mumi="covsongrm">\u2003Remove this song\'s cover</button>' : ''}${s.g.mycov ? '<button role="menuitem" data-mumi="covalbumrm">\u2003Remove the album\'s cover</button>' : ''}` : ''}${s.own ? '<button role="menuitem" data-mumi="myrm">Remove from your music\u2026</button>' : ''}
     <span>Export</span><button role="menuitem" data-mumi="exsong">\u2003Export song</button><button role="menuitem" data-mumi="exalbum">\u2003Export album (${esc(gTitle(s.g))})</button>`;
   m.dataset.n = n; document.body.appendChild(m);
   const w = m.offsetWidth, h = m.offsetHeight; m.style.left = Math.min(e.clientX, innerWidth - w - 8) + 'px'; m.style.top = Math.min(e.clientY, innerHeight - h - 8) + 'px';
@@ -13055,6 +13175,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   if (!m) return; if (!b) { if (!e.target.closest('.mumenu')) muMenuClose(); return; }
   const n = +m.dataset.n, s = (MU.rows || [])[n], k = b.dataset.mumi; muMenuClose(); if (!s) return;
   if (k === 'play') return muPlayList(MU.rows, n, MU.shuffle);
+  if (k === 'fromstart') { muResumeSave(s.key, 0); return muPlayList(MU.rows, n, MU.shuffle); }
   const click = sel => { const el = document.querySelector(sel); if (el) el.click(); };
   if (k === 'next') return click(`[data-munext="${n}"]`);
   if (k === 'pl') return muAddTo(b.dataset.mumipl, s.key);
@@ -13062,6 +13183,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   if (k === 'ren') return click(`[data-muren="${CSS.escape(s.key)}"]`);
   if (k === 'rm') return click(`[data-murm="${n}"]`);
   if (k === 'myrm') return myRemove(s);
+  if (k === 'covsong') return myCoverPick({song: s.id}); if (k === 'covalbum') return myCoverPick({album: s.album});
+  if (k === 'covsongrm') return myCoverSet({song: s.id}, null); if (k === 'covalbumrm') return myCoverSet({album: s.album}, null);
   if (k === 'exsong') return muExport([s], gTitle(s.g));
   if (k === 'exalbum') return muExport(muSongs().filter(x => x.game === s.game), gTitle(s.g)); }, true);
 
@@ -13076,12 +13199,13 @@ async function muExport(list, album) {
 document.addEventListener('contextmenu', e => { const a = e.target.closest && e.target.closest('.mualb[data-mualbum]'); if (!a || view !== 'music') return;
   e.preventDefault(); muMenuClose(); const g = muGame(a.dataset.mualbum) || {title: a.dataset.mualbum}, m = document.createElement('div');
   m.className = 'mumenu'; m.setAttribute('role', 'menu');
-  m.innerHTML = `<b>${esc(gTitle(g))}</b><button role="menuitem" data-mualmi="play">Play album</button><button role="menuitem" data-mualmi="export">Export album</button>`;
+  m.innerHTML = `<b>${esc(gTitle(g))}</b><button role="menuitem" data-mualmi="play">Play album</button><button role="menuitem" data-mualmi="export">Export album</button>${g.mymusic ? `<button role="menuitem" data-mualmi="cover">Choose a cover\u2026</button>${g.mycov ? '<button role="menuitem" data-mualmi="coverrm">Remove the cover</button>' : ''}` : ''}`;
   m.dataset.game = a.dataset.mualbum; document.body.appendChild(m);
   m.style.left = Math.min(e.clientX, innerWidth - m.offsetWidth - 8) + 'px'; m.style.top = Math.min(e.clientY, innerHeight - m.offsetHeight - 8) + 'px';
   const f = m.querySelector('button'); if (f) f.focus(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.mumenu [data-mualmi]'); if (!b) return;
   const m = b.closest('.mumenu'), game = m.dataset.game, L = muSongs().filter(x => x.game === game), g = muGame(game) || {title: game}; muMenuClose();
+  if (b.dataset.mualmi === 'cover') return myCoverPick({album: g.title}); if (b.dataset.mualmi === 'coverrm') return myCoverSet({album: g.title}, null);
   if (b.dataset.mualmi === 'play') muPlayList(L, 0, MU.shuffle); else muExport(L, gTitle(g)); }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-myadd]'); if (b) myPick(b.dataset.myadd === 'folder'); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.mumenu')) { e.preventDefault(); muMenuClose(); } });
@@ -13945,6 +14069,14 @@ document.addEventListener('pointerdown', e => {
   const up = () => { fr.removeEventListener('pointermove', move); fr.removeEventListener('pointerup', up); fr.removeEventListener('pointercancel', up); };
   fr.addEventListener('pointermove', move); fr.addEventListener('pointerup', up); fr.addEventListener('pointercancel', up);
 });
+
+
+
+
+let PLAY_RUN = null;
+function playRunSync() { const r = !!jobsRunning(); if (r === PLAY_RUN) return; PLAY_RUN = r; const games = new Set();
+  document.querySelectorAll('.topplay[data-tpgame], .statesbox[data-ssgame]').forEach(el => { if (r) el.dataset.tprun = '1'; else delete el.dataset.tprun; games.add(el.dataset.tpgame || el.dataset.ssgame); });
+  games.forEach(g => { try { ssDraw(g); } catch (e) {   } }); }
 function ssDraw(game) { document.querySelectorAll(`.statesbox[data-ssgame="${CSS.escape(game)}"]`).forEach(el => { morphHtml(el, el.classList.contains('ssstrip') ? ssStripHtml(game, el.dataset.ssdisc, !!el.dataset.tprun) : ssHtml(game, el.dataset.ssdisc, false)); });
   ssStripCenter(game); hsDraw(game); setTimeout(savTabApply, 0);
   document.querySelectorAll(`.topplay[data-tpgame="${CSS.escape(game)}"]`).forEach(el => { if (el.closest('.ssstrip')) return; morphHtml(el, el.dataset.tphome ? homePlayHtml(game, !!el.dataset.tprun) : topPlayHtml(game, !!el.dataset.tprun)); });
@@ -13995,7 +14127,8 @@ function homePlayHtml(game, running) {
     ${T ? '' : '<div class="tphint sub">Starts the game fresh - it loads your memory card saves itself</div>'}${cont}${testSwitchHtml(dis)}`;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tptest]'); if (!b) return;
-  TESTMODE = !TESTMODE; const box = b.closest('.topplay'); if (box) ssDraw(box.dataset.tpgame); });
+  TESTMODE = !TESTMODE; const box = b.closest('.topplay'); if (box) setTimeout(() => ssDraw(box.dataset.tpgame), 0); });
+
 function savShort(w) { const d = new Date(String(w).replace(' ', 'T')); return isNaN(d) ? w : d.toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'}); }
 var TPMENU = '';
 document.addEventListener('click', e => { document.querySelectorAll('details.savmore[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.savmenu .btn')) d.open = false; }); });
@@ -14053,6 +14186,7 @@ function gtFill() {
     const legend = `<p class="gtlegend">${d.ratings.map(([k, t, h]) => `<span class="gtr gtr-${k}" title="${esc(h)}">${esc(t)} ${count(k)}</span>`).join(' ')}</p>`;
     body = legend + `<table class="gt"><thead><tr><th>Game</th><th>How it plays</th><th>Known problems</th><th>What shows it</th></tr></thead><tbody>${d.compat.map(r => {
       const ev = [], e = r.evidence || {}, b = r.speedtest;
+      if (r.finished) ev.push('played to the end in Sentinel by its developer');
       if (e.plays) ev.push(`played past its menus in the developer's check (${esc(e.plays)})`); else if (e.starts) ev.push(`started in the developer's check (${esc(e.starts)})`);
       if (b && b.play_fps) ev.push(`your speed test: ${Math.round(b.play_fps)} frames a second (${esc(b.when)})`);
       if (r.played_secs) ev.push(`you played ${gtHours(r.played_secs)}`);
@@ -14218,6 +14352,30 @@ async function pollJob() {
 
 
 
+
+
+
+function updHtml() {
+  const u = S && S.update; if (!u) return '';
+  if (u.state === 'downloading') return `<span class="chip updchip busy" role="status">Downloading ${esc(u.version)} - ${u.pct | 0} %</span>`;
+  if (u.state === 'ready') return `<button class="chip updchip" data-restart="" title="The update is downloaded and checked. Sentinel restarts and installs it.">Restart to finish the update</button>`;
+  const err = u.state === 'error' && u.error ? `<span class="upderr" role="alert">${esc(u.error)}</span>` : '';
+  if (!u.direct) return `<a class="chip updchip" href="${esc(u.page)}" target="_blank" rel="noopener" title="Sentinel GC ${esc(u.version)} is out. Opens the release page - download it there.">Update to ${esc(u.version)}</a>`;
+  return `<button class="chip updchip" data-update="" title="Sentinel GC ${esc(u.version)} is out. Downloads it (${(u.size / 1048576).toFixed(1)} MB), checks it and restarts Sentinel. Your games and saves stay as they are.">${u.state === 'error' ? 'Try the update again' : 'Update to ' + esc(u.version)}</button>${err}`;
+}
+let updShown = '', updAuto = false;
+function updSync() {
+  const el = document.getElementById('updslot'); const h = updHtml();
+  if (el && h !== updShown) { el.innerHTML = h; updShown = h; } else if (!el) updShown = '';
+  const u = S && S.update;
+  if (u && u.state === 'ready' && updAuto) { updAuto = false; restartSentinel(); }
+}
+async function updStart() {
+  try { const r = await api('/api/update', {}); S.update = r.update; updAuto = true; updSync(); }
+  catch (e) { alert(e.message); }
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-update]')) updStart(); });
+document.addEventListener('change', e => { if (e.target.id === 'updcheck') api('/api/libprefs', {update_check: e.target.checked}).then(s2 => { S.settings = s2; }).catch(err => alert(err.message)); });
 function engineBanner(on) {
   let b = document.getElementById('engbanner');
   if (!on) { if (b) b.remove(); return; }
@@ -14429,6 +14587,7 @@ function clipAsk() {
 
 
 
+
 const MEDIAASK = {open: false};
 function mediaAsk() {
   if (MEDIAASK.open || document.querySelector('.uidlg')) return;
@@ -14444,10 +14603,9 @@ function mediaAsk() {
     <div class="uidlg-row caskrow"><button class="uidlg-btn" data-mask="later">Later</button><button class="uidlg-btn main" data-mask="yes">Yes</button></div></div>`;
   el.querySelector('.uidlg-t').textContent = `Bring in the ${both ? 'music and movies' : q.music ? 'music' : 'movies'} for ${q.title}?`;
   el.querySelector('.uidlg-b').textContent = `${q.title} is ready to play now. Later: the game card's buttons do it whenever you like.`;
-  let timer = 0;
   const close = async choice => {
     if (!el.isConnected) return;
-    clearTimeout(timer); removeEventListener('keydown', key, true); el.classList.add('out');
+    removeEventListener('keydown', key, true); el.classList.add('out');
     setTimeout(() => el.remove(), reduceMotion.matches ? 0 : 160); MEDIAASK.open = false;
     if (prev && prev.focus) try { prev.focus({preventScroll: true}); } catch (e) {   }
     const mu = el.querySelector('[data-mask-music]'), mo = el.querySelector('[data-mask-movies]');
@@ -14462,7 +14620,6 @@ function mediaAsk() {
   };
   addEventListener('keydown', key, true);
   el.addEventListener('click', e => { const b = e.target.closest('[data-mask]'); if (b && !b.disabled) close(b.dataset.mask); });
-  timer = setTimeout(() => close('later'), 120000);
   document.body.appendChild(el);
   requestAnimationFrame(() => el.querySelector('[data-mask="yes"]').focus({preventScroll: true}));
 }
@@ -14518,7 +14675,7 @@ document.addEventListener('change', e => { if (e.target.id === 'hidepaths') api(
   if (e.target.checked) hidePathsSync(); else location.reload(); }).catch(err => alert(err.message)); });
 async function refresh() {
   try { const prev = JSON.stringify([S.library, S.scanning]) + updKey(); S = await api('/api/state');
-    $('#version').textContent = S.version; engineBanner(!!S.engine_waiting); clipMaking(); clipAsk(); mediaAsk(); menuApply(); hidePathsSync(); glowSync(); themeSync(); dockSync(); spinApply(); hoverApply(); mmSync(); mvSync(); dwLoad(); if (!!GLINT.rep !== glintRepeatOn()) glintRepeat(); beltStart();
+    $('#version').textContent = S.version; engineBanner(!!S.engine_waiting); updSync(); playRunSync(); clipMaking(); clipAsk(); mediaAsk(); menuApply(); hidePathsSync(); glowSync(); themeSync(); dockSync(); spinApply(); hoverApply(); mmSync(); mvSync(); dwLoad(); if (!!GLINT.rep !== glintRepeatOn()) glintRepeat(); beltStart();
     if (view === 'library' && prev !== JSON.stringify([S.library, S.scanning]) + updKey() && document.activeElement?.id !== 'search') render(); else renderSide();
     if (view === 'settings' && prev !== JSON.stringify([S.library, S.scanning]) + updKey()) { const box = document.getElementById('setgamesjobs');
       if (box && !box.contains(document.activeElement)) box.outerHTML = setGamesJobs(); }
@@ -14713,7 +14870,7 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && selected && !cardMin) minimizeCard(); });
 new ResizeObserver(() => { const d = $('#dock'), r = document.documentElement.style; r.setProperty('--dock', d.offsetHeight + 'px');
   if (d.classList.contains('collapsed')) r.setProperty('--dockfold', d.offsetHeight + 'px'); }).observe($('#dock'));
-refresh().then(() => { render(); titleBarColor(); }); setInterval(refresh, 2000);
+refresh().then(() => { render(); titleBarColor(); knowledgeNav(); }); setInterval(refresh, 2000);
 
 
 

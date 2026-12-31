@@ -23,7 +23,7 @@
   },
   "savecontext": "80154e30",
   "why": "Boot Nightfire.elf directly. v1.36 generalisation test (gcport --no-known + portdiff): the REAL boot path (sys/main.dol = BaseGC loader -> Nightfire.elf as a module) now reaches the title screen with identical code, but on START the loader hands over to driving.elf instead of the menu and the game stops - the loader's choice depends on state the direct boot sets differently (open question 10; same mechanism as the driving levels, which the direct boot can't reach yet: driving.elf is not in this build). 80156cd4 = RealMode() (MMU off, nothing to do on a host).",
-  "sentinel_status": "Playable: the whole game has been played on this PC (sessions 2-3). Memory cards and stereo sound work.",
+  "sentinel_status": "Playable: the whole game has been played in Sentinel. Memory cards and stereo sound work.",
   "cheat_calls": [
    {
     "addr": "0x80078528",
@@ -47,7 +47,7 @@
   "name": "mariokartdoubled",
   "short_title": "Mario Kart: Double Dash!!",
   "why": "Session 4: no manual decisions needed - the generic rules (main.dol, no modules, no HLE overrides) boot it. Runtime gaps found on it were fixed generically: DOL bss zeroed before the sections (02 #117), Nintendo's JSystem/Zelda sound program protocol (runtime/zelda.c; renderer still silent), z textures (02 #118), VI beam counter over two fields (02 #119). Names: files/debugInfoS.MAP is from another build (mapnames.py aligns it). Smoke test: config/mariokartdoubled.smoke.json.",
-  "sentinel_status": "Playable on this PC with stereo sound (Grand Prix races, session 4). Menus 60 fps; races ~30 fps and the race intro/countdown ~21 fps on an AMD GPU + 4-core CPU (v1.33) - speed work in progress. Every run writes a report for the developer.",
+  "sentinel_status": "Playable: played to the end in Sentinel. Races run at full speed with stereo sound on the mid-range PC it was played on.",
   "cheat_switches": [
    {
     "addr": "0x8020CFD0",
@@ -56,7 +56,17 @@
     "expect": "0x3bc00003",
     "why": "the item roll's fallback when no row of the odds table may be given (li r30, 3 = banana); 'Sold-out picks give mushrooms, not bananas' writes 4 (mushroom) into 80001F00 (free low RAM) - the player auto18: the second item of a double box and CPU rolls fell back to bananas"
    }
-  ]
+  ],
+  "known_fixes": [
+   {
+    "addr": "0x801ccf28",
+    "size": 4,
+    "value": "0x3c800068",
+    "expect": "0x3c800060",
+    "name": "race memory 6 MB -> 6.5 MB (Mario Kart cheats, 02 #966)"
+   }
+  ],
+  "known_fixes_why": "v2.02d (02 #966, recording auto31): the race scene makes its own memory pool with a fixed size, 6 MB (801ccf28 lis r4,0x60, the size handed to the scene's base constructor 801cc590), out of a 7.4 MB parent that keeps 1.4 MB idle for the whole race. Luigi Circuit with the pool cheat left 96 KB; Peach Beach ran out while the race screen was being built (objects came back empty, a call through 0). 6.5 MB is the size the game itself gives the scene between two races (0x680000 seen in the parent at field 9860), so the parent is known to hold it. Our own find (tools: FAULT_DUMP, the pool walk in notes 19); no one else's patch."
  },
  "GM8E01": {
   "name": "metroidprime",
@@ -94,7 +104,7 @@
     "name": "MusyX clock (Rogue Leader freeze, 27 v1.75d)"
    }
   ],
-  "known_fixes_why": "v1.75d (the player's run4, freeze at mission start, 27 'v1.75d ROGUE'): MusyX's synth tick (FUN_8001d9ec) adds a cost for the time since the audio-DMA interrupt (FUN_80026d28: OSGetTick- start, in microseconds, over 200 = DSP overloaded). Our game clock follows real time, so when the PC stalls the audio thread looks late, MusyX steals voices - the stream's too - and its voice callback with handle -1 corrupts the voice lists past the table (endless loop = the freeze). FUN_80026d28 now returns 0 (li r3,0; blr): voice stealing for too many voices still works, PC slowness no longer triggers it.",
+  "known_fixes_why": "v1.75d (a play session, freeze at mission start, 27 'v1.75d ROGUE'): MusyX's synth tick (FUN_8001d9ec) adds a cost for the time since the audio-DMA interrupt (FUN_80026d28: OSGetTick- start, in microseconds, over 200 = DSP overloaded). Our game clock follows real time, so when the PC stalls the audio thread looks late, MusyX steals voices - the stream's too - and its voice callback with handle -1 corrupts the voice lists past the table (endless loop = the freeze). FUN_80026d28 now returns 0 (li r3,0; blr): voice stealing for too many voices still works, PC slowness no longer triggers it.",
   "value_hooks": {
    "0x7fc14d30": {
     "fpr": 1,
@@ -123,7 +133,7 @@
     "expect": "0x9421fff0"
    }
   },
-  "report_hooks_why": "FUN_80067d4c prints \"CRITICAL ERROR %s ABORTING\" and then polls the drive forever (the player's run2 freeze at the train, 33 v1.75d) - the log now says [game gave up] with the message, so the developer reads it instead of rebuilding with prints."
+  "report_hooks_why": "FUN_80067d4c prints \"CRITICAL ERROR %s ABORTING\" and then polls the drive forever (a play session freeze at the train, 33 v1.75d) - the log now says [game gave up] with the message, so the developer reads it instead of rebuilding with prints."
  },
  "GMPE01": {
   "name": "marioparty4",

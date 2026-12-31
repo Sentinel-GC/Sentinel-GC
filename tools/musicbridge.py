@@ -22,6 +22,7 @@ import hashlib
 import json
 import os
 import re
+import unicodedata
 import sys
 import threading
 import time
@@ -34,8 +35,19 @@ def engine_reads(path):
     return os.path.splitext(str(path or ''))[1].lower() in ENGINE_READS
 
 
+_MARKS = dict.fromkeys(map(ord, '\u2122\u00ae\u00a9\u2120'), None)
+_PLAIN = {0x2018: "'", 0x2019: "'", 0x201c: '"', 0x201d: '"', 0x2013: '-', 0x2014: '-', 0x2026: '...', 0x00d7: 'x', 0x00df: 'ss',
+          0x00e6: 'ae', 0x00c6: 'AE', 0x00f8: 'o', 0x00d8: 'O', 0x0142: 'l', 0x0141: 'L'}
+
+
 def _clean(s, n=120):
-    return re.sub(r'[\t\r\n]+', ' ', str(s or '')).strip()[:n]
+    ""
+
+
+    s = re.sub(r'[\t\r\n]+', ' ', str(s or '')).translate(_MARKS).translate(_PLAIN)
+    s = ''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))
+    s = s.encode('ascii', 'replace').decode('ascii')
+    return re.sub(r' {2,}', ' ', re.sub(r' +([:;,.!?])', r'\1', s)).strip()[:n]
 
 
 def songs_of(game, st, title, names=None):
@@ -65,7 +77,7 @@ def own_songs(items, names=None):
     return [(s['key'], _clean(s['album']), _clean(names.get(s['key']) or s['title']), 0) for s in items if engine_reads(s['file'])]
 
 
-def lib_text(songs, playlists, covers=None, recent=None):
+def lib_text(songs, playlists, covers=None, recent=None, song_covers=None, resume=None):
     ""
 
 
@@ -88,6 +100,12 @@ def lib_text(songs, playlists, covers=None, recent=None):
         g = _clean(g) or '?'
         if g in titles and path and '\t' not in path and '\n' not in path and os.path.isfile(path):
             lines.append(f'C\t{g}\t{path}')
+    for k, path in sorted((song_covers or {}).items()):
+        if k in have and path and '\t' not in path and '\n' not in path and os.path.isfile(path):
+            lines.append(f'K\t{k}\t{path}')
+    for k, at in (resume or {}).items():
+        if k in have and isinstance(at, (int, float)) and not isinstance(at, bool) and 1 <= at < 400000:
+            lines.append(f'T\t{k}\t{int(at)}')
     return '\n'.join(lines) + '\n'
 
 
@@ -138,13 +156,13 @@ def _cache_plain(folder):
 class Bridge:
     ""
 
-    def __init__(self, folder, resolve, cache=None, log=None, on_add=None):
-        self.dir, self.resolve, self.log, self.on_add = folder, resolve, log or (lambda m: None), on_add
+    def __init__(self, folder, resolve, cache=None, log=None, on_add=None, on_pos=None):
+        self.dir, self.resolve, self.log, self.on_add, self.on_pos = folder, resolve, log or (lambda m: None), on_add, on_pos
         self.cache = cache or _cache_plain(folder)
         self.stopped = threading.Event()
         self.answered = 0
         os.makedirs(folder, exist_ok=True)
-        for nm in ('want.txt', 'want.tmp', 'ready.txt', 'ready.tmp', 'add.txt', 'add.txt.taking'):
+        for nm in ('want.txt', 'want.tmp', 'ready.txt', 'ready.tmp', 'add.txt', 'add.txt.taking', 'pos.txt', 'pos.tmp'):
             try:
                 os.remove(os.path.join(folder, nm))
             except OSError:
@@ -196,6 +214,19 @@ class Bridge:
                 out.append((name, key))
         return out
 
+    def place(self):
+        ""
+        p = os.path.join(self.dir, 'pos.txt')
+        try:
+            ln = open(p, encoding='utf-8').read().strip()
+            os.remove(p)
+        except OSError:
+            return None
+        key, _, sec = ln.partition('\t')
+        if not key or ' ' in key or len(key) > 200 or not sec.isdigit() or int(sec) >= 400000:
+            return None
+        return key, int(sec)
+
     def poll(self):
         if self.on_add:
             for name, key in self.adds():
@@ -203,6 +234,13 @@ class Bridge:
                     self.on_add(name, key)
                 except Exception as e:
                     self.log(f'music in the game: not added to {name!r} ({e!r})')
+        if self.on_pos:
+            at = self.place()
+            if at:
+                try:
+                    self.on_pos(*at)
+                except Exception as e:
+                    self.log(f'music in the game: the place in {at[0]!r} was not saved ({e!r})')
         w = os.path.join(self.dir, 'want.txt')
         try:
             key = open(w, encoding='utf-8').read().strip()

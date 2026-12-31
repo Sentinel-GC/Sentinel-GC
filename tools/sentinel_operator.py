@@ -88,6 +88,12 @@ ROLES = {
     'state_variable': "a variable of the game that differed from Dolphin right before the first real difference (blackbox.py why)",
     'disc_layout':    "Dolphin builds this game's disc with the files at other places (the Black Box compares its reads by data)",
     'blackbox_pattern': "a difference a learned pattern calls probably harmless - the same kind the developer judged harmless in another game",
+
+    'own_module':     "a program module the game makes itself and links at run time (not a file of the disc - F-Zero GX "
+                      "keeps its whole main program encrypted in a data file): seen = linked, runs as run-time code; "
+                      "learned = saved by the engine (captured_rels), the next Update translates it; proven = translated ahead",
+    'run_time_code':  "how much of the game ran without a translation in its test run (routines interpreted, regions "
+                      "translated while playing) - the games whose speed the run-time translator decides, most first",
     'sound_engine':   "the sound engine the game's mails to the sound chip show: AX command lists (BABE mails), another DSP "
                       "program, or none (tools/blackbox.py; v2.01y)",
     'sparring_todo':  "a GameCube feature this game uses that no Sparring Partner test covers yet, ranked by games x differences x "
@@ -701,7 +707,51 @@ def all_roles():
     return out
 
 
-SOURCES = [from_knowngames, from_learned, from_movieplayers, from_debugmenus, from_proofs, from_pcport, from_versions, from_widescreen, from_models, from_lookcheck, from_dolphin, from_blackbox, from_moves_sfx, from_snapshots, from_twins, from_assembly, from_drawcheck, from_chain, from_sparring, from_gamedraw, from_grown]
+def from_runtime_code(game, gd):
+    ""
+
+
+
+    out = []
+    try:
+        import rel
+        caps = rel.captured(gd)
+    except Exception:
+        caps = []
+    for c in caps:
+        done = os.path.join(gd, 'src', c['tag'], os.path.basename(c['path']))
+        ahead = os.path.exists(done) and os.path.getsize(done) == os.path.getsize(c['path'])
+        out.append(entry('own_module', None, 'captured', f'module id {c["id"]} ({c["code"] >> 10} KB of code) made by the game itself: '
+                         + ('saved and translated ahead of time' if ahead else 'saved - the next Update translates it (until then it runs as run-time code)'),
+                         'proven' if ahead else 'learned', {'id': c['id'], 'code': c['code'], 'translated': ahead}))
+    have = {c['id'] for c in caps}
+    try:
+        log = open(os.path.join(gd, 'scanrun_log.txt'), encoding='utf-8', errors='replace').read()
+    except OSError:
+        log = ''
+    for m in re.finditer(r'REL id (\d+) \(not on the disc as a file - made by the game\)', log):
+        if int(m.group(1)) not in have:
+            have.add(int(m.group(1)))
+            out.append(entry('own_module', None, 'test run', f'module id {m.group(1)} made by the game itself and linked at run time: its code runs as '
+                             'run-time code - a session on an engine with the capture (02 #951) saves it for the next Update', 'seen',
+                             {'id': int(m.group(1)), 'translated': False}))
+    try:
+        txt = open(os.path.join(gd, 'scanrun.txt'), encoding='utf-8', errors='replace').read()
+    except OSError:
+        txt = ''
+    m = re.search(r'code made while it runs: (\d+) routine\(s\) without a translation \((\d+) instructions interpreted\)(?:.*?: (\d+) regions)?', txt)
+    if m and int(m.group(1)):
+        n, ins, reg = int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)
+        out.append(entry('run_time_code', None, 'test run', f'{n} routine(s) ran without a translation in the 60 s test run ({ins} instructions '
+                         f'interpreted, {reg} region(s) translated while playing)' + (' - it makes a module itself: see own_module' if have else ''),
+                         'seen', {'routines': n, 'instructions': ins, 'regions': reg}))
+    return out
+
+
+from_runtime_code.ROLES = ['own_module', 'run_time_code']
+
+
+SOURCES = [from_runtime_code, from_knowngames, from_learned, from_movieplayers, from_debugmenus, from_proofs, from_pcport, from_versions, from_widescreen, from_models, from_lookcheck, from_dolphin, from_blackbox, from_moves_sfx, from_snapshots, from_twins, from_assembly, from_drawcheck, from_chain, from_sparring, from_gamedraw, from_grown]
 
 
 def checks(game, gd):

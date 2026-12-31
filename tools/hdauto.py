@@ -37,6 +37,7 @@
 
 
 
+import http.client
 import json
 import os
 import platform
@@ -478,7 +479,7 @@ def upscaler():
                     f.write(b); got += len(b)
                     if total and got * 10 // total != last:
                         last = got * 10 // total; say(f'download {got * 100 // total}%')
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             raise RuntimeError(f'could not download the upscaler ({e}) and "{BUNDLE}.001" is not in the Project Sentinel '
                                'folder - check the internet connection, or put the AI upscaler pieces that came with '
                                'Sentinel back into its folder')

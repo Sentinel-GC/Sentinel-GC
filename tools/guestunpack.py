@@ -143,7 +143,7 @@ def build(game, desc, work):
     open(os.path.join(work, 'harness.c'), 'w').write(defs + HARNESS)
     rt = os.path.join(ROOT, 'runtime')
     srcs = [os.path.join(work, 'harness.c'), os.path.join(work, 'routines.c'), os.path.join(rt, 'runtime.c'),
-            os.path.join(rt, 'fma.c'), os.path.join(TOOLS, 'audit', 'stubs.c')]
+            os.path.join(rt, 'fma.c'), os.path.join(TOOLS, 'guest_stubs.c')]
     inc = ['-I' + os.path.join(gd, 'src'), '-I' + rt]
     if hdtex.IS_WIN:
         import build as _b

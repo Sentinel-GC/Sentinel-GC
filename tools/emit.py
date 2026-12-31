@@ -28,7 +28,7 @@ def mask32(mb, me):
 
 REPORT_KINDS = {'report': 0, 'panic': 1, 'gaveup': 2}
 VALUE_HOOKS = {'rt_ws_aspect', 'rt_ws_halftan', 'rt_ws_footangle', 'rt_ws_try'}
-CTX_HOOKS = {'rt_n64_projection', 'rt_n64_tlut', 'rt_n64_rdptri'}
+CTX_HOOKS = {'rt_n64_projection', 'rt_n64_tlut', 'rt_n64_rdptri', 'rt_rel_capture'}
 
 
 GX_ST_SIZE = {'wr32': 4, 'wr16': 2, 'wr8': 1}

@@ -149,13 +149,17 @@ def fetch(url, limit=MAX_PAGE_BYTES, timeout=30):
     ""
     if urlparse(url).scheme not in ('http', 'https'):
         raise ValueError('only http(s) addresses')
+    import http.client
     import urllib.request
     rq = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,image/*;q=0.8,*/*;q=0.5'})
-    with urllib.request.urlopen(rq, timeout=timeout) as r:
-        data = r.read(limit + 1)
-        if len(data) > limit:
-            raise ValueError('the page is too big to keep')
-        return data, r.geturl(), r.headers.get('Content-Type', '')
+    try:
+        with urllib.request.urlopen(rq, timeout=timeout) as r:
+            data = r.read(limit + 1)
+            if len(data) > limit:
+                raise ValueError('the page is too big to keep')
+            return data, r.geturl(), r.headers.get('Content-Type', '')
+    except http.client.HTTPException as e:
+        raise OSError(f'the transfer was cut off ({type(e).__name__})') from None
 
 
 def _decode(data, ctype):

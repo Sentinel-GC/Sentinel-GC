@@ -40,7 +40,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 
 
 
-MODEL_FILE_RE = (r'^(model\.json|model\.bin|tex_[0-9a-f]{4,8}\.png|hd_[0-9a-f]{4,8}(_(?:ai|pack|mine|gfill|gpack|gai|gtry))?\.bin|'
+MODEL_FILE_RE = (r'^(model\.json|model\.bin|hd\.json|tex_[0-9a-f]{4,8}\.png|hd_[0-9a-f]{4,8}(_(?:ai|pack|mine|gfill|gpack|gai|gtry))?\.bin|'
                  r'moves\.json|move_\d{1,4}\.bin|flat\.json|snd_[a-z0-9_]{1,24}_\d{1,4}\.wav)$')
 
 def _theme_ids():
@@ -99,6 +99,7 @@ SETTINGS = os.path.join(PROG, 'sentinel_settings.json')
 LOG = os.path.join(PROG, 'sentinel_log.txt')
 import libpaths
 import playguard
+import selfupdate
 
 
 GALLERY_ART_BUSY = set()
@@ -492,6 +493,64 @@ def tex_dolphin_name(k):
             else f"tex1_{k['w']}x{k['h']}_{k['tex']}_{k['fmt']}.png")
 
 
+def hd_stamp(dirs, extra=''):
+    ""
+
+
+
+    h = hashlib.sha1(extra.encode('utf-8', 'replace'))
+    for d in dirs:
+        try:
+            st = os.stat(os.path.join(d, 'hdtex.idx'))
+            h.update(f'|{d}|{st.st_mtime_ns}|{st.st_size}'.encode('utf-8', 'replace'))
+        except OSError:
+            pass
+    return h.hexdigest()[:12]
+
+
+def game_env_set(game, changes, reset=False, legacy=False):
+    ""
+
+
+    import sentinel_settings
+    e = legacy_env() if legacy else game_env(game)
+    if reset:
+        e = {k: v for k, v in e.items() if k not in sentinel_settings.KEYS}
+    e = sentinel_settings.apply(e, changes or {}, allow_default=not legacy)
+    ov = [] if legacy else sentinel_settings.overrides_recommended(changes, sentinel_settings.recommended(GD(game)))
+    if ov:
+        e = sentinel_settings.with_rec_skip(e, ov)
+    if legacy:
+        write_legacy_env(e)
+    else:
+        safefile.write_json(os.path.join(GD(game), 'env.json'), e)
+
+
+
+    with LOCK:
+        for it in LIB['items']:
+            if (legacy and it.get('legacy')) or (not legacy and it.get('game') == game):
+                it['env'] = dict(e)
+                it['eff'] = legacy_env() if legacy else eff_env(game)
+                it['gx_thread'] = e.get('GX_THREAD', '1') != '0'
+    threading.Thread(target=scan_library, daemon=True).start()
+    return e
+
+
+def gallery_hd_on(game, use):
+    ""
+
+
+
+
+    if use == 'orig' or eff_env(game).get('HDTEX', '') not in ('', '0'):
+        return {}
+    was = game_env(game).get('HDTEX', '')
+    env = game_env_set(game, {'HDTEX': 'mine'})
+    log(f'gallery: {game}: HD textures were off - switched to Your choices (a texture was chosen for the game)')
+    return {'hd_on': 'mine', 'hd_was': was, 'env': env, 'eff': eff_env(game)}
+
+
 DMODEL_TEXUSE = {}
 
 GAME_HD_MODES = {'gfill': 'fill', 'gpack': 'pack', 'gai': 'ai'}
@@ -533,6 +592,22 @@ def dmodel_texuse(game):
 DMODEL_SFX = {}
 
 
+JAUDIO_T = {}
+
+
+def jaudio_tables(files):
+    ""
+    if not files or not os.path.isdir(files):
+        return []
+    if files not in JAUDIO_T:
+        try:
+            import jaudiowaves
+            JAUDIO_T[files] = jaudiowaves.tables(files)
+        except Exception as e:
+            log(f'soundboard: wave archives of {os.path.basename(files)} not read ({type(e).__name__}: {e})'); JAUDIO_T[files] = []
+    return JAUDIO_T[files]
+
+
 def dmodel_sfx(game, files):
     ""
 
@@ -550,6 +625,19 @@ def dmodel_sfx(game, files):
         out = {'groups': [{'bank': b, 'name': T.get(b, b), 'kind': 'Fighters',
                            'sounds': [{'i': i, 'rate': r, 'ch': ch, 'secs': s, 'uses': []} for i, r, ch, s in L]} for b, L in R.items() if L]}
         DMODEL_SFX[game] = (key, out)
+        return out
+    jw = jaudio_tables(files)
+    if jw:
+        if DMODEL_SFX.get(game, (None,))[0] == ('jw', files, len(jw)):
+            return DMODEL_SFX[game][1]
+        kinds = {0: 'Music instruments', 1: 'Voices', 2: 'Effects', -1: 'Other'}; order = {'Effects': 0, 'Voices': 1, 'Music instruments': 2, 'Other': 3}
+        groups = [{'bank': f'jw{k}', 'name': os.path.splitext(g['archive'])[0], 'kind': kinds[g['cls']],
+                   'sounds': [{'i': w['n'], 'rate': w['rate'], 'ch': 1, 'secs': round(w['samples'] / w['rate'], 3), 'uses': []}
+                              for w in g['waves'] if w['rate'] and w['size']]} for k, g in enumerate(jw) if g['path']]
+        groups = [g for g in groups if g['sounds']]
+        groups.sort(key=lambda g: (order[g['kind']], [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', g['name'])]))
+        out = {'groups': groups}
+        DMODEL_SFX[game] = (('jw', files, len(jw)), out)
         return out
     if not files or not os.path.isdir(os.path.join(files, 'audio')):
         return {'groups': []}
@@ -737,8 +825,9 @@ def song_cache(key, n, gen):
 
 def log(msg):
     try:
+        import pathscrub
         with open(LOG, 'a', encoding='utf-8') as f:
-            f.write(time.strftime('%Y-%m-%d %H:%M:%S ') + '[app] ' + msg + '\n')
+            f.write(time.strftime('%Y-%m-%d %H:%M:%S ') + '[app] ' + pathscrub.scrub(str(msg)) + '\n')
     except OSError:
         pass
 
@@ -1057,7 +1146,7 @@ SPIN_STYLES = ['', 'turn']
 UI_DEFAULTS = {'dock_min': True, 'hero_size': 'compact', 'page_fx': 'ripple', 'page_turn': 'flip', 'mm_bg_on': True,
                'side_panel': 'off', 'theme': 'space', 'theme_color': 'ember', 'theme_anim': True, 'lib_view': 'home',
                'hover_size': '200', 'spin_style': 'turn', 'spin_secs': '18', 'hide_paths': True, 'update_first': [],
-               'dune_grain': 'gold', 'title_repeat': True, 'hero_reel_hold': True, 'mm_shuffle': True}
+               'dune_grain': 'gold', 'title_repeat': True, 'hero_reel_hold': True, 'mm_shuffle': True, 'update_check': True}
 
 
 
@@ -1103,6 +1192,13 @@ def update_order(todo, first=None):
 def ui_settings():
     ""
     return {**UI_DEFAULTS, **load_settings()}
+
+
+def ui_reply(s):
+    ""
+
+
+    return {**UI_DEFAULTS, **s}
 
 
 OPENED = []
@@ -1474,7 +1570,7 @@ def lib_patch_built():
         g = games.get(it.get('id'))
         if not g or not g.get('exe_ok') or it.get('n64'):
             continue
-        stale = bool(g.get('engine', '') != ev and it.get('import_dir'))
+        stale = bool((g.get('engine', '') != ev or capture_pending(g['name'])) and it.get('import_dir'))
         if it.get('state') != 'built' or it.get('stale') != stale or it.get('game') != g['name']:
             it.update(state='built', stale=stale, game=g['name']); n += 1
     if n:
@@ -1557,7 +1653,7 @@ def scan_library():
                 legacy = 'Play NightFire.bat'
             state = 'built' if (g and g.get('exe_ok')) or legacy else 'imported' if imp else 'new'
 
-            stale = bool(g and g.get('exe_ok') and g.get('engine', '') != engine_version() and imp)
+            stale = bool(g and g.get('exe_ok') and (g.get('engine', '') != engine_version() or capture_pending(g['name'])) and imp)
 
             dimg = ''
             if g and g.get('exe_ok'):
@@ -1650,6 +1746,60 @@ def prune_empty_game_dirs():
                         os.rmdir(sub)
                 except OSError:
                     pass
+
+
+def capture_pending(game):
+    ""
+
+
+
+    try:
+        d = os.path.join(GD(game), 'captured_rels')
+        for n in os.listdir(d):
+            if n.startswith('rel_') and n.endswith('.rel') and n[4:-4].isdigit():
+                done = os.path.join(GD(game), 'src', 'rgame' + n[4:-4], n)
+                if not os.path.exists(done) or os.path.getsize(done) != os.path.getsize(os.path.join(d, n)):
+                    import rel as _rel
+                    if any(x['path'] == os.path.abspath(os.path.join(d, n)) for x in _rel.captured(GD(game))):
+                        return True
+    except Exception:
+        pass
+    return False
+
+
+class TbFold:
+    ""
+
+
+    CHAIN = ('During handling of the above exception', 'The above exception was the direct cause')
+
+    def __init__(self):
+        self.tb, self.last = None, ''
+
+    def _close(self):
+        tb, last, self.tb, self.last = self.tb, self.last, None, ''
+        log('a helper stopped with an error:\n' + '\n'.join(tb).rstrip())
+        return [f'This step stopped with an error: {(last or "no reason given").strip()[:200]} - the details are in the log (Doctor page).']
+
+    def feed(self, line):
+        start = line.strip() == 'Traceback (most recent call last):'
+        if self.tb is None:
+            if start:
+                self.tb = [line]
+                return []
+            return [line]
+        if start or not line.strip() or line.startswith(self.CHAIN) or (not self.last and line[:1] in ' \t'):
+            self.tb.append(line)
+            if start:
+                self.last = ''
+            return []
+        if not self.last:
+            self.tb.append(line); self.last = line
+            return []
+        return self._close() + [line]
+
+    def end(self):
+        return self._close() if self.tb is not None else []
 
 
 class Job:
@@ -1784,10 +1934,13 @@ class Job:
                                          stdin=subprocess.DEVNULL, env=env, text=True, encoding='utf-8', errors='replace',
                                          creationflags=(0x08000000 if IS_WIN else 0),
                                          start_new_session=not IS_WIN)
+            fold = TbFold()
             for line in self.proc.stdout:
-                line = line.rstrip()
+                for line in fold.feed(line.rstrip()):
+                    self.lines.append(line)
+                    self.parse(line)
+            for line in fold.end():
                 self.lines.append(line)
-                self.parse(line)
             self.rc = self.proc.wait()
         except OSError as e:
             self.lines.append(f'could not start: {e}')
@@ -1875,8 +2028,26 @@ def my_music_state():
     ""
     import mymusic
     import musicbridge
-    return {'songs': [{k: v for k, v in sg.items() if k != 'file'} | {'ingame': musicbridge.engine_reads(sg['file'])} for sg in mymusic.songs(PROG)],
+    def cov(sg):
+        f, kind = mymusic.cover_of(PROG, sg)
+        try:
+            return {'cover': kind, 'cover_v': int(os.path.getmtime(f)) if f else 0}
+        except OSError:
+            return {'cover': '', 'cover_v': 0}
+    return {'songs': [{k: v for k, v in sg.items() if k != 'file'} | {'ingame': musicbridge.engine_reads(sg['file'])} | cov(sg) for sg in mymusic.songs(PROG)],
             'ingame_formats': list(musicbridge.ENGINE_READS)}
+
+
+def music_place_save(key, pos):
+    ""
+
+    st = load_settings(); r = dict(st.get('music_resume') or {})
+    r.pop(key, None)
+    if pos >= 1:
+        r[key] = int(pos)
+    st['music_resume'] = dict(list(r.items())[-300:])
+    save_settings(st)
+    return st['music_resume']
 
 
 def music_bridge():
@@ -1919,10 +2090,22 @@ def music_bridge():
                 log(f'music in the game: {key} added to {name!r}')
         ownf = lambda sid: (mymusic.find(PROG, sid) or {}).get('file')
         b = musicbridge.Bridge(os.path.join(CACHE, 'musicbridge'), lambda game, which: musicbridge.source(menumusic, game, which, ownf),
-                               cache=lambda key, n, gen: song_cache(key, n, gen)['path'], log=log, on_add=on_add)
+                               cache=lambda key, n, gen: song_cache(key, n, gen)['path'], log=log, on_add=on_add,
+                               on_pos=lambda key, at: music_place_save(key, at) if key in keys else None)
         covers = {titles.get(it['game'], it['game']): art_path(it.get('id'), 'cover') for it in LIB['items']
                   if it.get('game') in names and it.get('id')}
-        b.write(musicbridge.lib_text(songs, s.get('playlists') or [], {g: p for g, p in covers.items() if p}, s.get('recent') or []))
+        song_covers = {}
+        try:
+            for sg in mymusic.songs(PROG):
+                f, kind = mymusic.cover_of(PROG, sg)
+                if kind == 'song':
+                    song_covers[sg['key']] = f
+                elif kind == 'album':
+                    covers.setdefault(sg['album'], f)
+        except Exception as e:
+            log(f'music in the game: own covers not offered ({e!r})')
+        b.write(musicbridge.lib_text(songs, s.get('playlists') or [], {g: p for g, p in covers.items() if p}, s.get('recent') or [], song_covers,
+                                        load_settings().get('music_resume') or {}))
         return b.start()
     except Exception as e:
         log(f'music in the game: not offered ({e!r})')
@@ -1983,12 +2166,14 @@ def menumusic_after_build(job):
     import menumusic
     menumusic.gdir = GD
     disc = job.args[-1] if job.args else ''
-    for _ in range(60):
+    same = lambda a, b: bool(a and b) and os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))
+    for _ in range(MEDIA_WAIT):
         time.sleep(2)
-        it = next((x for x in LIB['items'] if x.get('import_dir') == disc and x.get('game')), None)
+        it = next((x for x in LIB['items'] if same(x.get('import_dir'), disc) and x.get('game')), None)
         if it and not LIB['scanning']:
             break
     else:
+        log(f'music and movies after the build: the library never showed {disc} - not asked (the game card\'s buttons bring them in)')
         return
     try:
         mode = load_settings().get('media_after', 'ask')
@@ -2005,7 +2190,22 @@ def menumusic_after_build(job):
         log(f'menu music after build: {e}')
 
 
+MEDIA_WAIT = 900
 MEDIA_ASK = []
+
+
+MEDIA_QUIET = 180
+
+
+def media_ask_now(now=None):
+    ""
+
+
+    now = time.time() if now is None else now
+    for j in list(JOBS.values()):
+        if j.kind in PLAY_KINDS and (j.status == 'running' or (j.status == 'failed' and j.t1 and now - j.t1 < MEDIA_QUIET)):
+            return []
+    return list(MEDIA_ASK)
 
 
 def media_offer(it):
@@ -2337,6 +2537,14 @@ def start_job(kind, arg, note=''):
                 raise ValueError(f'"{j.title}" is already running - stop it first, or wait until it has finished')
             if kind in PLAY_KINDS and j.kind in PLAY_KINDS and (getattr(j, 'arg', None) == arg or now - j.t0 < 10):
                 raise ValueError(f'"{j.title}" is already starting - one game window at a time')
+
+
+
+            if arg not in (None, '', []) and getattr(j, 'arg', None) == arg:
+                if j.kind == kind:
+                    return j
+                if kind in ('build', 'buildfresh') and j.kind in ('build', 'buildfresh'):
+                    raise ValueError(f'"{j.title}" is already running for this game - wait until it has finished')
         j = _start_job(kind, arg, note)
         if j is not None:
             j.arg = arg
@@ -2747,6 +2955,71 @@ def knowledge_list():
     return out
 
 
+
+
+
+
+UPDATE = {'offer': None, 'state': 'idle', 'pct': 0, 'error': '', 'asked': 0.0}
+UPDATE_LOCK = threading.Lock()
+
+
+def update_release():
+    return os.environ.get('SENTINEL_RELEASE') or selfupdate.release_of(ENGINE)
+
+
+def update_check(force=False):
+    ""
+    mine = update_release()
+    if not mine or not ui_settings().get('update_check', True):
+        UPDATE['offer'] = None
+        return None
+    cache = os.path.join(PROG, 'cache', 'update_check.json')
+    try:
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+    except OSError:
+        pass
+    off = selfupdate.check(mine, cache, force=force)
+    if not ui_settings().get('update_check', True):
+        off = None
+    if (off or {}).get('version') != (UPDATE['offer'] or {}).get('version'):
+        log('app: update check - ' + (f"release {off['version']} is out (this is {mine})" if off else f'this is the newest release ({mine})'))
+    UPDATE['offer'] = off
+    UPDATE['asked'] = time.time()
+    return off
+
+
+def update_watch():
+    while True:
+        try:
+            if UPDATE['state'] in ('idle', 'error'):
+                update_check()
+        except Exception as e:
+            log(f'app: update check failed: {type(e).__name__}: {e}')
+        time.sleep(3600)
+
+
+def update_fetch():
+    off = UPDATE['offer']
+    try:
+        selfupdate.download(off, PROG, lambda got, size: UPDATE.__setitem__('pct', int(got * 100 / max(size, 1))))
+        UPDATE.update(state='ready', pct=100, error='')
+        log(f"app: update {off['version']} downloaded and checked (engine.zip, {off['size']} bytes) - installed at the restart")
+    except selfupdate.UpdateError as e:
+        UPDATE.update(state='error', error=str(e))
+        log(f'app: update not downloaded: {e}')
+    except Exception as e:
+        UPDATE.update(state='error', error='the update could not be downloaded: try again')
+        log(f'app: update download failed: {type(e).__name__}: {e}')
+
+
+def update_brief():
+    off = UPDATE['offer']
+    if not off and UPDATE['state'] != 'ready':
+        return None
+    return {'version': (off or {}).get('version', ''), 'size': (off or {}).get('size', 0), 'page': (off or {}).get('page', selfupdate.PAGE),
+            'direct': bool((off or {}).get('sha256')), 'state': UPDATE['state'], 'pct': UPDATE['pct'], 'error': UPDATE['error']}
+
+
 def engine_version():
     try:
         return open(os.path.join(ENGINE, 'VERSION'), encoding='utf-8').read().strip()
@@ -2937,6 +3210,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     if bank.startswith('sc2_'):
                         import sc2model
                         b = sc2model.wav(files, f'{bank}:{int(idx)}')
+                    elif re.match(r'^jw\d+$', bank):
+                        import jaudiowaves
+                        T = jaudio_tables(files)
+                        b = jaudiowaves.wav(files, f'{T[int(bank[2:])]["archive"]}:{int(idx)}', T)
+                        if not b:
+                            raise ValueError('not decodable')
                     else:
                         b = melsnd.wav(files, f'{bank}:{int(idx)}')
                 except Exception as ex:
@@ -3111,7 +3390,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if parts[2] == 'model.bin':
                     f = os.path.join(d, 'model.bin')
                     return self.send(200, open(f, 'rb').read(), 'application/octet-stream') if os.path.isfile(f) else self.send(404, {})
-            if parts[2] == 'model.json' or parts[2].startswith('hd_'):
+            if parts[2] in ('model.json', 'hd.json') or parts[2].startswith('hd_'):
                 try:
                     m = json.load(open(os.path.join(d, 'model.json'), encoding='utf-8'))
                 except (OSError, ValueError):
@@ -3120,11 +3399,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 
 
+
+
                 mdirs = {'': hdtex.mode_dirs(parts[0], '1', GAMES), 'ai': hdtex.mode_dirs(parts[0], 'ai', GAMES),
                          'pack': hdtex.mode_dirs(parts[0], 'pack', GAMES)}
                 mine = os.path.join(GD(parts[0]), hdtex.LAYERS['mine'])
                 picks = hdtex.layer(parts[0], 'mine', GAMES) is not None
-                mdirs['mine'] = [mine] + mdirs[''] if picks else []
+                mdirs['mine'] = [mine] if picks else []
 
 
 
@@ -3137,6 +3418,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 trys = hdtex.layer(parts[0], 'try', GAMES) is not None
                 mdirs['gtry'] = [os.path.join(GD(parts[0]), hdtex.LAYERS['try'])] + mdirs['ai'] if trys else []
                 keys = m.get('tex_keys') or {}
+                kept = set()
                 if mdirs['mine']:
                     import hdpick
                     kept = {n for n, p in hdpick.load(parts[0]).items() if p.get('use') == 'orig'}
@@ -3146,11 +3428,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         keys_m = keys
                 else:
                     keys_m = keys
-                if parts[2] == 'model.json':
+                if parts[2] in ('model.json', 'hd.json'):
                     dirs = mdirs['']
                     m['hd'] = [t for t, k in keys.items() if dirs and discmodel.hd_has(dirs, k)]
                     m['hdm'] = {md: [t for t, k in (keys_m if md == 'mine' or md in GAME_HD_MODES else keys).items() if mdirs[md] and discmodel.hd_has(mdirs[md], k)]
                                 for md in ('ai', 'pack', 'mine') + tuple(GAME_HD_MODES) + ('gtry',) if mdirs[md]}
+
+
+
+                    m['hds'] = {md: hd_stamp(dd, ','.join(sorted(kept)) if md == 'mine' or md in GAME_HD_MODES else '') for md, dd in mdirs.items() if dd}
+                    if parts[2] == 'hd.json':
+                        return self.send(200, {k: m[k] for k in ('hd', 'hdm', 'hds')})
                     if stale_now:
                         m['stale'] = True
                     return self.send(200, m)
@@ -3707,6 +3995,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if q.get('t', [''])[0] != TOKEN:
                 return self.send(403, {'error': 'token'})
             import mymusic
+            if u.path == '/mymusic/cover':
+                sg = mymusic.find(PROG, q.get('song', [''])[0])
+                f = mymusic.cover_of(PROG, sg)[0] if sg else mymusic.cover_file(PROG, album=q.get('album', [''])[0])
+                if not f:
+                    return self.send(404, {})
+                return self.send_media(f, mymusic.COVER_TYPES[f.rsplit('.', 1)[-1]])
             sg = mymusic.find(PROG, u.path[9:].split('/')[0])
             if not sg:
                 return self.send(404, {})
@@ -3733,7 +4027,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                                    'n64': LIB.get('n64', {}),
                                    'windows': IS_WIN, 'goodbye': bye_at > 0,
                                    'engine_waiting': engine_waiting(),
-                                   'mediaask': list(MEDIA_ASK),
+                                   'update': update_brief(),
+                                   'mediaask': media_ask_now(),
 
                                    'modelprep': {'busy': list(DMODEL_PREP['busy']) if DMODEL_PREP['busy'] else None,
                                                  'done': dict(DMODEL_PREP['done']), 'total': dict(DMODEL_PREP['total']),
@@ -4003,6 +4298,18 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return self.send(400, {'error': str(e)})
             log(f"music: own song added - {sg['rel']}")
             return self.send(200, my_music_state())
+        if u0.path == '/api/mymusic/cover':
+            import mymusic
+            if n > mymusic.MAX_COVER:
+                return self.send(413, {'error': 'the picture is too large (12 MB at most)'})
+            data, q = (self.rfile.read(n) if n > 0 else b''), urllib.parse.parse_qs(u0.query)
+            song, album = q.get('song', [''])[0], q.get('album', [''])[0]
+            try:
+                f = mymusic.set_cover(PROG, data, song=song or None, album=None if song else album)
+            except (ValueError, OSError) as e:
+                return self.send(400, {'error': str(e)})
+            log(f"music: cover {'set' if f else 'removed'} for {'song ' + song if song else 'album ' + repr(album)}")
+            return self.send(200, my_music_state())
         try:
             body = json.loads(self.rfile.read(n) or b'{}')
         except ValueError:
@@ -4039,7 +4346,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 try:
                     if act == 'pick':
                         n = hdpick.set_pick(game, name, str(body.get('use', '')), png)
-                        return self.send(200, {'ok': True, 'picks': hdpick.load(game), 'layer': n})
+                        return self.send(200, {'ok': True, 'picks': hdpick.load(game), 'layer': n, **gallery_hd_on(game, str(body.get('use', '')))})
                     if act == 'retry':
                         if str(body.get('src') or 'orig') != 'orig' or body.get('png'):
                             return self.send(400, {'error': 'a retry starts from the original picture only'})
@@ -4063,9 +4370,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     if act == 'import':
                         if png is not None:
                             hdpick.set_pick(game, name, 'mine', png)
-                            return self.send(200, {'ok': True, 'took': [name], 'picks': hdpick.load(game)})
+                            return self.send(200, {'ok': True, 'took': [name], 'picks': hdpick.load(game), **gallery_hd_on(game, 'mine')})
                         took = hdpick.take_edits(PROG, game)
-                        return self.send(200, {'ok': True, 'took': took, 'picks': hdpick.load(game)})
+                        return self.send(200, {'ok': True, 'took': took, 'picks': hdpick.load(game), **(gallery_hd_on(game, 'mine') if took else {})})
                     if act == 'cleanupplan':
                         plan = hdpick.cleanup_plan(game)
                         return self.send(200, {'files': len(plan), 'bytes': sum(b for _, _, b in plan),
@@ -4429,6 +4736,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     subprocess.Popen([un, '/uninstall', PROG], cwd=os.path.dirname(PROG), creationflags=0x00000200, close_fds=True)
                     threading.Thread(target=lambda: (time.sleep(1.5), log('app: exiting for the uninstall'), os._exit(0)), daemon=True).start()
                 return self.send(200, {'ok': True, 'uninstaller': un})
+            if u == '/api/update':
+                if body.get('check'):
+                    update_check(force=True)
+                    return self.send(200, {'update': update_brief()})
+                with UPDATE_LOCK:
+                    if UPDATE['state'] == 'downloading':
+                        return self.send(200, {'update': update_brief()})
+                    off = UPDATE['offer']
+                    if not off:
+                        return self.send(400, {'error': 'no newer release is known: this is the newest'})
+                    if not off.get('sha256'):
+                        return self.send(400, {'error': 'this release cannot be installed from here: open its page and download it', 'page': off.get('page')})
+                    UPDATE.update(state='downloading', pct=0, error='')
+                threading.Thread(target=update_fetch, daemon=True).start()
+                return self.send(200, {'update': update_brief()})
             if u == '/api/restart':
                 if any(j.status == 'running' for j in JOBS.values()):
                     return self.send(400, {'error': 'a job is running - wait until it has finished (or stop it), then restart'})
@@ -4467,29 +4789,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 legacy = game == '' and body.get('legacy')
                 if not legacy and (not re.match(r'^[\w.-]+$', game) or not os.path.isdir(GD(game))):
                     return self.send(400, {'error': 'unknown game'})
-                e = legacy_env() if legacy else game_env(game)
-                import sentinel_settings
-                if body.get('reset'):
-                    e = {k: v for k, v in e.items() if k not in sentinel_settings.KEYS}
-                e = sentinel_settings.apply(e, body.get('set') or {}, allow_default=not legacy)
-                ov = [] if legacy else sentinel_settings.overrides_recommended(body.get('set'), sentinel_settings.recommended(GD(game)))
-                if ov:
-                    e = sentinel_settings.with_rec_skip(e, ov)
-                if legacy:
-                    write_legacy_env(e)
-                else:
-                    safefile.write_json(os.path.join(GD(game), 'env.json'), e)
-
-
-
-                with LOCK:
-                    for it in LIB['items']:
-                        if (legacy and it.get('legacy')) or (not legacy and it.get('game') == game):
-                            it['env'] = dict(e)
-                            it['eff'] = legacy_env() if legacy else eff_env(game)
-                            it['gx_thread'] = e.get('GX_THREAD', '1') != '0'
-                threading.Thread(target=scan_library, daemon=True).start()
-                return self.send(200, e)
+                return self.send(200, game_env_set(game, body.get('set'), reset=bool(body.get('reset')), legacy=bool(legacy)))
             if u == '/api/desktopicon':
                 it = next((x for x in LIB['items'] if x.get('path') == body.get('path') and x.get('game')), None)
                 if not it:
@@ -4513,6 +4813,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if not mymusic.remove(PROG, str(body.get('id') or '')):
                     return self.send(404, {'error': 'no such song'})
                 return self.send(200, my_music_state())
+            if u == '/api/musicpos':
+                key, pos = str(body.get('key') or ''), body.get('t')
+                if not key or len(key) > 200 or not isinstance(pos, (int, float)) or isinstance(pos, bool) or not 0 <= pos < 400000:
+                    return self.send(400, {'error': 'key and t (seconds) are needed'})
+                return self.send(200, {'music_resume': music_place_save(key, pos)})
             if u == '/api/music':
                 s = load_settings()
                 code, out = music_prefs(s.get('music'), body)
@@ -4520,7 +4825,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     return self.send(code, out)
                 s['music'] = out
                 save_settings(s)
-                return self.send(200, s)
+                return self.send(200, ui_reply(s))
             if u == '/api/libprefs':
                 s = load_settings()
                 if 'favs' in body:
@@ -4566,6 +4871,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     s['title_fx'] = body['title_fx']
                 if 'belt' in body:
                     s['belt'] = bool(body['belt'])
+                if 'update_check' in body:
+                    s['update_check'] = bool(body['update_check'])
+                    if not s['update_check']:
+                        UPDATE['offer'] = None
                 if 'title_repeat' in body:
                     s['title_repeat'] = bool(body['title_repeat'])
                 if 'title_cols' in body:
@@ -4730,7 +5039,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         return self.send(400, {'error': 'unknown sort'})
                     s['lib_sort'] = body['sort']
                 save_settings(s)
-                return self.send(200, s)
+                return self.send(200, ui_reply(s))
             if u == '/api/n64':
                 s = load_settings()
                 act = body.get('action', '')
@@ -4742,7 +5051,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         save_settings(s)
                     N64_LATER[0] = act == 'later'
                     (LIB.get('n64') or {})['prompt'] = act
-                    return self.send(200, s)
+                    return self.send(200, ui_reply(s))
                 if act == 'set':
                     p = (body.get('path') or '').strip().strip('"')
                     if not p or not os.path.isdir(p):
@@ -4751,7 +5060,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     save_settings(s)
                     (LIB.get('n64') or {}).update(dir=s['n64_dir'], prompt='done')
                     j = start_job('n64setup', s['n64_dir'])
-                    return self.send(200, {'job': j.id, 'settings': s})
+                    return self.send(200, {'job': j.id, 'settings': ui_reply(s)})
                 if act == 'sync':
                     j = start_job('n64setup', '')
                     return self.send(200, {'job': j.id})
@@ -4766,7 +5075,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 s['roms_dir'] = roms
                 save_settings(s)
                 threading.Thread(target=scan_library, daemon=True).start()
-                return self.send(200, s)
+                return self.send(200, ui_reply(s))
             if u == '/api/guide':
                 game, links = body.get('game'), body.get('links')
                 if not isinstance(game, str) or not game or len(game) > 1024:
@@ -4954,6 +5263,7 @@ def main():
         log(f'library: {n_last} games shown from the last start while the discs are read again')
     threading.Thread(target=scan_library, daemon=True).start()
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    threading.Thread(target=update_watch, daemon=True).start()
     if '--no-window' not in A:
         threading.Thread(target=art_refresh_once, daemon=True).start()
     open_window(url)

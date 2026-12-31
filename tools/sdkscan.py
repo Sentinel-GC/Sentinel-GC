@@ -85,6 +85,7 @@ def shape_patches(words, funcs, shapes=None):
 
 
 REPORTS = {'OSReport': 'report', 'OSPanic': 'panic'}
+LINKS = ('OSLink', 'OSLinkFixed')
 
 
 def scan(path, log=print):
@@ -106,7 +107,7 @@ def scan(path, log=print):
         import sdknames
         db, sizes = sdknames.load_db()
         for a, (n, _) in sdknames.name_starts(ana.words, [st for st, _ in funcs], db, sizes).items():
-            if n in REPORTS:
+            if n in REPORTS or n in LINKS:
                 found.setdefault(n, []).append(a)
     except Exception as x:
         log(f'  report routines not looked up: {type(x).__name__}: {x}')
@@ -146,6 +147,9 @@ def make_config(found, info):
         a = f'{addrs[0]:08x}'
         if name in REPORTS:
             cfg.setdefault('report_hooks', {})[a] = REPORTS[name]
+            continue
+        if name in LINKS:
+            cfg.setdefault('ctx_hooks', []).append({'addr': a, 'fn': 'rt_rel_capture'})
             continue
         kind = SIGS[name][1]
         if kind == 'hle':

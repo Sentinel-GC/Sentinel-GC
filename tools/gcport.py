@@ -139,6 +139,36 @@ def preflight_key(gdir):
     return h.hexdigest()
 
 
+def made_here(gname, gdir, files):
+    ""
+
+
+    try:
+        r = subprocess.run([PY, os.path.join(TOOLS, 'gamedata.py'), 'import', gname, '--files', files, '--stamp', gdir],
+                           cwd=ROOT, capture_output=True, text=True, timeout=1800)
+        line = next((l for l in r.stdout.splitlines() if l.startswith('gamedata import ')), '')
+        if r.returncode or not line:
+            print(f'[port] cheats from the game\'s own tables skipped: {(r.stderr or r.stdout).strip()[-300:] or "no answer"}', flush=True)
+        elif 'no cheat settings' not in line:
+            print(f'[port] cheats from the game\'s own tables: {line.split(": ", 1)[1]}', flush=True)
+    except Exception as x:
+        print(f'[port] cheats from the game\'s own tables skipped: {type(x).__name__}: {x}', flush=True)
+
+
+def names_here(gname):
+    ""
+
+    if os.path.exists(os.path.join(ROOT, 'config', gname + '.sdk.names')):
+        return False
+    try:
+        r = subprocess.run([PY, os.path.join(TOOLS, 'sdknames.py'), gname, '--write'], cwd=ROOT, capture_output=True,
+                           text=True, timeout=900)
+        print(f'[port] SDK routines: {(r.stdout.strip().splitlines() or ["sdknames failed"])[0][10:]} (the list was missing - made again)', flush=True)
+    except Exception as x:
+        print(f'[port] SDK routine names skipped: {type(x).__name__}: {x}', flush=True)
+    return True
+
+
 def preflight_reuse(gdir, same, key):
     ""
 
@@ -250,6 +280,13 @@ def port(imp, target, jobs, name=None, use_known=True):
         print(f'[port] WARNING {w}', flush=True)
 
 
+    import rel as _relmod
+    cap = _relmod.captured(gdir, {x.get('id') for x in plan.get('rels', [])})
+    if cap:
+        plan['rels'] = list(plan.get('rels', [])) + cap
+        print(f'[port] {len(cap)} module(s) the game made itself, saved while it ran: ' + ', '.join(f'id {x["id"]} ({x["code"] >> 10} KB of code)' for x in cap), flush=True)
+
+
 
     import convstamp
     src = os.path.join(gdir, 'src')
@@ -350,6 +387,7 @@ def port(imp, target, jobs, name=None, use_known=True):
         a = ' '.join(f'"{x}"' for x in launch['args'])
         open(os.path.join(gdir, 'Play.bat'), 'w', newline='').write(
             f'@echo off\r\ncd /d "%~dp0"\r\n"{os.path.basename(exe)}" {a} > {gname}_log.txt 2>&1\r\n')
+    made_here(gname, gdir, files)
     try:
         r = subprocess.run([PY, os.path.join(TOOLS, 'preflight.py'), plan['import_dir'], '--out', gdir, '--quiet'],
                            cwd=ROOT, capture_output=True, text=True, timeout=600)
@@ -372,6 +410,7 @@ def port(imp, target, jobs, name=None, use_known=True):
                   '(the game\'s code and the scan tools are unchanged; SENTINEL_PREFLIGHT=always redoes them)', flush=True)
         except OSError as x:
             print(f'[port] could not re-add the kept pre-flight lines: {x}', flush=True)
+        names_here(gname)
     else:
         base = os.path.getsize(pf) if os.path.exists(pf) else 0
         try:

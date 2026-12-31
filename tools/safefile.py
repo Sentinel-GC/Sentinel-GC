@@ -44,6 +44,24 @@ def _sync_write(path, data):
         f.write(data); f.flush(); os.fsync(f.fileno())
 
 
+REPLACE_TRIES, REPLACE_WAIT = 12, 0.08
+
+
+def _replace(tmp, dst):
+    ""
+
+
+
+    for k in range(REPLACE_TRIES):
+        try:
+            os.replace(tmp, dst)
+            return
+        except PermissionError:
+            if k == REPLACE_TRIES - 1:
+                raise
+            time.sleep(REPLACE_WAIT)
+
+
 def _copy_good(src, dst):
     ""
     with open(src, 'rb') as f:
@@ -51,7 +69,7 @@ def _copy_good(src, dst):
     import threading
     t_ = f'{dst}.{os.getpid()}.{threading.get_ident()}.tmp'
     _sync_write(t_, data)
-    os.replace(t_, dst)
+    _replace(t_, dst)
 
 
 def write_json(path, obj, indent=1, want=dict):
@@ -69,7 +87,7 @@ def write_json(path, obj, indent=1, want=dict):
     tmp = f'{path}.{os.getpid()}.{threading.get_ident()}.tmp'
     try:
         _sync_write(tmp, data)
-        os.replace(tmp, path)
+        _replace(tmp, path)
     finally:
         if os.path.exists(tmp):
             try:
