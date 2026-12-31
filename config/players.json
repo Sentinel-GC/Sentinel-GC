@@ -254,7 +254,27 @@
      "rec": "auto6 (double boxes + all specials, Luigi Circuit; poolprobe, 02 #385)"
     }
    ],
-   "_proven_doc": ""
+   "_proven_doc": "",
+   "race_pool": {
+    "fix_addr": "0x801ccf28",
+    "disc_size": "0x600000",
+    "size": "0x680000",
+    "parent_holds": "0x680000",
+    "min_free": 262144,
+    "measured": [
+     {
+      "course": "Luigi Circuit",
+      "used": 5865636,
+      "rec": "auto31 field 5500: both Toads, the specials set with 12 Golden Mushrooms (96 KB were left of 6 MB)"
+     },
+     {
+      "course": "Peach Beach",
+      "used": 5992376,
+      "rec": "auto31 replayed past its crash with the larger pool, field 11500 (6 MB ran out while the race screen was built, 02 #966)"
+     }
+    ]
+   },
+   "_race_pool_doc": ""
   },
   "kart_stats": {
    "archive": "MRAM.arc",
@@ -411,7 +431,7 @@
        "8020D550"
       ]
      ],
-     "note": "ItemShuffleMgr's function table (main.dol data, 803557C4) gets ItemRndSpecialShuffleMgr's three roll functions (803557AC: the roller King Boo / Petey Piranha karts get, ItemObjMgr::IsSpecialCharacter 8020b560 = character 19 / 20). [address, the program's own value (checked in main.dol), new value]. Proven 2026-11-15 with the player's run10: Luigi rolled triple green shells with the SPECIAL banner."
+     "note": "ItemShuffleMgr's function table (main.dol data, 803557C4) gets ItemRndSpecialShuffleMgr's three roll functions (803557AC: the roller King Boo / Petey Piranha karts get, ItemObjMgr::IsSpecialCharacter 8020b560 = character 19 / 20). [address, the program's own value (checked in main.dol), new value]. Proven 2026-11-15 with a play session: Luigi rolled triple green shells with the SPECIAL banner."
     },
     {
      "label": "Two specials in one kart (2 Golden Mushrooms or 2 Chain Chomps)",

@@ -148,7 +148,8 @@
    "evidence": {
     "starts": "2026-12-11",
     "plays": "2026-12-10"
-   }
+   },
+   "finished": true
   },
   "GMPE01": {
    "title": "Mario Party 4",
@@ -168,7 +169,8 @@
    "evidence": {
     "starts": "2026-12-11",
     "plays": "2026-12-10"
-   }
+   },
+   "finished": true
   },
   "G5NEAF": {
    "title": "Namco Museum 50th Anniversary",
@@ -187,7 +189,8 @@
    "evidence": {
     "starts": "2026-12-11",
     "plays": "2026-12-10"
-   }
+   },
+   "finished": true
   },
   "GXEE8P": {
    "title": "Sonic Riders",
