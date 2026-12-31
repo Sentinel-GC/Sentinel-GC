@@ -15,6 +15,7 @@
 
 
 import hashlib
+import http.client
 import os
 import time
 import platform
@@ -62,6 +63,22 @@ def sha256(path):
 
 
 def download(url, path, size):
+
+    for left in (2, 1, 0):
+        try:
+            return _download(url, path, size)
+        except (OSError, http.client.HTTPException) as e:
+            if not left:
+                raise SystemExit(f'[setup] FAILED could not download {os.path.basename(path)} ({type(e).__name__}) - check the '
+                                 'internet connection and press Try again') from None
+            say(f'the download of {os.path.basename(path)} stopped ({type(e).__name__}) - trying again')
+            time.sleep(RETRY_WAIT)
+
+
+RETRY_WAIT = 3
+
+
+def _download(url, path, size):
     tmp = path + '.part'
     with urllib.request.urlopen(url, timeout=60) as r, open(tmp, 'wb') as f:
         got, last = 0, -1

@@ -435,8 +435,15 @@ static int download(const char *url, const char *dest, long long size, int p0, i
     if (mirror) { const char *b = strrchr(url, '/'); char src[1200]; join(src, sizeof src, mirror, b ? b + 1 : url);
                   int ok = copy_file(src, dest, -1); ui_progress(p1); return ok; }
     char cmd[3000], qd[1200], qu[1200]; q(qd, sizeof qd, dest); q(qu, sizeof qu, url);
-    snprintf(cmd, sizeof cmd, "\"%s\" -L --fail -sS --retry 3 -o %s %s", curl_exe(), qd, qu);
-    return run_cmd(cmd, NULL, line_to_log, NULL, dest, size, p0, p1) == 0 && file_size(dest) > 0;
+
+
+
+    for (int relaxed = 0; relaxed < 2; relaxed++) {
+        snprintf(cmd, sizeof cmd, "\"%s\" -L --fail -sS --retry 3%s -o %s %s", curl_exe(), relaxed ? " --ssl-no-revoke" : "", qd, qu);
+        if (run_cmd(cmd, NULL, line_to_log, NULL, dest, size, p0, p1) == 0 && file_size(dest) > 0) return 1;
+        if (!relaxed) { rm_file(dest); say("The download did not start - trying once more without the certificate revocation lookup (the file is still checked)..."); }
+    }
+    return 0;
 }
 static int tar_x(const char *archive, const char *into, const char *flags) {
     char cmd[3000], qa[1200], qi[1200]; q(qa, sizeof qa, archive); q(qi, sizeof qi, into);
@@ -468,7 +475,7 @@ static int setup_run(const char *chosen, int desktop_icon, int side, char *done_
     join(tmp, sizeof tmp, dir, "setup_files.tar");
     say("Unpacking Sentinel (%lld MB)...", len >> 20);
     if (!extract_range(self, off, len, tmp) || !tar_x(tmp, dir, "-xf")) { rm_file(tmp);
-        say("Could not unpack the files. If Sentinel GC is open, close it and press Install again."); return 0; }
+        say("Could not unpack the files. If Sentinel GC is open, close it and press Try again."); return 0; }
     rm_file(tmp);
     join(p, sizeof p, dir, "Uninstall Project Sentinel.exe");
     if (strcmp(self, p) && !copy_file(self, p, off)) say("(could not write the uninstaller - Windows' Apps list will not offer Uninstall)");
@@ -480,7 +487,7 @@ static int setup_run(const char *chosen, int desktop_icon, int side, char *done_
     if (!is_file(ez)) { say("engine.zip is missing from this setup file - download SentinelSetup.exe again."); return 0; }
     mkdirs(eng);
     say("Unpacking the engine...");
-    if (!tar_x(ez, eng, "-xf")) { say("Could not unpack the engine. If Sentinel GC is open, close it and press Install again."); return 0; }
+    if (!tar_x(ez, eng, "-xf")) { say("Could not unpack the engine. If Sentinel GC is open, close it and press Try again."); return 0; }
     join(p, sizeof p, eng, "engine_zip.stamp");
     FILE *f = xfopen(p, "w"); if (f) { fprintf(f, "%lld %lld\n", file_size(ez), file_mtime(ez)); fclose(f); }
     ui_progress(25);
@@ -492,9 +499,9 @@ static int setup_run(const char *chosen, int desktop_icon, int side, char *done_
     else {
         char dl[1200], tgz[1200]; snprintf(dl, sizeof dl, "%s" SEP "toolchain" SEP "downloads", eng); mkdirs(dl); join(tgz, sizeof tgz, dl, "python.tar.gz");
         say("Downloading Python (%d MB)...", (int)(PY_SIZE >> 20));
-        if (!download(PY_URL, tgz, PY_SIZE, 25, 45)) { say("The download failed - check the internet connection and press Install again."); return 0; }
+        if (!download(PY_URL, tgz, PY_SIZE, 25, 45)) { say("The download failed - check the internet connection and press Try again."); return 0; }
         char h[65]; if (!sha_file(tgz, h) || strcmp(h, PY_SHA256)) { rm_file(tgz);
-            say("The Python download was damaged or changed (its checksum did not match) - deleted. Press Install again."); return 0; }
+            say("The Python download was damaged or changed (its checksum did not match) - deleted. Press Try again."); return 0; }
         say("Python checksum OK, unpacking...");
         if (!tar_x(tgz, eng, "-xzf") || !is_file(py)) { say("Could not unpack Python."); return 0; }
     }
@@ -511,7 +518,7 @@ static int setup_run(const char *chosen, int desktop_icon, int side, char *done_
 #endif
     SetupCtx sc; memset(&sc, 0, sizeof sc);
     int rc = run_cmd(cmd, dir, setup_line, &sc, NULL, 0, 0, 0);
-    if (rc || !sc.ready) { say("Setup could not finish:%s", sc.failed ? sc.why : " (see the lines above)"); say("Press Install again; if it fails again, send this window's text (or setup_log.txt) to the developer."); return 0; }
+    if (rc || !sc.ready) { say("Setup could not finish:%s", sc.failed ? sc.why : " (see the lines above)"); say("Press Try again; if it fails again, send this window's text (or setup_log.txt) to the developer."); return 0; }
     ui_progress(92);
 
 

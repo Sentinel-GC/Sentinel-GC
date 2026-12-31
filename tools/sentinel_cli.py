@@ -2198,9 +2198,11 @@ def do_report():
     part = z + '.part'
     try:
         with zipfile.ZipFile(part, 'w', zipfile.ZIP_DEFLATED, strict_timestamps=False) as zf:
+            sys.path.insert(0, TOOLS)
+            import pathscrub
             for full, arc in take:
                 try:
-                    zf.write(full, arc)
+                    pathscrub.zip_add(zf, full, arc)
                 except (OSError, ValueError) as e:
                     left.append((arc, 0, f'could not be read ({e.__class__.__name__})'))
             try:
@@ -2208,7 +2210,7 @@ def do_report():
                 doc = '\n'.join(doctor.text(doctor.summary(PROG, ENGINE))) + '\n'
             except Exception as e:
                 doc = f'doctor: {e}\n'
-            zf.writestr('system.txt', f'{platform.platform()}\n{platform.processor()}\npython {sys.version}\n' + doc)
+            zf.writestr('system.txt', pathscrub.scrub(f'{platform.platform()}\n{platform.processor()}\npython {sys.version}\n' + doc))
             zf.writestr('left_out.txt', ''.join(f'{n}  {mb:.1f} MB  {why}\n' for n, mb, why in left) or 'nothing was left out\n')
         os.replace(part, z)
     finally:

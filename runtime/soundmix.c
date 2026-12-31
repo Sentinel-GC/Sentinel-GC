@@ -128,7 +128,8 @@ int smix_delta_q12(int cls) { return (smix_get(cls) * (100 - smix_up_get(cls)) *
 int smix_up_q12(int cls) { return (smix_get(cls) * smix_up_get(cls) * 4096) / 10000; }
 
 
-#define NREC 24
+#define NREC 96
+
 #define MAXN 160
 #define NX SX_ALL
 

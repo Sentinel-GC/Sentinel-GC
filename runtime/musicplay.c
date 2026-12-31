@@ -49,7 +49,7 @@ typedef int16_t s16; typedef int32_t s32; typedef uint32_t u32;
 int smix_get(int cls) __attribute__((weak)); void smix_set(int cls, int p) __attribute__((weak));
 
 enum { MP_SONGS = 8192, MP_LISTS = 512, MP_Q = 8192, MP_RING = 1 << 16 };
-typedef struct { char key[96], game[96], title[128]; int secs; } MPSong;
+typedef struct { char key[96], game[96], title[128]; int secs, resume  ; char *cover;   } MPSong;
 typedef struct { char name[96]; int *idx, n; } MPList;
 static MPSong *mp_songs; static int mp_nsongs;
 static MPList mp_lists[MP_LISTS]; static int mp_npl, mp_nalb;
@@ -95,6 +95,12 @@ int musicplay_available(void) {
                 MPSong *o = &mp_songs[mp_nsongs++];
                 snprintf(o->key, sizeof o->key, "%s", key); snprintf(o->game, sizeof o->game, "%s", g); snprintf(o->title, sizeof o->title, "%s", t);
                 o->secs = sec ? atoi(sec) : 0;
+            } else if (k && !strcmp(k, "T")) {
+                char *key = mp_tok(&s), *sec = mp_tok(&s); int i = key ? mp_find(key) : -1;
+                if (i >= 0 && sec) { int v = atoi(sec); mp_songs[i].resume = v > 0 && v < 400000 ? v : 0; }
+            } else if (k && !strcmp(k, "K")) {
+                char *key = mp_tok(&s), *path = mp_tok(&s); int i = key ? mp_find(key) : -1;
+                if (i >= 0 && path && path[0] && !mp_songs[i].cover) mp_songs[i].cover = strdup(path);
             } else if (k && !strcmp(k, "C") && mp_ncov < MP_COVERS) {
                 char *g = mp_tok(&s), *path = mp_tok(&s);
                 if (!g || !path || !g[0] || !path[0]) continue;
@@ -133,6 +139,7 @@ int musicplay_secs(int i) { return i >= 0 && i < mp_nsongs ? mp_songs[i].secs : 
 
 const char *musicplay_cover(int i) {
     if (i < 0 || i >= mp_nsongs) return "";
+    if (mp_songs[i].cover) return mp_songs[i].cover;
     for (int k = 0; k < mp_ncov; k++) if (!strcmp(mp_cov[k].game, mp_songs[i].game)) return mp_cov[k].path;
     return "";
 }
@@ -368,9 +375,34 @@ static FILE *mp_open_ready(const char *key, int *rate, int *ch, long *bytes) {
 static void mp_flush(void) {
     atomic_store(&mp_flush_to, atomic_load(&mp_w)); atomic_fetch_add(&mp_flush_gen, 1); atomic_store(&mp_used, 0);
 }
+
+
+
+
+
+enum { MP_LONG_SECS = 600, MP_POS_EVERY = 5, MP_POS_HEAD = 15 };
+int musicplay_resume_of(int i) { return i >= 0 && i < mp_nsongs ? mp_songs[i].resume : 0; }
+static void mp_pos_write(int song, int secs) {
+    char p[1100], q[1100]; if (song < 0 || song >= mp_nsongs || !mp_path(p, sizeof p, "pos.txt") || !mp_path(q, sizeof q, "pos.tmp")) return;
+    FILE *f = fopen(q, "wb"); if (!f) return;
+    fprintf(f, "%s\t%d\n", mp_songs[song].key, secs); fclose(f);
+#ifdef _WIN32
+    remove(p);
+#endif
+    if (rename(q, p) != 0) remove(q);
+    mp_songs[song].resume = secs;
+}
+
+static int mp_pos_value(int song, double elapsed) {
+    if (song < 0 || song >= mp_nsongs) return -1;
+    int isl = mp_songs[song].secs >= MP_LONG_SECS || mp_songs[song].resume > 0 || elapsed >= MP_LONG_SECS;
+    if (!isl) return -1;
+    return elapsed < MP_POS_HEAD ? -1 : (int)elapsed;
+}
 static void *mp_feeder(void *arg) {
     (void)arg;
     int seen = -1, ch = 2, rate = 32000, eof = 0, stall = 0; FILE *f = NULL; long left = 0;
+    double pos_base = 0; int pos_last = -1; unsigned pos_at = 0; (void)pos_base;
     static unsigned char raw[8192 * 4];
     for (;;) {
         int cmd = atomic_load(&mp_cmd), song = atomic_load(&mp_song);
@@ -380,10 +412,44 @@ static void *mp_feeder(void *arg) {
             if (song >= 0) mp_want(mp_songs[song].key);
         }
         if (song >= 0 && !f && !eof) {
-            if ((f = mp_open_ready(mp_songs[song].key, &rate, &ch, &left))) { atomic_store(&mp_rate, rate); atomic_store(&mp_waiting, 0); }
+            if ((f = mp_open_ready(mp_songs[song].key, &rate, &ch, &left))) {
+                atomic_store(&mp_rate, rate);
+                int from = mp_songs[song].resume;
+                if (from > 0 && rate > 0) {
+                    long long skip = (long long)from * rate, done = 0;
+                    if (!mp_dec.h) {
+                        long long by = skip * ch * 2; if (left > 0 && by >= left) by = 0;
+                        long cur = ftell(f), end = cur; if (by > 0 && fseek(f, 0, SEEK_END) == 0) { end = ftell(f); fseek(f, cur, SEEK_SET); }
+                        if (by > 0 && cur >= 0 && cur + by > end) by = 0;
+                        if (by > 0 && fseek(f, (long)by, SEEK_CUR) == 0) { if (left > 0) left -= (long)by; done = skip; }
+                    } else {
+                        static s16 junk[4096 * 2];
+                        while (done < skip && atomic_load(&mp_cmd) == seen) {
+                            int want_fr = skip - done > 4096 ? 4096 : (int)(skip - done), fr = mp_dec.read(mp_dec.h, junk, want_fr);
+                            if (fr <= 0) break;
+                            done += fr;
+                        }
+                        if (done < skip) {
+                            mp_dec.close(mp_dec.h); mp_dec.h = NULL; fclose(f); f = NULL; mp_songs[song].resume = 0; done = 0;
+                            if (atomic_load(&mp_cmd) != seen) continue;
+                            if (!(f = mp_open_ready(mp_songs[song].key, &rate, &ch, &left))) { mp_sleep_ms(40); continue; }
+                        }
+                    }
+                    if (atomic_load(&mp_cmd) != seen) continue;
+                    atomic_store(&mp_used, (unsigned)done);
+                    pos_base = (double)done / rate;
+                } else pos_base = 0;
+                pos_last = -1; pos_at = 0;
+                atomic_store(&mp_waiting, 0);
+            }
             else { mp_sleep_ms(40); continue; }
         }
         if (!f) { mp_sleep_ms(30); continue; }
+        {   unsigned now_s = (unsigned)time(NULL);
+            if (now_s - pos_at >= MP_POS_EVERY && !atomic_load(&mp_paused)) { pos_at = now_s;
+                int v = mp_pos_value(song, musicplay_elapsed());
+                if (v >= 0 && v != pos_last) { pos_last = v; mp_pos_write(song, v); } }
+        }
         unsigned w = atomic_load(&mp_w), r = atomic_load(&mp_r), room = MP_RING - (w - r) - 1;
         if (room < 2048) { mp_sleep_ms(10); continue; }
         if (mp_dec.h) {
@@ -392,6 +458,7 @@ static void *mp_feeder(void *arg) {
             if (fr <= 0) {
                 mp_dec.close(mp_dec.h); mp_dec.h = NULL; eof = 1; fclose(f); f = NULL;
                 while (atomic_load(&mp_cmd) == seen && atomic_load(&mp_r) != atomic_load(&mp_w)) mp_sleep_ms(10);
+                if (atomic_load(&mp_cmd) == seen && (pos_last >= 0 || mp_songs[song].resume > 0)) { mp_pos_write(song, 0); pos_last = -1; }
                 pthread_mutex_lock(&mp_lock);
                 if (atomic_load(&mp_cmd) == seen && mp_qn) mp_start_locked(mp_repeat == 2 ? mp_qi : mp_qi + 1);
                 pthread_mutex_unlock(&mp_lock);
@@ -412,6 +479,7 @@ static void *mp_feeder(void *arg) {
 
                 eof = 1; fclose(f); f = NULL;
                 while (atomic_load(&mp_cmd) == seen && atomic_load(&mp_r) != atomic_load(&mp_w)) mp_sleep_ms(10);
+                if (atomic_load(&mp_cmd) == seen && (pos_last >= 0 || mp_songs[song].resume > 0)) { mp_pos_write(song, 0); pos_last = -1; }
                 pthread_mutex_lock(&mp_lock);
                 if (atomic_load(&mp_cmd) == seen && mp_qn) mp_start_locked(mp_repeat == 2 ? mp_qi : mp_qi + 1);
                 pthread_mutex_unlock(&mp_lock);

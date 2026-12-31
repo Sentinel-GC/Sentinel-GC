@@ -471,7 +471,10 @@ function dmView(cv, base, opt) {
                  3: S3 && S3.COMPRESSED_RGBA_S3TC_DXT5_EXT, 7: BP && BP.COMPRESSED_RGBA_BPTC_UNORM_EXT};
   let shown = 0;
   const hm = ['ai', 'pack', 'mine', 'gfill', 'gpack', 'gai', 'gtry'].includes(opt.hdMode) ? opt.hdMode : '';
-  const hdOf = id => cget(`${base}/hd_${id}${hm ? '_' + hm : ''}.bin${tok}`, 'bin').catch(() => null).then(b => {
+
+
+  let hstamp = '';
+  const hdOf = id => cget(`${base}/hd_${id}${hm ? '_' + hm : ''}.bin${tok}${hstamp ? (tok ? '&' : '?') + 's=' + hstamp : ''}`, 'bin').catch(() => null).then(b => {
     if (!b || b.byteLength < 16) return null;
     const v = new DataView(b), f = CODEC[v.getUint32(4, true)], w = v.getUint32(8, true), h = v.getUint32(12, true);
     const raw = v.getUint32(4, true) === 0 && b.byteLength === 16 + w * h * 4;
@@ -498,8 +501,20 @@ function dmView(cv, base, opt) {
   const cget = (u, kind, onp) => { if (DC.has(u)) { const v = DC.get(u); DC.delete(u); DC.set(u, v); return v; }
     const p = fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return kind === 'json' ? r.text() : readCounted(r, onp); });
     DC.set(u, p); p.catch(() => DC.delete(u)); while (DC.size > 400) DC.delete(DC.keys().next().value); return p; };
-  cget(`${base}/model.json${tok}`, 'json').then(t => JSON.parse(t)).then(async m => {
+
+
+
+
+
+
+
+  Promise.all([cget(`${base}/model.json${tok}`, 'json').then(t => JSON.parse(t)),
+               fetch(`${base}/hd.json${tok}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(async ([m, hj]) => {
     loadp(0.02);
+    if (hj && typeof hj === 'object') for (const k of ['hd', 'hdm', 'hds']) if (hj[k] && typeof hj[k] === 'object') m[k] = hj[k];
+    hstamp = m.hds && typeof m.hds[hm] === 'string' && /^[0-9a-f]{1,40}$/.test(m.hds[hm]) ? m.hds[hm] : '';
+    if (hstamp) { const mine = new RegExp('/hd_[0-9a-f]+' + (hm ? '_' + hm : '') + '\\.bin(?:[?&]|$)');
+      for (const u of [...DC.keys()]) if (u.startsWith(base + '/hd_') && mine.test(u) && !u.endsWith('s=' + hstamp)) DC.delete(u); }
 
 
     if (m.bin) {

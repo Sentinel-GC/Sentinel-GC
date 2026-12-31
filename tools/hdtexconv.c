@@ -212,8 +212,8 @@ static Img half(const Img *a) {
 }
 
 
-/* finer colour: smooth gradients, no blotchy blocks in the AI textures). Encoder: tools/bc7enc (Rich Geldreich, MIT / */
-/* public domain), built with the converter. DDS files from a pack are still copied as they are. */
+/* Encoder: tools/bc7enc (Rich Geldreich, MIT / */
+/* public domain), built with the converter. */
 void sentinel_bc7_init(void); void sentinel_bc7_block(unsigned char *out, const unsigned char *rgba, int quality);
 int sentinel_bc7_unpack(const unsigned char *block, unsigned char *rgba);
 static int g_bc7, g_bc7_quality = 1;

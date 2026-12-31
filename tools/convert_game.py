@@ -16,6 +16,22 @@ TOOLS = os.path.join(ROOT, 'tools')
 PY = sys.executable or 'python3'
 
 
+def drop_old_modules(src, plan, log=lambda m: print(m, flush=True)):
+    ""
+
+
+    import shutil
+    keep = {x['tag'] for x in plan.get('rels', [])} | set(plan.get('modules') or {}) | {'learned'}
+    gone = []
+    for dn in sorted(os.listdir(src)):
+        dp = os.path.join(src, dn)
+        if os.path.isdir(dp) and dn not in keep and os.path.exists(os.path.join(dp, 'table.c')):
+            shutil.rmtree(dp, ignore_errors=True)
+            gone.append(dn)
+            log(f'[port] module {dn} is no longer part of this game: its old generated code removed')
+    return gone
+
+
 def module_fixes():
     ""
 
@@ -213,6 +229,7 @@ def convert(imp, plan, gdir, gname, src, step, run, on_file=lambda rel: None):
 
 
     import rel as relmod
+    drop_old_modules(src, plan)
     base, nrel = 0x90000000, 0
     xmod = {}
     try:

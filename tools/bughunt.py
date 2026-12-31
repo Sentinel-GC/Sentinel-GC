@@ -84,6 +84,8 @@ LOG_PATTERNS = [
     (r'\[modules\] executable missing from this build: .*', 'the game loaded a program that is not in this build - recompile it as a module (02 #239)'),
     (r'\[recomp\] bad .*', 'translator: bad instruction'),
     (r'\[recomp\] \d+ bad memory accesses so far.*', 'guest bad memory accesses (rate-limited log)'),
+    (r'\[recomp\] registers at the first bad access:.*', 'BAD MEMORY ACCESS (v2.02d, 02 #966): the registers at the game\'s FIRST read / write outside its memory - which pointer was bad'),
+    (r'\[recomp\] memory at the first bad access written to .*', 'BAD MEMORY ACCESS (v2.02d, 02 #966, FAULT_DUMP=file): the game\'s whole memory at its first bad access is in that file'),
     (r'\[ax\] unknown command .*', 'audio: unknown AX command'),
     (r'\[zelda\] unknown .*', 'audio: JSystem/Zelda sound program - unknown command or sample source'),
     (r'\[dsp\] mailbox queue overflow.*', 'audio: DSP mailbox overflow (mails dropped)'),

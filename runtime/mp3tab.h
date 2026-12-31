@@ -1,7 +1,7 @@
 
 
-/* synthesis window's first half). The values are the standard's own, the same in every MP3 decoder; transcribed by a */
-/* script from FFmpeg's published source (libavcodec, LGPL-2.1+). Checked by decoding test files against a reference decoder (musicplaytest part 5). */
+/* The values are the standard's own, the same in every MP3 decoder; transcribed by a */
+/* script from FFmpeg's published source (libavcodec, LGPL-2.1+). */
 static const uint8_t mp3_hufflens[1378] = {
     3, 3, 2, 1, 6, 6, 5, 5, 5, 3, 3, 3, 1, 6, 6, 5,
     5, 5, 3, 2, 2, 2, 8, 8, 7, 6, 7, 7, 7, 7, 6, 6,

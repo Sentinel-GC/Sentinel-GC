@@ -68,6 +68,7 @@ void render_state_save(StBuf *b); void render_state_load(StRead *r);
 void snd_ax_state_save(StBuf *b);  void snd_ax_state_load(StRead *r);
 void snd_zelda_state_save(StBuf *b); void snd_zelda_state_load(StRead *r);
 void dtk_state_save(StBuf *b); void dtk_state_load(StRead *r);
+void sndfrom_state_save(StBuf *b); void sndfrom_state_load(StRead *r);
 void exi_state_save(StBuf *b); void exi_state_load(StRead *r); int exi_state_busy(void);
 void gx_state_quiesce(int for_load); void gx_state_worker(int op); void gx_sync(void);
 void host_clock_hold(int on);
@@ -199,6 +200,7 @@ static int state_build(Ctx *c, StBuf *b, char *why, int whyn) {
     cpu_put(b, c);
     rt_state_save(b); irq_state_save(b); hw_state_save(b); gx_state_save(b); render_state_save(b);
     snd_ax_state_save(b); snd_zelda_state_save(b); dtk_state_save(b); exi_state_save(b);
+    sndfrom_state_save(b);
     if (state_card_on()) { const unsigned char *exi_card_image(unsigned *); unsigned cn = 0;
         const unsigned char *ci = exi_card_image(&cn); if (ci) sb_put(b, "cardimg", ci, cn); }
     StBuf tb = {0};
@@ -469,6 +471,7 @@ void state_restore(Ctx *c) {
     memcpy(g_mem, ram, RAM_BYTES);
     rt_state_load(&r); irq_state_load(&r); hw_state_load(&r); gx_state_load(&r); render_state_load(&r);
     snd_ax_state_load(&r); snd_zelda_state_load(&r); dtk_state_load(&r); exi_state_load(&r);
+    sndfrom_state_load(&r);
     int card_back = 0;
     {
         unsigned long cn; const unsigned char *ci = state_card_on() ? sr_find(&r, "cardimg", &cn) : NULL;

@@ -1,7 +1,7 @@
 
 
-/* TNS band limits). The values are the standard's own, the same in every AAC decoder; transcribed by a script from FFmpeg's */
-/* published source (libavcodec/aactab.c, LGPL-2.1+). Checked */
+/* The values are the standard's own, the same in every AAC decoder; transcribed by a script from FFmpeg's */
+/* published source (libavcodec/aactab.c, LGPL-2.1+). */
 
 #include <stdint.h>
 static const uint32_t aac_sf_code[121] = {

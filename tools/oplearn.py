@@ -46,6 +46,7 @@ SNAP = os.path.join(STATE, 'known.json')
 LOG = os.path.join(STATE, 'log.json')
 ROLEFILE = os.path.join(ROOT, 'config', 'operator_roles.json')
 FEED_BASE = 722
+PREDICT_BASE = 964
 KEEP_MEDIAN = 0.10
 KEEP_WORST = 0.25
 MIN_MEMBERS = 5
@@ -95,13 +96,15 @@ def entries_02(notes=None):
     if not os.path.exists(p):
         return []
     t = open(p, encoding='utf-8', errors='replace').read()
-    ms = list(re.finditer(r'^(\d+)\. \*\*(.*)$', t, re.M))
+
+
+    ms = list(re.finditer(r'^(?:(\d+)\. \*\*|#{2,4} #(\d+)\b ?)(.*)$', t, re.M))
     out = []
     for i, m in enumerate(ms):
         end = ms[i + 1].start() if i + 1 < len(ms) else len(t)
-        nxt = re.search(r'^#{1,4} ', t[m.end():end], re.M)
+        nxt = re.search(r'^#{1,4} (?!#\d)', t[m.end():end], re.M)
         body = t[m.start():m.end() + nxt.start()] if nxt else t[m.start():end]
-        out.append((int(m.group(1)), m.group(2), body))
+        out.append((int(m.group(1) or m.group(2)), m.group(3), body))
     return out
 
 
@@ -112,6 +115,16 @@ def feed_problems(notes=None):
         if n >= FEED_BASE and not re.search(r'\bOperator:\s*\S', body):
             out.append(f'02 #{n} does not say what the Operator learns - add "Operator: <what it learns>" or '
                        f'"Operator: none - <why>": {first[:70]}')
+        elif n >= PREDICT_BASE:
+            line = re.search(r'\bOperator:\**\s*(.*)', body).group(1)
+            named = re.findall(r'\bP\d+\b', line)
+            if not named and not re.match(r'\**\s*none\b', line, re.I):
+                out.append(f'02 #{n}: its Operator line names no prediction - add one (opscore.py add ...) and write '
+                           f'"Operator: ... (P<n>)", or "Operator: none - <why>": {first[:60]}')
+            else:
+                import opscore
+                have = opscore.ids()
+                out += [f'02 #{n}: prediction {x} is not in config/operator_predictions.json' for x in named if x not in have]
     return out
 
 
@@ -140,7 +153,9 @@ def snapshot(libs):
             if key not in k or so.SURE.index(e['sure']) < so.SURE.index(k[key]):
                 k[key] = e['sure']
     return {'findings': k, 'cases': sorted(f'{c["game"]}|{c["id"]}' for c in so.cases()),
-            'roles': sorted(kept_roles())}
+            'roles': sorted(kept_roles()),
+            'lessons': sorted(n for n, _f, body in entries_02() if n >= FEED_BASE
+                              and not re.search(r'\bOperator:\**\s*\**\s*none\b', body, re.I))}
 
 
 def compare(old, new):
@@ -151,7 +166,9 @@ def compare(old, new):
     surer = sorted(k for k in nf if k in of and of[k] in so.SURE and nf[k] in so.SURE and so.SURE.index(nf[k]) < so.SURE.index(of[k]))
     return {'new': newf, 'surer': surer,
             'cases': sorted(set(new['cases']) - set((old or {}).get('cases', []))),
-            'roles': sorted(set(new['roles']) - set((old or {}).get('roles', [])))}
+            'roles': sorted(set(new['roles']) - set((old or {}).get('roles', []))),
+
+            'lessons': sorted(set(new.get('lessons', [])) - set(old['lessons'])) if old and 'lessons' in old else []}
 
 
 def lesson_line(stage, d, first=False):
@@ -172,6 +189,8 @@ def lesson_line(stage, d, first=False):
         parts.append(f'{len(d["cases"])} new case(s)')
     if d['roles']:
         parts.append('new role(s): ' + ', '.join(d['roles']))
+    if d.get('lessons'):
+        parts.append(f'{len(d["lessons"])} lesson(s) written (02 #{min(d["lessons"])}-#{max(d["lessons"])})')
     return f'the Operator learned ({stage}): ' + ('; '.join(parts) if parts else 'nothing new this time')
 
 
@@ -198,6 +217,11 @@ def after(stage, games=None):
     line = lesson_line(stage, d, first=old is None)
     _save(SNAP, new)
     log = _json(LOG, []) or []
+    try:
+        import opscore
+        line += ' | ' + opscore.score_lines()[0] + '; ' + opscore.ledger_line()
+    except Exception as ex:
+        line += f' | scoreboard: could not look ({type(ex).__name__})'
     log.append({'when': time.strftime('%Y-%m-%d %H:%M'), 'stage': stage, 'line': line,
                 'new': d['new'][:200], 'surer': d['surer'][:200], 'cases': d['cases'], 'roles': d['roles']})
     _save(LOG, log[-200:])

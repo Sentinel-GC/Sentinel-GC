@@ -112,6 +112,7 @@ static void crash_report(const char *what, unsigned long long code, unsigned lon
     if (g_ctx) fprintf(stderr, " | guest lr %08x r1 %08x r3 %08x", g_ctx->lr, g_ctx->r[1], g_ctx->r[3]);
     fprintf(stderr, "\n");
     { void cheats_crash_note(void); cheats_crash_note(); }
+    { void poolfull_crash_note(void); poolfull_crash_note(); }
     { void interp_ring_crash(void); interp_ring_crash(); }
     void rr_close(void); rr_close();
     stats_print(); fflush(stderr);

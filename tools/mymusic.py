@@ -61,6 +61,75 @@ def songs(prog):
     return out
 
 
+
+
+
+COVER_DIR = '.covers'
+COVER_KINDS = {'png': b'\x89PNG\r\n\x1a\n', 'jpg': b'\xff\xd8\xff'}
+COVER_TYPES = {'png': 'image/png', 'jpg': 'image/jpeg'}
+MAX_COVER = 12 * 1024 * 1024
+
+
+def _cover_stem(prog, song=None, album=None):
+    if song:
+        if not re.fullmatch(r'[0-9a-f]{12}', song):
+            raise ValueError('unknown song')
+        name = 'song_' + song
+    elif album:
+        name = 'album_' + hashlib.sha1(album.strip().lower().encode('utf-8', 'replace')).hexdigest()[:12]
+    else:
+        raise ValueError('a cover is for a song or an album')
+    return os.path.join(folder(prog), COVER_DIR, name)
+
+
+def cover_file(prog, song=None, album=None):
+    ""
+    try:
+        stem = _cover_stem(prog, song, album)
+    except ValueError:
+        return ''
+    return next((stem + '.' + e for e in COVER_KINDS if os.path.isfile(stem + '.' + e)), '')
+
+
+def cover_of(prog, sg):
+    ""
+    f = cover_file(prog, song=sg['id'])
+    if f:
+        return f, 'song'
+    f = cover_file(prog, album=sg['album'])
+    return (f, 'album') if f else ('', '')
+
+
+def set_cover(prog, data, song=None, album=None):
+    ""
+    stem = _cover_stem(prog, song, album)
+    if song and not find(prog, song):
+        raise ValueError('unknown song')
+    old = [stem + '.' + e for e in COVER_KINDS if os.path.isfile(stem + '.' + e)]
+    if not data:
+        for f in old:
+            os.remove(f)
+        try:
+            os.rmdir(os.path.dirname(stem))
+        except OSError:
+            pass
+        return ''
+    if len(data) > MAX_COVER:
+        raise ValueError('the picture is too large (12 MB at most)')
+    ext = next((e for e, magic in COVER_KINDS.items() if data.startswith(magic)), None)
+    if not ext:
+        raise ValueError('the cover must be a PNG or JPEG picture')
+    os.makedirs(os.path.dirname(stem), exist_ok=True)
+    tmp = stem + '.tmp'
+    with open(tmp, 'wb') as f:
+        f.write(data)
+    os.replace(tmp, stem + '.' + ext)
+    for f in old:
+        if f != stem + '.' + ext:
+            os.remove(f)
+    return stem + '.' + ext
+
+
 def find(prog, sid):
     return next((s for s in songs(prog) if s['id'] == sid), None) if re.fullmatch(r'[0-9a-f]{12}', sid or '') else None
 

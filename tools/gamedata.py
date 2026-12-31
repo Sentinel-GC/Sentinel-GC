@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Part of Sentinel GC (see README.md). usage: options: --files env: -"""
+"""Part of Sentinel GC (see README.md). usage: options: --files --stamp env: -"""
+
+
+
+
 
 
 
@@ -34,6 +38,7 @@ import os as _o_, sys as _s_
 _s_.path.insert(0, _o_.path.dirname(_o_.path.abspath(__file__)))
 if __name__ == '__main__':
     import clierr as _ce_; _ce_.guard(__doc__)
+import hashlib
 import json
 import os
 import re
@@ -41,6 +46,15 @@ import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
+
+
+def walk(files):
+    ""
+
+
+    for dp, dn, fn in os.walk(files):
+        dn.sort()
+        yield dp, dn, sorted(fn)
 TXT = re.compile(rb'[\t\r\n\x20-\x7e]{200,}')
 LINE = re.compile(rb'^[ \t]*([A-Za-z_][A-Za-z0-9_\.]*)[ \t]*(=?)[ \t]*(-?(?:\d+\.?\d*|\.\d+))(?=[ \t]*(?:$|[\r\n/#;]|\t))', re.M)
 SECTION = re.compile(rb'^[ \t]*\[([A-Za-z0-9_ ]+)\][ \t]*\r?$', re.M)
@@ -150,7 +164,7 @@ def program_text(files):
 
     if files not in _PROG:
         out = []
-        for p in [os.path.join(os.path.dirname(files), 'sys', 'main.dol')] + [os.path.join(dp, f) for dp, dn, fn in os.walk(files)
+        for p in [os.path.join(os.path.dirname(files), 'sys', 'main.dol')] + [os.path.join(dp, f) for dp, dn, fn in walk(files)
                                                                            for f in fn if f.lower().endswith(('.dol', '.elf', '.rel', '.rso'))]:
             try:
                 out.append(open(p, 'rb').read().lower())
@@ -166,11 +180,26 @@ def game_reads(game, files, rel):
     base = os.path.basename(rel).lower().encode()
     if base in program_text(files):
         return True
+    seen, names = seen_reads(game)
+    return rel.lower() in seen or os.path.basename(rel).lower() in names
+
+
+_SEEN = {}
+
+
+def seen_reads(game):
+    ""
+
+    p = os.path.join(ROOT, 'config', 'gamefiles', game + '.txt')
     try:
-        seen = {l.strip().lower() for l in open(os.path.join(ROOT, 'config', 'gamefiles', game + '.txt'), encoding='utf-8')}
+        st = os.stat(p)
+        key = (p, st.st_mtime_ns, st.st_size)
+        if _SEEN.get(game, (None,))[0] != key:
+            seen = {l.strip().lower() for l in open(p, encoding='utf-8')}
+            _SEEN[game] = (key, seen, {os.path.basename(x) for x in seen})
+        return _SEEN[game][1], _SEEN[game][2]
     except OSError:
-        seen = set()
-    return rel.lower() in seen or os.path.basename(rel).lower() in {os.path.basename(s) for s in seen}
+        return set(), set()
 
 
 def record_reads(game, log):
@@ -199,7 +228,7 @@ def scan(game, files=None):
     found = {}
     game_typed = False
     tables = []
-    for dp, dn, fn in os.walk(files):
+    for dp, dn, fn in walk(files):
         for f in sorted(fn):
             p = os.path.join(dp, f)
             try:
@@ -271,7 +300,7 @@ def list_swaps(game, files=None):
     ""
     files = files or f'/home/user/import/{game}/files'
     out = {}
-    for dp, dn, fn in os.walk(files):
+    for dp, dn, fn in walk(files):
         for f in sorted(fn):
             p = os.path.join(dp, f)
             try:
@@ -349,7 +378,7 @@ def opponent_cheats(game, files=None, cfg=None):
     if not cfg:
         return {}
     read, unread = {}, []
-    for dp, dn, fn in os.walk(files):
+    for dp, dn, fn in walk(files):
         for f in sorted(fn):
             p = os.path.join(dp, f); rel = os.path.relpath(p, files).replace(os.sep, '/')
             try:
@@ -376,9 +405,15 @@ def opponent_cheats(game, files=None, cfg=None):
     names = {(c[2] or c[1]).lower() for c in opp}
     for rel, p in unread:
         n = os.path.splitext(os.path.basename(rel))[0].lower()
-        if n not in names:
+        if n not in names or n in attrs:
             continue
         txt = open(p, 'rb').read().rstrip(b'\x00')
+
+
+
+
+        if not ATTR.search(txt):
+            continue
         for arel, d in data_of.items():
             i = d.find(txt)
             if i >= 0:
@@ -430,7 +465,7 @@ def tuning_cheats(game, files=None, rules=None):
     if not rules:
         return {}
     paths = []
-    for dp, dn, fn in os.walk(files):
+    for dp, dn, fn in walk(files):
         for f in fn:
             paths.append(os.path.relpath(os.path.join(dp, f), files).replace(os.sep, '/'))
     out = {}
@@ -1169,6 +1204,95 @@ def write(game, tables, found):
 
 
 
+IMPORT_STAMP = 'gamedata_stamp.json'
+
+
+
+
+
+PC_MADE = (r'config/[^/]+\.sdk\.names', r'config/gamedata/[^/]+', r'config/tablecheats/[^/]+', r'config/gamefiles/[^/]+')
+
+
+def pc_made(rel):
+    return any(re.fullmatch(p, rel.replace(os.sep, '/')) for p in PC_MADE)
+
+
+def settings_name(game):
+    ""
+
+    try:
+        rows = json.load(open(os.path.join(ROOT, 'config', 'games.json'), encoding='utf-8'))['games']
+        return next((g['pc'] for g in rows if g.get('cloud') == game and g.get('pc')), game)
+    except (OSError, ValueError, KeyError, TypeError):
+        return game
+
+
+def wanted(game):
+    ""
+
+
+    try:
+        if isinstance(json.load(open(os.path.join(ROOT, 'config', 'players.json'), encoding='utf-8')).get(game), dict):
+            return True
+    except (OSError, ValueError):
+        pass
+    return os.path.exists(os.path.join(ROOT, 'config', 'gamefiles', game + '.txt'))
+
+
+def import_key(game, files):
+    ""
+
+    h = hashlib.sha1(open(os.path.abspath(__file__), 'rb').read())
+    try:
+        cfg = json.load(open(os.path.join(ROOT, 'config', 'players.json'), encoding='utf-8')).get(game)
+    except (OSError, ValueError):
+        cfg = None
+    h.update(json.dumps(cfg, sort_keys=True).encode())
+    for sub in ('gamefiles', 'gamecheats', 'autocheats'):
+        try:
+            h.update(b'\0' + sub.encode() + b'\0' + open(os.path.join(ROOT, 'config', sub, game + '.txt'), 'rb').read())
+        except OSError:
+            h.update(b'\0' + sub.encode() + b'\0-')
+    discs = [(os.path.join(os.path.dirname(files), 'sys', 'main.dol'), 'sys/main.dol')]
+    discs += [(os.path.join(dp, f), os.path.relpath(os.path.join(dp, f), files).replace(os.sep, '/')) for dp, dn, fn in walk(files) for f in fn]
+    for p, rel in discs:
+        try:
+            st = os.stat(p)
+        except OSError:
+            continue
+        h.update(f'{rel}|{st.st_size}|{st.st_mtime_ns}\n'.encode())
+    return h.hexdigest()
+
+
+def at_import(game, files, stamp_dir=None):
+    ""
+
+    if not wanted(game):
+        return None
+    lists = (os.path.join(ROOT, 'config', 'gamedata', game + '.json'), os.path.join(ROOT, 'config', 'tablecheats', game + '.txt'))
+    sp = os.path.join(stamp_dir, IMPORT_STAMP) if stamp_dir else None
+    key = import_key(game, files)
+    try:
+        st = json.load(open(sp)) if sp else {}
+    except (OSError, ValueError):
+        st = {}
+    n = st.get('cheats') if isinstance(st, dict) else None
+    if isinstance(n, int) and st.get('key') == key and os.path.exists(lists[0]) and os.path.exists(lists[1]) == (n > 0):
+        return 'kept', n
+    tables, found = scan(game, files)
+    ch = write(game, tables, found)
+    if sp:
+        try:
+            json.dump({'key': key, 'cheats': len(ch), 'game': game}, open(sp, 'w'), indent=0)
+        except OSError:
+            pass
+    return 'made', len(ch)
+
+
+
+
+
+
 
 
 def _strength(label):
@@ -1383,6 +1507,13 @@ def selftest():
 def main(a):
     if a and a[0] == 'reads' and len(a) >= 3:
         print(f'gamedata reads {a[1]}: {record_reads(a[1], a[2])} disc path(s) known to be read'); return 0
+    if a and a[0] == 'import' and len(a) >= 2 and '--files' in a[:-1]:
+        g = settings_name(a[1])
+        r = at_import(g, a[a.index('--files') + 1], a[a.index('--stamp') + 1] if '--stamp' in a[:-1] else None)
+        print(f'gamedata import {g}: ' + ('no cheat settings for this game - nothing to make' if r is None else
+                                          f'{r[1]} cheat(s) ' + ('kept (nothing they are made from changed)' if r[0] == 'kept'
+                                                                 else 'made from this disc')))
+        return 0
     if not a or a[0] not in ('scan', 'show', 'selftest'):
         print(__doc__); return 2
     if a[0] == 'selftest':

@@ -527,12 +527,7 @@ class Scan:
     def check_cpu(self):
         from emit import FuncCtx, Unimpl
         import coverage
-        sys.argv, saved = ['harness', '1'], sys.argv
-        try:
-            import harness
-        finally:
-            sys.argv = saved
-        tested = {coverage.key(w) for _, w, _ in harness.T} | {'16', '18', '19/16', '19/528'}
+        tested = coverage.tested_keys() | {'16', '18', '19/16', '19/528'}
 
         tested |= set(TESTED_ELSEWHERE)
         forms = collections.Counter()

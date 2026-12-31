@@ -29,21 +29,26 @@
 
 
 
+
+
+
+
 import os as _o_, sys as _s_
 _s_.path.insert(0, _o_.path.dirname(_o_.path.abspath(__file__)))
 if __name__ == '__main__':
     import clierr as _ce_; _ce_.guard(__doc__)
-import collections, hashlib, json, os, re, sys, tempfile, time, traceback
+import collections, hashlib, json, os, re, struct, sys, tempfile, time, traceback
 import libpaths
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 GAMES = os.environ.get('SENTINEL_GAMES') or os.path.join(ROOT, 'games')
 PROG = os.environ.get('SENTINEL_PROGRAM') or os.path.dirname(ROOT)
-KINDS = ('textures', 'soundtrack', 'movies', 'models', 'moves', 'sfx')
+KINDS = ('textures', 'soundtrack', 'movies', 'models', 'moves', 'sfx', 'layers')
 SOURCES = {'textures': ['texlearn.py', 'hdtexconv.c', 'hdauto.py'], 'soundtrack': ['menumusic.py', 'discmusic.py', 'eamusic.py', 'dtkmusic.py'],
            'movies': ['discmovies.py', 'discovery.py'], 'models': ['discmodel.py', 'j3dmodel.py', 'haldat.py', 'gmamodel.py', 'hunterjam.py', 'eaglmodel.py', 'nfsumodel.py', 'edbmodel.py', 'rlmodel.py', 'nudmodel.py', 'hsfmodel.py', 'pikminmod.py', 'ttydmodel.py', 'sc2model.py', 'discovery.py'],
-           'moves': ['halanim.py', 'haldat.py', 'discovery.py'], 'sfx': ['melsnd.py', 'discovery.py']}
+           'moves': ['halanim.py', 'haldat.py', 'discovery.py'], 'sfx': ['melsnd.py', 'jaudiowaves.py', 'discovery.py'],
+           'layers': ['jaudiowaves.py', 'musyxscan.py', 'discovery.py']}
 GOOD_COVER = 0.8
 
 
@@ -441,9 +446,65 @@ def find_sfx(game, dirs):
                         'formats': seen, 'reader': 'hal-ssm', 'reason': ''}
             except (OSError, ValueError, IndexError) as ex:
                 return {'status': 'none', 'count': 0, 'formats': seen, 'reader': '', 'reason': f'HAL sound banks unreadable: {ex}'}
+    for d in dirs:
+        try:
+            import jaudiowaves
+            S = jaudiowaves.summary(d)
+        except (OSError, ValueError, struct.error) as ex:
+            return {'status': 'none', 'count': 0, 'formats': seen, 'reader': '', 'reason': f'Nintendo wave archives unreadable: {ex}'}
+        if S['count']:
+            have = [r for r in S['archives'] if r['on_disc']]
+            n = sum(r['waves'] for r in have)
+            return {'status': 'found' if len(have) == len(S['archives']) else 'partial' if have else 'none', 'count': n, 'banks': len(have),
+                    'by_class': {k: sum(r['waves'] for r in have if r['class'] == k) for k in sorted({r['class'] for r in have})},
+                    'formats': seen, 'reader': 'jaudio-waves',
+                    'reason': '' if len(have) == len(S['archives']) else
+                    f'{len(S["archives"]) - len(have)} of {len(S["archives"])} wave archives named by the sound archive are not on the disc'}
     return {'status': 'none', 'count': 0, 'formats': seen, 'reader': '',
             'reason': (f'sound effects on the disc in a format Sentinel cannot read yet: {fmt(seen)}' if seen else
                        'no sound-effect banks Sentinel recognises')}
+
+
+LAYER_NAMES = ('music', 'voices', 'effects')
+
+
+def find_layers(game, dirs):
+    ""
+
+    seen = _seen(dirs, SFX_EXT)
+    for d in dirs:
+        import jaudiowaves
+        S = jaudiowaves.summary(d)
+        if S['count']:
+            by = S['by_class']; known = [k for k in LAYER_NAMES if by.get(k)]; un = by.get('unknown', 0)
+            share = un / S['count']
+            st = 'found' if known and share <= 0.02 else 'partial' if known else 'none'
+            return {'status': st, 'count': len(known), 'system': 'Nintendo JSystem', 'method': 'the disc file each recording is in',
+                    'layers': known, 'by_class': by, 'unknown_archives': [r['archive'] for r in S['archives'] if r['cls'] < 0][:12],
+                    'formats': seen, 'reader': 'jaudio-origin',
+                    'reason': '' if st == 'found' else f'{un:,} of {S["count"]:,} recordings are in archives whose names do not say what they hold'
+                    + (' (the old rule stays for those)' if known else ' - the sound layers follow the old rule')}
+    hit = False; built = False
+    try:
+        with open(os.path.join(gdir(game), 'src', 'table.c'), encoding='utf-8', errors='replace') as f:
+            hit = 'const u32 g_musyx_fx_off' in f.read(); built = True
+    except OSError:
+        pass
+    if hit:
+        return {'status': 'found', 'count': 2, 'system': 'MusyX', 'method': 'the flag the game keeps per voice', 'layers': ['music', 'effects'],
+                'formats': seen, 'reader': 'musyx-flag', 'reason': ''}
+    if any(k.startswith('JAudio wave') for k in seen):
+        return {'status': 'none', 'count': 0, 'system': 'Nintendo JSystem', 'method': '', 'layers': [], 'formats': seen, 'reader': '',
+                'reason': 'wave archives on the disc, but the tables that say what is in them were not found'}
+    if any(k.startswith('MusyX') for k in seen):
+        return {'status': 'none', 'count': 0, 'system': 'MusyX', 'method': '', 'layers': [], 'formats': seen, 'reader': '',
+                'reason': ('MusyX on the disc; the flag it keeps per voice was not found in this game\'s code' if built else
+                           'MusyX on the disc; the flag it keeps per voice is looked for when the game is built')}
+    if any(k.startswith('HAL') for k in seen):
+        return {'status': 'none', 'count': 0, 'system': 'HAL', 'method': '', 'layers': [], 'formats': seen, 'reader': '',
+                'reason': 'HAL\'s sound system: its sounds are not told apart by origin yet'}
+    return {'status': 'none', 'count': 0, 'system': '', 'method': '', 'layers': [], 'formats': seen, 'reader': '',
+            'reason': 'the game\'s sound system is not one Sentinel knows; the sound layers follow the general rule'}
 
 
 def find_soundtrack(game, dirs):
@@ -521,7 +582,7 @@ def find_textures(game, dirs, learn=True):
 
 
 FIND = {'textures': find_textures, 'soundtrack': find_soundtrack, 'movies': find_movies, 'models': find_models,
-        'moves': find_moves, 'sfx': find_sfx}
+        'moves': find_moves, 'sfx': find_sfx, 'layers': find_layers}
 
 
 def fmt(d):
@@ -632,7 +693,7 @@ def line(kind, r):
         cov = f', {round(100 * r["coverage"])} % of the {r["seen"]} the test run used' if r.get('coverage') is not None else ''
         what = f'{r.get("count", 0)} readable from the disc{cov}'
     else:
-        what = f'{r.get("count", 0)} {"songs" if kind == "soundtrack" else "models" if kind == "models" else "moves" if kind == "moves" else "sound recordings" if kind == "sfx" else "movies"}'
+        what = f'{r.get("count", 0)} {"songs" if kind == "soundtrack" else "models" if kind == "models" else "moves" if kind == "moves" else "sound recordings" if kind == "sfx" else "sound layers told apart" if kind == "layers" else "movies"}'
     return what + (f' - {r["reason"]}' if r.get('reason') else '')
 
 
@@ -667,6 +728,11 @@ def text(game, st=None):
             s = (f'Sound effects: {n:,} recordings in {r.get("banks", 0)} banks read from the disc' if n else
                  f'Sound effects: on the disc as {", ".join(sorted(r.get("formats") or {}))} - Sentinel cannot read those yet'
                  if r.get('formats') else 'Sound effects: none Sentinel recognises on the disc')
+        elif kind == 'layers':
+            s = (f'Sound layers: {", ".join(r.get("layers", []))} told apart by {r.get("method", "origin")} ({r.get("system", "")})'
+                 + ('' if r.get('status') == 'found' else ' - some sounds follow the general rule') if n else
+                 f'Sound layers: {r.get("system")} - not told apart by origin yet' if r.get('system') else
+                 'Sound layers: the general rule (this sound system is not known yet)')
         elif kind == 'models':
             un = ', '.join(sorted(r.get('formats') or {}))
             s = (f'3D models: {n} named models read from the disc' if n else
@@ -694,7 +760,7 @@ def chips(game, st=None):
 
     st = load(game) if st is None else st
     lines = text(game, st)
-    labels = {'textures': 'textures', 'soundtrack': 'songs', 'movies': 'movies', 'models': 'models', 'moves': 'moves', 'sfx': 'sound effects'}
+    labels = {'textures': 'textures', 'soundtrack': 'songs', 'movies': 'movies', 'models': 'models', 'moves': 'moves', 'sfx': 'sound effects', 'layers': 'sound layers'}
     out = []
     for i, kind in enumerate(KINDS):
         r = st.get(kind)

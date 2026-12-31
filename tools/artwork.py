@@ -23,6 +23,7 @@
 
 
 
+import http.client
 import io
 import json
 import os
@@ -152,10 +153,17 @@ def get(url):
     wait = PAUSE - (time.time() - _last[0])
     if wait > 0:
         time.sleep(wait)
-    try:
-        return FETCH(url)
-    finally:
-        _last[0] = time.time()
+
+
+    for left in (2, 1, 0):
+        try:
+            return FETCH(url)
+        except http.client.HTTPException as e:
+            if not left:
+                raise OSError(f'the transfer was cut off ({type(e).__name__})') from None
+            time.sleep(PAUSE)
+        finally:
+            _last[0] = time.time()
 
 
 def is_image(b):

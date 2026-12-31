@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Part of Sentinel GC (see README.md). usage: options: --all --disc --list --no-build --notes --san --scene --script --secs --stage env: -"""
+"""Part of Sentinel GC (see README.md). usage: options: --all --disc --list --notes --out --release --san --scene --script --secs --stage env: -"""
 
 
 
@@ -36,6 +36,11 @@ ROOT = os.path.dirname(TOOLS)
 
 
 def sh(*cmd, cwd=ROOT):
+
+
+    script = next((c for c in cmd[1:3] if c.endswith('.py')), None)
+    if script and not os.path.exists(script if os.path.isabs(script) else os.path.join(cwd, script)):
+        sys.exit(f'gcrecomp: this command needs {os.path.basename(script)}, a maintainer\'s script that is not part of this copy of the source')
     print('$', ' '.join(cmd), flush=True)
     subprocess.run(cmd, cwd=cwd, check=True)
 
@@ -123,7 +128,7 @@ def main():
     elif cmd == 'win':
         if not os.path.exists(os.path.join(os.path.dirname(ROOT), 'toolchains', 'llvm-mingw')):
             sh('python3', os.path.join(TOOLS, 'fetch_toolchains.py'))
-        sh('python3', os.path.join(TOOLS, 'package_win.py'), *sys.argv[2:])
+        sh('python3', os.path.join(TOOLS, 'package_engine.py'), *sys.argv[2:])
     elif cmd == 'stage':
         sh('python3', os.path.join(TOOLS, 'stagefiles.py'), *sys.argv[2:])
     elif cmd == 'mutate':

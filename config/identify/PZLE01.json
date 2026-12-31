@@ -1,8 +1,0 @@
-{
- "main_exe": "sys/main.dol",
- "modules": {
-  "tgczeldaeng0909": "tgcdol/zelda_ENG_090903.dol"
- },
- "rels": [],
- "executables": []
-}

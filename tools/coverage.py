@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Part of Sentinel GC (see README.md). usage: options:  env: -"""
+"""Part of Sentinel GC (see README.md). usage: options: --write-tested env: -"""
+
 
 
 
@@ -7,8 +8,21 @@ import collections, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'audit'))
 _argv, sys.argv = sys.argv, ['harness', '1']
-import harness
+try:
+    import harness
+except ImportError:
+    harness = None
 sys.argv = _argv
+TESTED_FILE = os.path.join(os.path.dirname(HERE), 'config', 'tested_forms.json')
+
+
+def tested_keys():
+    ""
+
+    if harness is not None:
+        return {key(w) for _, w, _ in harness.T}
+    import json
+    return set(json.load(open(TESTED_FILE, encoding='utf-8'))['forms'])
 XO9 = {266, 40, 10, 8, 138, 136, 202, 200, 234, 232, 104, 235, 75, 11, 491, 459}
 A5 = {18, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31}
 PS5 = {10, 11, 12, 13, 14, 15, 18, 20, 21, 23, 24, 25, 26, 28, 29, 30, 31}
@@ -39,9 +53,15 @@ def key(w):
 def main():
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(2)
+    if sys.argv[1] == '--write-tested':
+        import json
+        if harness is None:
+            sys.exit('coverage: tools/audit/harness.py is not here - the list is written where the tests are')
+        open(TESTED_FILE, 'w', encoding='utf-8').write(json.dumps({'forms': sorted(tested_keys())}, indent=1) + '\n')
+        print(f'coverage: {len(tested_keys())} tested instruction forms -> {TESTED_FILE}'); return
     import clierr
     clierr.need(sys.argv[1])
-    tested = {key(w) for _, w, _ in harness.T} | {'16', '18', '19/16', '19/528'}
+    tested = tested_keys() | {'16', '18', '19/16', '19/528'}
     cnt = collections.Counter()
     for f in glob.glob(os.path.join(sys.argv[1], 'code_*.c')):
         for m in re.finditer(r'/\* ([0-9a-f]{8}) ([0-9a-f]{8}) \*/', open(f).read()):

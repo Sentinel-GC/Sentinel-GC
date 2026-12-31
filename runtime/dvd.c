@@ -21,9 +21,9 @@ void stat_file(const char *name, u32 bytes);
 
 static char disc_root[1024] = ".";
 
-/* is a file that was NOT unpacked - its bytes are read straight from the disc image the game was imported from, at */
-/* that byte offset. The image's path is the one line of <vdisc>/image.txt (DISC_IMAGE overrides it). `path` stays the */
-/* name the file would have under the disc root, so everything that goes by names (statistics, cheats, pad-script */
+
+
+
 
 static char disc_image[1024];
 unsigned long long g_dvd_image_bytes;

@@ -254,6 +254,37 @@ def read_bytes(imp, path):
     return yaz0(open(os.path.join(imp, path), 'rb').read())
 
 
+CAPTURED = 'captured_rels'
+
+
+def captured(gdir, have_ids=()):
+    ""
+
+
+    import hashlib
+    out, d = [], os.path.join(gdir, CAPTURED)
+    try:
+        names = sorted(os.listdir(d))
+    except OSError:
+        return out
+    seen = set(have_ids)
+    for n in names:
+        if not (n.startswith('rel_') and n.endswith('.rel')):
+            continue
+        p = os.path.join(d, n)
+        try:
+            data = open(p, 'rb').read()
+            r = Rel(data, n)
+        except (RelError, OSError, IndexError, struct.error):
+            continue
+        if r.id in seen or not r.exec_sections():
+            continue
+        seen.add(r.id)
+        out.append({'tag': f'rgame{r.id}', 'path': os.path.abspath(p), 'id': r.id, 'code': sum(x.size for x in r.exec_sections()),
+                    'captured': hashlib.sha1(data).hexdigest()})
+    return sorted(out, key=lambda x: x['id'])
+
+
 def load(path):
     ""
     return Rel(yaz0(open(path, 'rb').read()), os.path.basename(path))

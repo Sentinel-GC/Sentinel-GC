@@ -215,6 +215,11 @@ static void aram_dma(void) {
       e = old8 ? e & 0x00FFFFFFu : (mode == 4 ? e & ~0x400000u : e);
       if (len && e < 0x01000000u && e > g_aram_top) g_aram_top = e; g_aram_old8 = old8;
       extern u32 g_aram_mode; g_aram_mode = mode; }
+    if (!(cnt & 0x80000000u)) {
+        extern void sndfrom_dma(u32 mm, u32 ar, u32 len) __attribute__((weak));
+        u32 a0 = old8 ? ar & 0x00FFFFFFu : (mode == 4 ? ar & ~0x400000u : ar);
+        if (sndfrom_dma) sndfrom_dma(mm, a0, len);
+    }
     for (u32 i = 0; i < len; i++) {
         u32 a = ar + i;
         if (old8) a &= 0x00FFFFFFu;
