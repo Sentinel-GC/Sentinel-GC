@@ -7,7 +7,7 @@
 
 
 #pragma once
-enum { TB_H = 30, TB_REVEAL = 4, TB_EDGE = 6, TB_BTN_W = 46, TB_HIDE_MS = 1200, TB_MSG_MS = 3000 };
+enum { TB_H = 30, TB_REVEAL = 8  , TB_EDGE = 6, TB_BTN_W = 46, TB_HIDE_MS = 1200, TB_MSG_MS = 3000 };
 enum { TBH_NONE, TBH_DRAG, TBH_MIN, TBH_MAX, TBH_CLOSE, TBH_L, TBH_R, TBH_B, TBH_BL, TBH_BR, TBH_TL, TBH_TR };
 typedef struct { int shown; unsigned hide_at; } TbarState;
 
@@ -17,6 +17,14 @@ static inline void tbar_mouse(TbarState *t, int x, int y, int w, int in_win, uns
     if (in_win && y < TB_REVEAL) { t->shown = 1; t->hide_at = 0; return; }
     if (t->shown && in_win && y < TB_H) { t->hide_at = 0; return; }
     if (t->shown && !t->hide_at) t->hide_at = now + TB_HIDE_MS;
+}
+
+
+
+static inline int tbar_left_top(TbarState *t, int x, int y, int w, unsigned now) {
+    if (y >= TB_REVEAL || y < -200 || x < 0 || x >= w) return 0;
+    t->shown = 1; if (!t->hide_at || t->hide_at < now + TB_MSG_MS) t->hide_at = now + TB_MSG_MS;
+    return 1;
 }
 static inline void tbar_message(TbarState *t, unsigned now) { t->shown = 1; if (!t->hide_at || t->hide_at < now + TB_MSG_MS) t->hide_at = now + TB_MSG_MS; }
 static inline int tbar_tick(TbarState *t, unsigned now) {

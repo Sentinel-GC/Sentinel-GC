@@ -1,5 +1,5 @@
 /* generated from DejaVu Sans 15 px (Bitstream Vera / DejaVu licence: free to embed) - ASCII 32..126, */
-
+/* 16x18 cells, 4-bit coverage, two pixels per byte; menu_font_w = advance width */
 static const unsigned char menu_font_w[95] = {6,7,8,14,11,15,13,5,7,7,9,14,6,6,6,6,11,11,11,11,11,11,11,11,11,11,6,6,14,14,14,9,16,11,11,11,13,10,10,13,12,5,5,11,9,14,12,13,10,13,11,11,10,12,11,16,11,10,11,7,6,7,14,9,9,10,11,9,11,10,6,11,11,5,5,10,5,16,11,10,11,11,7,9,7,11,10,13,10,10,9,11,6,11,14};
 static const unsigned char menu_font[95 * 18 * 8] = {
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

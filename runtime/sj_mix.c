@@ -513,6 +513,7 @@ static void sj_voice(u32 n) {
     sj_voice_load(&v, addr);
     sj_voice_input(&v, x);
     sj_voice_filters(&v, x);
+    sjh_voice_at(addr, n);
     { static const SjhFields f = { V_BASE, V_SOURCE, V_LOOPS, V_PLACED, V_SENDS }; sjh_voice(v.w, &f); }
     if (v.w[V_PLACED]) sj_mix_placed(&v, x);
     else sj_mix_sends(&v, x);

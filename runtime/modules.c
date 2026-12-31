@@ -134,6 +134,69 @@ static u32 rel_addr_os(u32 id, int sec, u32 add) {
     return 0;
 }
 
+
+
+
+
+
+
+
+#include "rt_mkdirs.h"
+unsigned long long g_rel_captured;
+void rt_rel_capture(Ctx *c, u32 fn_addr) {
+    (void)fn_addr;
+    static int on = -1;
+    if (on < 0) { const char *e = getenv("REL_CAPTURE"); on = !(e && *e == '0'); }
+    u32 m = c->r[3];
+    if (!on || !ram_ptr(m) || m + 0x4C >= 0x81800000u) return;
+    u32 id = rd32(m), ns = rd32(m + 0x0C), so = rd32(m + 0x10), ver = rd32(m + 0x1C), io = rd32(m + 0x28), isz = rd32(m + 0x2C);
+    u32 lim = 0x81800000u - m;
+    if (!id || ver < 1 || ver > 3 || !ns || ns > 255 || so < 0x40 || so >= lim || 8 * ns > lim - so || io >= lim || isz > lim - io || (isz & 7)) return;
+    FOR_ID(k, id) if (k->rel->id == id) return;
+    u32 end = so + 8 * ns;
+    if (end < 0x4C) end = 0x4C;
+    for (u32 i = 0; i < ns; i++) {
+        u32 off = rd32(m + so + 8 * i) & ~1u, size = rd32(m + so + 8 * i + 4);
+        if (!off) continue;
+        if (off >= lim || size > lim - off) return;
+        if (off + size > end) end = off + size;
+    }
+    if (io + isz > end) end = io + isz;
+    for (u32 k = 0; k < isz / 8; k++) {
+        u32 p = rd32(m + io + 8 * k + 4);
+        for (;;) {
+            if (p >= lim || 8 > lim - p) return;
+            u32 typ = rd8(m + p + 2);
+            p += 8;
+            if (typ == 203) break;
+        }
+        if (p > end) end = p;
+    }
+    char dir[32] = "captured_rels", path[64], tmp[72];
+    snprintf(path, sizeof path, "%s/rel_%u.rel", dir, id); snprintf(tmp, sizeof tmp, "%s.tmp", path);
+    u8 *img = host_ptr(m, end, 0);
+    if (!img) return;
+    FILE *f = fopen(path, "rb");
+    if (f) {
+        int same = 0;
+        if (!fseek(f, 0, SEEK_END) && (u32)ftell(f) == end && !fseek(f, 0, SEEK_SET)) {
+            u8 *old = malloc(end);
+            same = old && fread(old, 1, end, f) == end && !memcmp(old, img, end);
+            free(old);
+        }
+        fclose(f);
+        if (same) return;
+    }
+    rt_mkdirs(dir);
+    f = fopen(tmp, "wb");
+    if (!f || fwrite(img, 1, end, f) != end) { if (f) fclose(f); remove(tmp); fprintf(stderr, "[modules] REL id %u (made by the game): could not be saved to %s\n", id, path); return; }
+    fclose(f); remove(path);
+    if (rename(tmp, path)) { remove(tmp); return; }
+    g_rel_captured++;
+    fprintf(stderr, "[modules] REL id %u (made by the game, %u sections, %u KB): saved to %s - the next Update translates it "
+            "(until then its code runs as run-time code)\n", id, ns, end >> 10, path);
+}
+
 u32 rel_addr(u32 id, int sec, u32 add) {
     for (int pass = 0; pass < 2; pass++) {
         if (pass || rel_dirty) rel_scan();

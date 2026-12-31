@@ -124,6 +124,13 @@ void mem_fault(u32 addr, int size, int write) {
         }
         fprintf(stderr, "[recomp] bad %s%d at %08x%s%s\n", write ? "write" : "read", size * 8, addr, from,
                 nfault == 20 ? " (further bad accesses are counted; totals in [stats])" : "");
+        if (nfault == 1 && g_ctx) {
+            char rg[32 * 16]; int o = 0;
+            for (int k = 0; k < 32; k++) o += snprintf(rg + o, sizeof rg - o, " r%d %08x", k, g_ctx->r[k]);
+            fprintf(stderr, "[recomp] registers at the first bad access:%s\n", rg);
+            { const char *fd = getenv("FAULT_DUMP");
+              if (fd && *fd) { FILE *f = fopen(fd, "wb"); if (f) { fwrite(g_mem, 1, 0x01800000u, f); fclose(f); fprintf(stderr, "[recomp] memory at the first bad access written to %s\n", fd); } } }
+        }
     }
     else if (!(nfault & (nfault - 1)))
         fprintf(stderr, "[recomp] %llu bad memory accesses so far (latest: %s%d at %08x)\n", nfault, write ? "write" : "read",

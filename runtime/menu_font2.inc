@@ -1,4 +1,4 @@
-
+/* Glyphs of Inter (c) The Inter Project Authors, SIL Open Font */
 /* License 1.1 (https://openfontlicense.org): rendered to 8-bit coverage for runtime/menu2.inc. */
 typedef struct { unsigned char w, h; signed char xo, yo; unsigned char adv; unsigned off; } MGlyph;
 typedef struct { int size, ascent, line; const MGlyph *g; const unsigned char *px; } MFont;

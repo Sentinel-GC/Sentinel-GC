@@ -718,7 +718,14 @@ void zelda_add_voice(u16 id) {
     store_vpb(id, &v);
 }
 
-static int zelda_voice_class(u16 id, const void *vpb) { (void)id; (void)vpb; return 2; }
+
+
+int sndfrom_class(u32 addr) __attribute__((weak));
+static int zelda_voice_class(u16 id, const void *vpb) {
+    const VPB *v = vpb; (void)id;
+    int c = sndfrom_class ? sndfrom_class(G32(v, base_address)) : -1;
+    return c < 0 ? 2 : c;
+}
 
 
 

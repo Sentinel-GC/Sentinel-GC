@@ -65,6 +65,7 @@ static void tb_max_click(void) {
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_JPEG
 #define STBI_ONLY_BMP
+#define STBI_ONLY_PNG
 #define STBI_NO_LINEAR
 #define STBI_NO_HDR
 #include "third_party/stb_image.h"
@@ -585,7 +586,11 @@ void platform_poll(void) {
         case SDL_WINDOWEVENT:
 
             if (e.window.event == SDL_WINDOWEVENT_CLOSE && e.window.windowID == SDL_GetWindowID(win)) { platform_quit(); }
-            if (e.window.event == SDL_WINDOWEVENT_LEAVE && tb_on > 0) { tbar_mouse(&tbs, -1, -1, 0, 0, SDL_GetTicks()); tb_hover = TBH_NONE; }
+            if (e.window.event == SDL_WINDOWEVENT_LEAVE && tb_on > 0) {
+                int gx, gy, wx, wy, W, H; SDL_GetGlobalMouseState(&gx, &gy); SDL_GetWindowPosition(win, &wx, &wy); SDL_GetWindowSize(win, &W, &H);
+                if (!fullscreen && tbar_left_top(&tbs, gx - wx, gy - wy, W, SDL_GetTicks())) { cursor_moved = SDL_GetTicks(); }
+                else tbar_mouse(&tbs, -1, -1, 0, 0, SDL_GetTicks());
+                tb_hover = TBH_NONE; }
             break;
         case SDL_KEYDOWN:
             if (e.key.keysym.scancode == SDL_SCANCODE_ESCAPE || e.key.keysym.scancode == SDL_SCANCODE_F1) {
@@ -670,8 +675,8 @@ void platform_poll(void) {
                 else if (press & 2) moved = musicplay_step_source(1) >= 0 ? 2 : 0; else if (press & 1) moved = musicplay_step_source(-1) >= 0 ? 2 : 0;
                 if (moved) { int c = musicplay_current();
                     if (moved == 2) snprintf(hd_label, sizeof hd_label, "Music: %s", musicplay_source_name(musicplay_source_playing()));
-                    else snprintf(hd_label, sizeof hd_label, "Music: %s", c >= 0 ? musicplay_title(c) : "nothing more to play");
-                    hd_label_until = SDL_GetTicks() + 2500; if (!hd_label_until) hd_label_until = 1; }
+                    else if (c < 0) snprintf(hd_label, sizeof hd_label, "Music: nothing more to play"); else hd_label[0] = 0;
+                    if (hd_label[0]) { hd_label_until = SDL_GetTicks() + 2500; if (!hd_label_until) hd_label_until = 1; } }
                 k = hot_combo(&hotkeys_lrz, 0);
             } else k = hot_combo(&hotkeys_lrz, lrz ? dp : 0);
             (void)k;
@@ -1415,7 +1420,7 @@ static void pic_thumb(const unsigned char *px, int tw, int th, unsigned char *ou
 
 
 
-enum { OVL_FPS, OVL_SAVING, OVL_HD, OVL_HOLD, OVL_JUMP, OVL_BLACK, OVL_TBAR, OVL_TTXT, OVL_TBTN, OVL_COUNT, OVL_MENU, OVL_N };
+enum { OVL_FPS, OVL_SAVING, OVL_HD, OVL_HOLD, OVL_JUMP, OVL_BLACK, OVL_TBAR, OVL_TTXT, OVL_TBTN, OVL_COUNT, OVL_MENU, OVL_SONG  , OVL_N };
 #include "count_font.inc"
 enum { COUNT_W = 620, COUNT_H = CF_H, COUNT_RUNS = 8192 };
 static void ovl_place(int kind, int ww, int wh, int w, int h, int r[4]) {
@@ -1425,6 +1430,7 @@ static void ovl_place(int kind, int ww, int wh, int w, int h, int r[4]) {
     case OVL_FPS:    r[0] = 8; r[1] = 8; break;
     case OVL_SAVING: r[0] = ww - 8 - r[2]; r[1] = wh - 8 - r[3]; break;
     case OVL_HD:     r[0] = ww - 8 - r[2]; r[1] = 8; break;
+    case OVL_SONG:   r[0] = ww - 14 * k - r[2]; r[1] = 40 * k; break;
     case OVL_BLACK:  r[0] = 0; r[1] = 0; r[2] = ww; r[3] = wh; break;
     case OVL_TBAR:   r[0] = 0; r[1] = 0; r[2] = ww; r[3] = (int)(TB_H * tb_scale + 0.5); break;
     case OVL_TTXT:   r[2] = (int)(w * tb_scale + 0.5); r[3] = (int)(h * tb_scale + 0.5); r[0] = 0; r[1] = 0; break;
@@ -1504,10 +1510,12 @@ typedef struct { int kind, w, h; unsigned ver; const Uint32 *px; const short *ru
 enum { OVL_MAXPX = 300 * 48 };
 static Uint32 ovl_small[OVL_COUNT][OVL_MAXPX], ovl_menu_px[MENU2_W * MENU2_MAXH];
 static Uint32 ovl_count_px[COUNT_W * COUNT_H]; static short ovl_count_runs[3 * COUNT_RUNS]; static int ovl_count_nruns;
-static Uint32 *const ovl_px[OVL_N] = {ovl_small[0], ovl_small[1], ovl_small[2], ovl_small[3], ovl_small[4], ovl_small[5], ovl_small[6], ovl_small[7], ovl_small[8], ovl_count_px, ovl_menu_px};
+enum { SONG_W = 400, SONG_H = 92 };
+static Uint32 ovl_song_px[SONG_W * SONG_H]; static short ovl_song_runs[3 * SONG_H];
+static Uint32 *const ovl_px[OVL_N] = {ovl_small[0], ovl_small[1], ovl_small[2], ovl_small[3], ovl_small[4], ovl_small[5], ovl_small[6], ovl_small[7], ovl_small[8], ovl_count_px, ovl_menu_px, ovl_song_px};
 static unsigned ovl_ver[OVL_N];
 static int menu_inpic;
-static size_t ovl_cap(int K) { return K == OVL_MENU ? (size_t)MENU2_W * MENU2_MAXH : K == OVL_COUNT ? (size_t)COUNT_W * COUNT_H : OVL_MAXPX; }
+static size_t ovl_cap(int K) { return K == OVL_MENU ? (size_t)MENU2_W * MENU2_MAXH : K == OVL_COUNT ? (size_t)COUNT_W * COUNT_H : K == OVL_SONG ? (size_t)SONG_W * SONG_H : OVL_MAXPX; }
 static void menu_in_picture(const SDL_Surface *canvas) {
     if (!canvas) { menu_inpic = 0; return; }
     for (int y = 0; y < MENU_H; y++) {
@@ -1600,6 +1608,53 @@ static void count_paint(int secs) {
     }
     ovl_count_nruns = nr;
 }
+
+
+
+
+
+static SDL_mutex *song_mu;
+static unsigned char *song_cov; static int song_cov_w, song_cov_h, song_cov_for = -1, song_cov_want = -1; static volatile int song_cov_ver;
+static int song_cov_read(void *arg) {
+    int i = (int)(intptr_t)arg, w = 0, h = 0; const char *p = musicplay_cover ? musicplay_cover(i) : "";
+    unsigned char *t = p && p[0] ? m2_mem_decode(p, 160, 160, &w, &h) : 0;
+    SDL_LockMutex(song_mu);
+    if (song_cov_want == i) { free(song_cov); song_cov = t; song_cov_w = w; song_cov_h = h; song_cov_for = i; song_cov_ver++; t = 0; }
+    SDL_UnlockMutex(song_mu);
+    free(t);
+    return 0;
+}
+#include "songcard.inc"
+static void song_card_paint(int i) {
+    SDL_LockMutex(song_mu);
+    int have = song_cov && song_cov_for == i;
+    songcard_draw(ovl_song_px, musicplay_title(i), musicplay_game(i), have ? song_cov : 0, song_cov_w, song_cov_h);
+    SDL_UnlockMutex(song_mu);
+    ovl_ver[OVL_SONG]++;
+}
+static int song_card(Ovl *o, int ww, int wh) {
+    static int shown = -2, off = -1, ver_seen; static Uint32 t0;
+    if (off < 0) { const char *e = getenv("NOW_PLAYING_CARD"); off = e && e[0] == '0'; }
+    if (!song_mu && !off) song_mu = SDL_CreateMutex();
+    if (off || !song_mu || !musicplay_count || !musicplay_current || !musicplay_mine || musicplay_count() <= 0) return 0;
+    int cur = musicplay_mine() ? musicplay_current() : -1; Uint32 now = SDL_GetTicks();
+    if (cur != shown) {
+        shown = cur; t0 = 0;
+        if (cur >= 0 && !menu_inpic) {
+            SDL_LockMutex(song_mu); int have = song_cov_for == cur; song_cov_want = cur; SDL_UnlockMutex(song_mu);
+            if (!have) { SDL_Thread *th = SDL_CreateThread(song_cov_read, "song cover", (void *)(intptr_t)cur); if (th) SDL_DetachThread(th); }
+            ver_seen = song_cov_ver; song_card_paint(cur); t0 = now ? now : 1;
+        }
+    }
+    if (!t0 || menu_inpic) { if (menu_inpic) t0 = 0; return 0; }
+    if (ver_seen != song_cov_ver) { ver_seen = song_cov_ver; song_card_paint(shown); }
+    int k = wh >= 1400 ? 2 : 1, sh = songcard_shown(now - t0);
+    if (!sh || ww < (SONG_W + 28) * k || wh < (SONG_H + 60) * k) { if (!sh) t0 = 0; return 0; }
+    int nr = songcard_runs(ovl_song_runs, sh);
+    if (!nr) return 0;
+    *o = (Ovl){OVL_SONG, SONG_W, SONG_H, ovl_ver[OVL_SONG], ovl_song_px, ovl_song_runs, nr};
+    return 1;
+}
 static int ovl_collect(Ovl *o) {
     int n = 0;
     {
@@ -1682,6 +1737,9 @@ static int ovl_collect(Ovl *o) {
         if (q != hshown) { hshown = q; ovl_paint(OVL_HOLD, 200, 24, 0xFF201830u, 6, 2, "Hold Start: pause menu", 0xffffff, 2 * q); }
         OVL_ADD(OVL_HOLD, 200, 24);
     }
+    { int ww_ = 0, wh_ = 0; if (win) { SDL_GetWindowSize(win, &ww_, &wh_); ww_ = (int)(ww_ * tb_scale); wh_ = (int)(wh_ * tb_scale); } if (song_card(&o[n], ww_, wh_)) n++; }
+    if (menu_inpic) OVL_ADD(OVL_MENU, menu_ow, menu_oh);
+
     if (tb_on > 0 && !fullscreen && tbar_tick(&tbs, SDL_GetTicks())) {
         static char tshown[256]; static int hshown = -1, mshown = -1;
         const char *tt = win ? SDL_GetWindowTitle(win) : GAME_TITLE; int maxd = win && (tb_maxed || (SDL_GetWindowFlags(win) & SDL_WINDOW_MAXIMIZED)) ? 1 : 0;
@@ -1693,7 +1751,6 @@ static int ovl_collect(Ovl *o) {
         OVL_ADD(OVL_TTXT, 480, TB_H);
         OVL_ADD(OVL_TBTN, 3 * TB_BTN_W, TB_H);
     }
-    if (menu_inpic) OVL_ADD(OVL_MENU, menu_ow, menu_oh);
 #undef OVL_ADD
     return n;
 }
