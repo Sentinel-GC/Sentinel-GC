@@ -1,5 +1,5 @@
 
-/* Geldreich's bc7enc (tools/bc7enc/, MIT / public domain - LICENSE). Kept to one 4x4 block per call. */
+/* Geldreich's bc7enc (tools/bc7enc/, MIT / public domain - LICENSE). */
 #include "bc7enc.h"
 #include "bc7decomp.h"
 extern "C" {
