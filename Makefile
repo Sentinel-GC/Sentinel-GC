@@ -143,7 +143,7 @@ $(WB)/$(GAME).exe: $(WOBJS) $(WVKOBJS)
 $(WB)/$(GAME)/runtime/render.o: runtime/render.c runtime/mdump.inc runtime/render_gl.inc runtime/render_vc.inc runtime/render_vk.inc runtime/gpuprof.inc runtime/render_spec.inc runtime/gl_api.h runtime/ppc.h runtime/gl_alias.h runtime/prof.h
 	@mkdir -p $(dir $@)
 	$(WINCC) -O2 $(WFLAGS) -c $< -o $@
-$(WB)/$(GAME)/runtime/platform_sdl.o: runtime/controls.inc runtime/menu.inc runtime/menu_font.inc runtime/menu2.inc runtime/menu_font2.inc runtime/count_font.inc runtime/postfx.inc runtime/vk_window.inc runtime/vk_probe.inc
+$(WB)/$(GAME)/runtime/platform_sdl.o: runtime/controls.inc runtime/menu.inc runtime/menu_font.inc runtime/menu2.inc runtime/songcard.inc runtime/menu_font2.inc runtime/count_font.inc runtime/postfx.inc runtime/vk_window.inc runtime/vk_probe.inc
 $(WB)/$(GAME)/vk/vk_glsl.o: runtime/vk_glsl.cpp
 	@mkdir -p $(dir $@)
 	$(LLVM_MINGW)/bin/x86_64-w64-mingw32-clang++ -O2 -c -I$(GLSLANG)/glslang -I$(GLSLANG)/build-win/include $< -o $@

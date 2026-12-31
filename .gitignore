@@ -25,5 +25,8 @@ vkpipelines.bin
 
 
 config/*.names
-!config/*.sdk.names
 !config/*.decomp.names
+
+config/gamedata/
+config/tablecheats/
+config/gamefiles/

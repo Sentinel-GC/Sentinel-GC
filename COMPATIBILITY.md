@@ -1,27 +1,29 @@
 # Compatibility
 
-How well each game runs in Sentinel GC 1.0. The ratings come from games played on real PCs.
+How well each game runs in Sentinel GC, by the project's own checks. A rating does not say that a game was played to
+its end: Great means a scripted run went past the game's menus (about three minutes of play) and no problem is known.
+"Played to the end" is a separate column: Yes means the developer has played that game through in Sentinel GC.
 
 ## Great (10)
 
-_plays from start to finish with no known problems_
+_played past its menus in the developer's checks, with no known problem_
 
-| Game | Notes |
-|---|---|
-| 007: NightFire | - |
-| Auto Modellista | - |
-| Cel Damage | - |
-| Mario Kart: Double Dash!! | - |
-| Mario Party 4 | - |
-| Sonic Riders | - |
-| Soul Calibur II | - |
-| Star Fox Assault | - |
-| Super Monkey Ball | - |
-| Super Smash Bros. Melee | - |
+| Game | Played to the end | Notes |
+|---|---|---|
+| 007: NightFire | Yes | - |
+| Auto Modellista | - | - |
+| Cel Damage | - | - |
+| Mario Kart: Double Dash!! | Yes | - |
+| Mario Party 4 | - | - |
+| Sonic Riders | - | - |
+| Soul Calibur II | - | - |
+| Star Fox Assault | - | - |
+| Super Monkey Ball | - | - |
+| Super Smash Bros. Melee | Yes | - |
 
 ## Playable (6)
 
-_can be played through; known problems listed_
+_plays, with the known problems listed_
 
 | Game | Notes |
 |---|---|
@@ -34,7 +36,7 @@ _can be played through; known problems listed_
 
 ## Starts (2)
 
-_boots and reaches the game, not yet played far_
+_reaches its menus; play past them not checked yet_
 
 | Game | Notes |
 |---|---|
@@ -43,7 +45,7 @@ _boots and reaches the game, not yet played far_
 
 ## Has problems (3)
 
-_does not run well enough to play yet_
+_a known problem stops or spoils play_
 
 | Game | Notes |
 |---|---|
@@ -53,7 +55,7 @@ _does not run well enough to play yet_
 
 ## Not tested (10)
 
-_imports, but nobody has played it in Sentinel GC yet_
+_not tried with Sentinel yet_
 
 | Game | Notes |
 |---|---|

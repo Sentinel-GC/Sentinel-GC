@@ -45,19 +45,22 @@ Sentinel GC contains no game files, BIOS or keys. You need your own discs.
 - **Saves:** memory card saves, 10 save state slots, autosave, rewind, .gci import and export, save exchange with Dolphin, automatic backups
 - **Controls:** controllers by cable or Bluetooth, up to four players, keyboard, every button remapped per game
 - **Sound:** surround sound, clearer sound, sound profiles, a speaker test
-- **Replays:** instant replay, clips, full-size pictures, and a Theatre to watch them
-- **Music:** a player for every song on your discs, playlists, your own music library, your own music in a game
-- **The Studio:** the 3D models, moves and sounds on your discs, with a street view of whole levels
+- **Replays:** instant replay (watch a moment again, or jump back in and play on), clips, full-size pictures, and a Theatre to watch them
+- **Music:** a player for every song on your discs, playlists, your own music library, and your own music or another game's album while you play
+- **The Studio:** the 3D models, moves and sounds on your discs, a street view of whole levels, and model export for Blender or a 3D printer
 - **Library:** spinning box art, four views, play time, themes, cheats, guides and a built-in manual
 - **Help:** a Doctor page that checks and repairs the set-up, test sessions that record a problem, a speed test
+
+The full list, page by page: [FEATURES.md](FEATURES.md).
 
 ## Compatibility
 
 See [COMPATIBILITY.md](COMPATIBILITY.md). Ten games are rated Great: 007: NightFire, Auto Modellista, Cel Damage,
 Mario Kart: Double Dash!!, Mario Party 4, Sonic Riders, Soul Calibur II, Star Fox Assault, Super Monkey Ball and
-Super Smash Bros. Melee. Six more are Playable, and many more are still to be tested. The ratings are the project's
-own; independent reports, good or bad, are the most useful thing you can send: open an issue with the game, what
-happened and the log file
+Super Smash Bros. Melee. Six more are Playable, and many more are still to be tested. Great means: played past its
+menus in the developer's checks, with no known problem. It does not mean played to the end. The ratings are the
+project's own; independent reports, good or bad, are the most useful thing you can send: open an issue with the game,
+what happened and the log file
 (`sentinel_log.txt` in the folder Sentinel GC is installed in).
 
 ## What's inside
@@ -68,12 +71,12 @@ happened and the log file
 | `runtime/` | the runtime in C: hardware registers, threads, disc, GX graphics (Vulkan and OpenGL), audio, memory card |
 | `config/` | per-game settings for known games |
 
-To build from source on Linux: `python3 tools/build.py --help`.
+To build a game or the download from source: see [BUILDING.md](BUILDING.md).
 
 A few games build small pieces of code while they run. Those pieces cannot be translated ahead of time; the runtime
 runs them itself, more slowly than the translated code.
 
-**About this first source release:** the source is complete and builds, but it is published without its code comments,
+**About the source:** the source is complete and builds, but it is published without its code comments,
 with short built-in help texts, and without the test suite. They will follow in a later release.
 
 ## Licence and credits
