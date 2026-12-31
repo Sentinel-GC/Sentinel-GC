@@ -34,7 +34,7 @@ use one (about 45 MB, from the official Real-ESRGAN release).
 PC or your games is sent. When a newer release is out, an **Update** button appears at the top of the main page; nothing
 is downloaded until you click it, and the download is installed only if its checksum matches the release. You can
 switch the daily check off in Settings (Sentinel GC updates). Version 1.0 has no button: install
-1.0.1 with `SentinelSetup.exe` from the latest release.
+the newest version with `SentinelSetup.exe` from the latest release.
 
 Sentinel GC contains no game files, BIOS or keys. You need your own discs.
 
