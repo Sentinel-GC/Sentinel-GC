@@ -40,7 +40,7 @@ MANIFEST = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 
 def wincc():
-    for d in (os.path.join(ROOT, '..', 'toolchains'), '/home/user/toolchains', '/tmp/toolchains'):
+    for d in (os.environ.get('GC_TOOLCHAINS') or os.path.join(ROOT, '..', 'toolchains'), os.path.join(ROOT, '..', 'toolchains'), '/home/user/toolchains', '/tmp/toolchains'):
         p = os.path.join(d, 'llvm-mingw', 'bin', 'x86_64-w64-mingw32-clang')
         if os.path.exists(p):
             return p
